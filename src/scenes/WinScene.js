@@ -112,7 +112,7 @@ constructor() {
         }
         timepointstext.setOrigin(0.5);
         if (playscene.enemiesinlevel != 0) enemiespoints = Math.floor(((playscene.enemiesdefeated/playscene.enemiesinlevel)*this.timescoreManager.enemyscoremultiplier[playscene.level - 1]) * timepenpoints);
-        if (playscene.enemiesinlevel != 0) enemiesaurapoints = Math.floor(((playscene.enemiesdefeataura/playscene.enemiesinlevel)*this.timescoreManager.enemyscoremultiplier[playscene.level - 1]) * timepenpoints/10);
+        if (playscene.enemiesinlevel != 0) enemiesaurapoints = Math.floor(((playscene.enemiesdefeataura/playscene.enemiesinlevel)*(this.timescoreManager.enemyscoremultiplier[playscene.level - 1]/10)) * timepenpoints);
 
         if (enemiespoints != 0)
         {
