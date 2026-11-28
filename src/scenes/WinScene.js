@@ -21,12 +21,12 @@ constructor() {
         this.background.setScale(3);
         
         //Boton continuar ->level selector
-        var resume = this.add.image(ancho/2, alto/2 + 50, 'bluebutton');
+        var resume = this.add.image(ancho/2, alto/2 + 70, 'bluebutton');
         resume.setScale(0.5);
         resume.setInteractive();
 
         //texto
-        var resetTexto = this.add.text(ancho/2, alto/2 + 50, 'CONTINUE', {
+        var resetTexto = this.add.text(ancho/2, alto/2 + 70, 'CONTINUE', {
             fontFamily: 'Arial',
             fontSize: '24px',
             color: '#000000ff',
@@ -41,13 +41,13 @@ constructor() {
         });
 
         //boton reset nivel 
-        var reset = this.add.image(ancho/2, alto/2 + 120, 'bluebutton');
+        var reset = this.add.image(ancho/2, alto/2 + 130, 'bluebutton');
         reset.setScale(0.5);
         reset.setInteractive();
 
 
         const estrellaX = ancho/2 -100;
-        const estrellaY = alto/3.5; 
+        const estrellaY = alto/3.8; 
 
         const estiloPuntuacion = {
             fontFamily: 'Arial',
@@ -58,7 +58,7 @@ constructor() {
 
 
         //texto
-        var resetTexto = this.add.text(ancho/2, alto/2 + 120, 'RESET', {
+        var resetTexto = this.add.text(ancho/2, alto/2 + 130, 'RESET', {
             fontFamily: 'Arial',
             fontSize: '24px',
             color: '#000000ff',
@@ -70,20 +70,29 @@ constructor() {
             this.scene.stop();
             this.scene.start('PlayScene'); 
         });
-
         const playscene = this.scene.get('PlayScene');
+
+
         var puntos = 0;
         var completedpoints = 500;
 
+        var timepoints = 0;
+        var timepenpoints = 1;
+
+        var enemiespoints = 0;
+        var enemiesaurapoints = 0;
+
+        var playerdamagedpoints = 0;
+
         if (playscene.objectivetime() > playscene.leveltimer) 
         {
-            var timepoints = ((playscene.objectivetime()**1.5/playscene.leveltimer)) * 100;
+            timepoints = ((playscene.objectivetime()**1.5/playscene.leveltimer)) * 100;
             if (timepoints >= 3000)
             {
                 timepoints = 3000 + (timepoints-3000)**0.6;
             }
             puntos += timepoints;
-            var timepointstext = this.add.text(ancho/2,alto/2-30, "Tiempo tardado: +" + Math.floor(timepoints) + "pts", {
+            var timepointstext = this.add.text(ancho/2,alto/2-50, "Tiempo tardado: +" + Math.floor(timepoints) + "pts", {
                 fontFamily: 'Arial',
                 fontSize: '16px',
                 color: 'rgb(26, 129, 0)',
@@ -92,34 +101,71 @@ constructor() {
         }
         else if (playscene.objectivetime() < playscene.leveltimer)
         {
-            var timepenpoints = (playscene.objectivetime()/playscene.leveltimer)**2;
+            timepenpoints = (playscene.objectivetime()/playscene.leveltimer)**2;
             completedpoints *= timepenpoints;
-            var timepointstext = this.add.text(ancho/2,alto/2-30, "Tiempo tardado: x" + Phaser.Math.FloorTo(timepenpoints, -3, 10) + "pts", {
+            var timepointstext = this.add.text(ancho/2,alto/2-50, "Tiempo tardado: x" + Phaser.Math.FloorTo(timepenpoints, -3, 10) + "pts", {
                 fontFamily: 'Arial',
                 fontSize: '16px',
                 color: 'rgb(177, 0, 0)',
                 fontStyle: 'bold'
             });
         }
+        timepointstext.setOrigin(0.5);
+        if (playscene.enemiesinlevel != 0) enemiespoints = Math.floor(((playscene.enemiesdefeated/playscene.enemiesinlevel)*this.timescoreManager.enemyscoremultiplier[playscene.level - 1]) * timepenpoints);
+        if (playscene.enemiesinlevel != 0) enemiesaurapoints = Math.floor(((playscene.enemiesdefeataura/playscene.enemiesinlevel)*this.timescoreManager.enemyscoremultiplier[playscene.level - 1]) * timepenpoints/10);
+
+        if (enemiespoints != 0)
+        {
+            var enemypointstext = this.add.text(ancho/2,alto/2-30, "Enemigos derrotados: +" + enemiespoints + "pts", {
+                fontFamily: 'Arial',
+                fontSize: '16px',
+                color: 'rgb(26, 129, 0)',
+                fontStyle: 'bold'
+            });
+            enemypointstext.setOrigin(0.5);
+            puntos += enemiespoints;
+        }
+        if (enemiesaurapoints != 0)
+        {
+            var enemyaurapointstext = this.add.text(ancho/2,alto/2-10, "Aura acumulada: +" + enemiesaurapoints + "pts", {
+                fontFamily: 'Arial',
+                fontSize: '16px',
+                color: 'rgb(26, 129, 0)',
+                fontStyle: 'bold'
+            });
+            enemyaurapointstext.setOrigin(0.5);
+            puntos += enemiesaurapoints;
+        }
+        if (playscene.playerhit != 0)
+        {
+            playerdamagedpoints = playscene.playerhit * 50;
+            var playerdamagetext = this.add.text(ancho/2,alto/2+10, "Daño recibido: -" + playerdamagedpoints + "pts", {
+                fontFamily: 'Arial',
+                fontSize: '16px',
+                color: 'rgb(177, 0, 0)',
+                fontStyle: 'bold'
+            });
+            playerdamagetext.setOrigin(0.5);
+            puntos -= playerdamagedpoints;
+        }
 
         puntos += completedpoints;
 
         //puntos += this.scene.timeonlevel;
-        var puntostext = this.add.text(ancho/2,alto/2-70, "Puntos totales: " + Math.floor(puntos), {
+        var puntostext = this.add.text(ancho/2,alto/2-90, "Puntos totales: " + Math.floor(puntos), {
             fontFamily: 'Arial',
             fontSize: '20px',
             color: 'rgb(255, 255, 255)',
             fontStyle: 'bold'
         });
-        var levelcompletedpointstext = this.add.text(ancho/2,alto/2-50, "Nivel completado: +" + Math.floor(completedpoints) + "pts", {
+        var levelcompletedpointstext = this.add.text(ancho/2,alto/2-70, "Nivel completado: +" + Math.floor(completedpoints) + "pts", {
             fontFamily: 'Arial',
             fontSize: '16px',
             color: 'rgb(26, 129, 0)',
             fontStyle: 'bold'
         });
-        puntostext.setOrigin(0.5);
         levelcompletedpointstext.setOrigin(0.5);
-        timepointstext.setOrigin(0.5);
+        puntostext.setOrigin(0.5);
 
         let nostar = this.add.image(estrellaX, estrellaY, 'nostar');
         nostar.setScale(1.2);

@@ -41,6 +41,13 @@ export default class PlayScene extends Phaser.Scene {
 
         this.leveltimer = 0;
 
+        this.enemiesinlevel = 0;
+
+        this.enemiesdefeated = 0;
+        this.enemiesdefeataura = 0;
+
+        this.playerhit = 0;
+
         //Animacion aura v.1
         // if (!this.anims.exists('slowKillEffect')) {
         //     this.anims.create({
@@ -105,6 +112,7 @@ export default class PlayScene extends Phaser.Scene {
                         this.getProperty(object, 'speedX') * SCALE,
                         this.getProperty(object, 'speedY') * SCALE,
                         toPx(this.getProperty(object, 'range'))));   //range en bloques
+                    this.enemiesinlevel += 1;
                     break;
 
             }
@@ -249,9 +257,11 @@ export default class PlayScene extends Phaser.Scene {
             const wasSlowShot = projectile.IsSlowMotionShot;
             projectile.impact();
             enemy.destroy();
+            this.enemiesdefeated +=1;
             //Si se esta en slow motion y matas a un enemigo se reproduce la animacion
             if (wasSlowShot || this.gameSpeed < 1) {
             this.playSlowKillAnim();
+            this.enemiesdefeataura +=1
             }
         });
 
@@ -370,6 +380,7 @@ export default class PlayScene extends Phaser.Scene {
         else if (touchingDanger && !this.player.invencible)
         {
             this.player.lives -= 1; // Pierde una vida
+            this.playerhit += 1;
             this.player.invencible = true; // El jugador se vuelve invencible temporalmente
         }
         if (this.player.lives <= 0) // Cuando el jugador se queda sin vidas pierde el nivel
@@ -475,8 +486,6 @@ export default class PlayScene extends Phaser.Scene {
     timeevaluate(seconds)
     {
         var timeremaining = this.objectivetime() - seconds;
-         // const str1 = Math.floor(seconds/60);
-        // const str2 = Math.floor(seconds%60);
 
         if (timeremaining > 0)
         {
