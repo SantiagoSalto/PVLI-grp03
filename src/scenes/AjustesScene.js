@@ -17,6 +17,13 @@ create() {
         this.background = this.add.image(ancho/2, alto/2, 'greenSquare');
         this.background.setScale(3);
 
+        this.ajustes = [50, 50, 50];
+        if (!localStorage.getItem('ajustes')) localStorage.setItem('ajustes', JSON.stringify(this.ajustes));
+
+        this.ajustes = JSON.parse(localStorage.getItem('ajustes'));
+        this.sfx = this.ajustes[0];
+        this.musica = this.ajustes[1];
+        this.sens = this.ajustes[2];
         //-----------TEXTOS--------------
         const estiloTitulos = {
             fontFamily: 'Arial',
@@ -45,9 +52,9 @@ create() {
 
 
         //------------VALORES---------------
-        let sfxValor = this.add.text(margenIzquierdo+ 300, sfxY, "50'", estiloTitulos);
-        let musicaValor = this.add.text(margenIzquierdo+300, musicY, "50", estiloTitulos);
-        let sensValor = this.add.text(margenIzquierdo+300, sensY, "50", estiloTitulos);
+        let sfxValor = this.add.text(margenIzquierdo+ 300, sfxY, this.ajustes[0], estiloTitulos);
+        let musicaValor = this.add.text(margenIzquierdo+300, musicY, this.ajustes[1], estiloTitulos);
+        let sensValor = this.add.text(margenIzquierdo+300, sensY, this.ajustes[2], estiloTitulos);
 
         //------------BOLITAS INTERACTIVAS PARA CADA BARRA------------
         // Calculamos los límites izquierdos y derechos usando las barras ya creadas
@@ -55,8 +62,12 @@ create() {
         const maxX = bar1.x + (bar1.displayWidth / 2);
         const anchoBarra = bar1.displayWidth;
 
+        const posicionInicial1 = minX + (anchoBarra * (this.ajustes[0] / 100));
+        const posicionInicial2 = minX + (anchoBarra * (this.ajustes[1] / 100));
+        const posicionInicial3 = minX + (anchoBarra * (this.ajustes[2] / 100));
+
         // Círculo 1 (SFX) - Color Rosa Oscuro (0xd946ef)
-        let bolita1 = this.add.circle(bar1.x, sfxY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });
+        let bolita1 = this.add.circle(posicionInicial1, sfxY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });
         this.input.setDraggable(bolita1);
         //El setData se trata de para leer valores necesarios, en este caso, de los limites y ancho de barra con 
         // el valor de que tendra cada ajuste. Esto se hace asi para que la variable pueda ser leida dentro de otra funcion
@@ -64,12 +75,12 @@ create() {
         bolita1.setData({ minX: minX, maxX: maxX, anchoBarra: anchoBarra, textoValor: sfxValor });
 
         // Círculo 2 (MUSICA)
-        let bolita2 = this.add.circle(bar2.x, musicY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });
+        let bolita2 = this.add.circle(posicionInicial2, musicY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });
         this.input.setDraggable(bolita2);
         bolita2.setData({ minX: minX, maxX: maxX, anchoBarra: anchoBarra, textoValor: musicaValor });
 
         // Círculo 3 (SENS)
-        let bolita3 = this.add.circle(bar3.x, sensY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });
+        let bolita3 = this.add.circle(posicionInicial3, sensY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });
         this.input.setDraggable(bolita3);
         bolita3.setData({ minX: minX, maxX: maxX, anchoBarra: anchoBarra, textoValor: sensValor });
 
@@ -104,6 +115,10 @@ create() {
 
             // Actualizamos el texto correspondiente en tiempo real, transformando el valor numerico en texto
             texto.setText(valorFinal.toString());
+
+            this.ajustes[0] = this.sfx = (bolita1 === gameObject) ? valorFinal : this.sfx;
+            this.ajustes[1] = this.musica = (bolita2 === gameObject) ? valorFinal : this.musica;
+            this.ajustes[2] = this.sens = (bolita3 === gameObject) ? valorFinal : this.sens;
         });
 
         //----------BOTON EXIT-------------
@@ -134,5 +149,9 @@ create() {
             localStorage.clear();
         });
     }
-
+    update() 
+    {
+        this.ajustes = [this.sfx, this.musica, this.sens];
+        localStorage.setItem('ajustes', JSON.stringify(this.ajustes));
+    }
 }
