@@ -9,6 +9,13 @@
   <script src="./lib/phaser.js"></script>
 </head>
 <body>
+  <!-- Intro: telón de teatro que se abre hacia los lados -->
+  <div id="intro">
+    <div class="telon izquierdo"></div>
+    <div class="telon derecho"></div>
+    <h1 class="intro-titulo">PROYECTO BELLOTA</h1>
+  </div>
+
   <div class="pagina">
 
     <header>
@@ -21,19 +28,25 @@
 
     <nav>
       <button class="pestana activa" onclick="mostrarPestana('juego', this)">El juego</button>
-      <button class="pestana" onclick="mostrarPestana('controles', this)">Controles</button>
+      <button class="pestana" onclick="mostrarPestana('comojugar', this)">Cómo jugar</button>
+      <button class="pestana" onclick="mostrarPestana('mundos', this)">Mundos</button>
       <button class="pestana" onclick="mostrarPestana('autores', this)">Autores y créditos</button>
       <button class="pestana" onclick="mostrarPestana('redes', this)">Redes y repositorio</button>
     </nav>
 
     <section id="juego" class="panel activo">
       <h2>Sobre el juego</h2>
-      <p>Eres una ardilla exploradora y tienes que abrirte camino entre obstáculos y loros pirata para llegar antes que nadie al tesoro de la «gran bellota».</p>
-      <p>En cada nivel debes recoger todos los coleccionables, que son las piezas de un símbolo asiático, para poder salir. Hazlo antes de que se acabe el tiempo: cuanto más te sobre, más puntos consigues.</p>
-      <p>Plataformas, puzzles y enemigos que puedes esquivar o derrotar lanzándoles proyectiles. Todo se controla solo con el ratón.</p>
+      <p>Eres una ardilla exploradora y tienes que abrirte camino entre obstáculos y loros pirata para llegar antes que nadie al tesoro de la «gran bellota». Es un juego de plataformas y puzzles contrarreloj que se controla solo con el ratón.</p>
+
+      <h3>Objetivo de cada nivel</h3>
+      <ol>
+        <li><b>Recoge todas las piezas del símbolo</b> (un kanji) repartidas por el nivel. Sin ellas, la salida no se abre.</li>
+        <li><b>Llega a la salida antes de que acabe el tiempo.</b></li>
+      </ol>
+      <p>Por el camino te encontrarás con pinchos, plataformas que se mueven, cajas que puedes empujar, bloques frágiles que se rompen y dianas que activan mecanismos. Los loros pirata se pueden esquivar o derrotar con tus proyectiles. No hace falta derrotarlos para pasar el nivel.</p>
     </section>
 
-    <section id="controles" class="panel">
+    <section id="comojugar" class="panel">
       <h2>Controles</h2>
       <p>El juego se controla solo con el ratón.</p>
       <ul>
@@ -42,6 +55,40 @@
         <li><b>Clic derecho:</b> mantenlo pulsado para apuntar y suéltalo para lanzar un proyectil en parábola. Mientras apuntas no puedes moverte; si estabas en el aire, sigues con tu impulso.</li>
       </ul>
       <p>Los proyectiles derrotan enemigos, activan dianas, rompen bloques frágiles y empujan cajas.</p>
+
+      <h3>Victoria y derrota</h3>
+      <ul>
+        <li><b>Ganas</b> si sales del nivel con todas las piezas y a tiempo.</li>
+        <li><b>Pierdes</b> si te quedas sin tus 3 vidas o se acaba el tiempo, y tendrás que repetir el nivel.</li>
+      </ul>
+
+      <h3>Puntuación y estrellas</h3>
+      <p>Al terminar un nivel ganas puntos por:</p>
+      <ul>
+        <li>completarlo,</li>
+        <li>el tiempo que te sobre,</li>
+        <li>los enemigos que derrotes.</li>
+      </ul>
+      <p>Cada golpe que recibes resta puntos. Según tu puntuación, consigues hasta <b>3 estrellas</b> por nivel.</p>
+
+    </section>
+
+    <section id="mundos" class="panel">
+      <h2>Los tres mundos</h2>
+      <div class="mundos">
+        <figure class="mundo">
+          <img src="./assets/Mapa/islandfirst.png" alt="Mundo Fantasía">
+          <figcaption><b>Mundo Fantasía</b><br>El tutorial: aprendes a moverte, saltar, disparar y empujar cajas.</figcaption>
+        </figure>
+        <figure class="mundo">
+          <img src="./assets/Mapa/asia.jpg" alt="Mundo Asiático">
+          <figcaption><b>Mundo Asiático</b><br>Aparecen las piezas del símbolo y los puzzles se complican.</figcaption>
+        </figure>
+        <figure class="mundo">
+          <img src="./assets/Mapa/hell.png" alt="Inframundo">
+          <figcaption><b>Inframundo</b><br>El suelo es lava y los obstáculos son mortales.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="autores" class="panel">

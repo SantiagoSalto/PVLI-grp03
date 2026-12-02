@@ -73,3 +73,77 @@ footer {
   color: #7a6f5a;
   font-size: 14px;
 }
+
+h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+/* Pestaña Mundos */
+.mundos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.mundo {
+  margin: 0;
+  background: #fffaf0;
+  border: 1px solid #d8cba3;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(58, 51, 38, 0.15);
+}
+
+.mundo img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.mundo figcaption {
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+/* Intro: telón de teatro */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+/* Las dos mitades del telón*/
+.telon {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #8b1218, #c42a2f 40px, #8b1218 80px);
+}
+
+.izquierdo {
+  left: 0;
+  animation: abrir-izquierdo 2s ease-in-out 1s forwards;
+}
+
+.derecho {
+  right: 0;
+  animation: abrir-derecho 2s ease-in-out 1s forwards;
+}
+
+.intro-titulo {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: #f5d77a;
+  font-size: 48px;
+  animation: desvanecer 0.5s 0.7s forwards;
+}
+
+@keyframes abrir-izquierdo { to { transform: translateX(-100%); } }
+@keyframes abrir-derecho   { to { transform: translateX(100%); } }
+@keyframes desvanecer      { to { opacity: 0; } }

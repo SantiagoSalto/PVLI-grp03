@@ -15,3 +15,8 @@ function mostrarPestana(idPanel, boton) {
   document.getElementById(idPanel).classList.add('activo');
   boton.classList.add('activa');
 }
+
+// Quitar el telón cuando termina de abrirse
+setTimeout(function () {
+  document.getElementById('intro').remove();
+}, 3000);
