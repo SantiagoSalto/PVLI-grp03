@@ -11,6 +11,10 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('background4', './assets/Mapa/islandfirst.png');
         this.load.image('background5', './assets/Mapa/asia.jpg');
         this.load.image('background6', './assets/Mapa/hell.png');
+
+        //Logo equipo: 
+        this.load.image('logo', './assets/Menu/logodef.png');
+
         //Fondo efecto slow
         this.load.image('fondo', '/assets/Mapa/borde.png');
         this.load.image('fondo2', '/assets/Mapa/borde2.png');
