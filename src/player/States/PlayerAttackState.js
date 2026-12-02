@@ -14,13 +14,12 @@ export default class PlayerAttackState extends BaseState {
         if (!this.wasAirborne) {
             player.setVelocityX(0);
             player.stopSlowEffect();
-            player.scene.stopScreenSlowEffect();
-            //matar tween aqui
+            player.scene.fadeScreenSlowEffect(); //zoom out
         } else {
             // Bullet time: apuntando en el aire todo el juego va lento
             player.scene.setGameSpeed(player.bulletTimeSpeed);
             player.slowEffect(); //solo se reproduce cuando esta asi
-            player.scene.startScreenSlowEffect();
+            player.scene.startScreenSlowEffect(); //zoom in
         }
 
         // Coordenadas de pantalla: el arrastre no depende de la camara
@@ -174,7 +173,8 @@ export default class PlayerAttackState extends BaseState {
         // Volver a la velocidad normal
         player.scene.setGameSpeed(1);
         player.stopSlowEffect();
-        player.scene.stopScreenSlowEffect();
+        player.scene.fadeScreenSlowEffect(); 
+
         // Borrar la línea de apuntado
         this.aimLine.destroy();
         this.aimLine = null;
@@ -182,8 +182,7 @@ export default class PlayerAttackState extends BaseState {
 
     resetEffects(player){
         player.stopSlowEffect();
-        player.scene.stopScreenSlowEffect();
-        
+         player.scene.fadeScreenSlowEffect(); 
         // Cambia la animación de salto a idle
         player.play('player_idle', true); 
     }

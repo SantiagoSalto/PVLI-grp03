@@ -534,36 +534,52 @@ export default class PlayScene extends Phaser.Scene {
 
     startScreenSlowEffect(){
         if(this.screenTweenSlow && this.screenTweenSlow.isPlaying()) return;
+        //Por si acaso: 
+        if (this.screenFadeSlow) {
+        this.screenFadeSlow.stop();
+        this.screenFadeSlow = null;
+        }
 
         this.screenBorder.setVisible(true);
-        //Palpitacion
-        const pasoLatido = (porcentaje, duracion, suavizado) => ({
-            scaleX: this.maskScaleX * porcentaje,
-            scaleY: this.maskScaleY * porcentaje,
-            duration: duracion,
-            ease: suavizado
-        });
+        //Bandera
+        this.isSlowActive = true;
 
-        this.screenTweenSlow = this.tweens.chain({
+        //Zoom in lento
+        this.screenTweenSlow = this.tweens.add({
             targets: this.screenMask,
-            repeat: -1,
-            tweens: [
-                pasoLatido(0.82, 180, 'Quad.easeOut'), // Primer latido
-                pasoLatido(0.94, 210, 'Quad.easeIn'),  // Se abre un poco
-                pasoLatido(0.86, 150, 'Quad.easeOut'), // Segundo latido
-                pasoLatido(1.00, 450, 'Sine.easeOut')  // Vuelve a su tamaño normal y descansa
-            ]
+            scaleX: this.maskScaleX*0.80, //Nota: Hacer png de mascara mas grande
+            scaleY: this.maskScaleY*0.80, //Poner luego *70
+            duration:2500,
+            ease: 'Sine.easeOut'
         });
     }
 
-    stopScreenSlowEffect(){
-        if(this.screenTweenSlow){
+    fadeScreenSlowEffect(){
+        if (!this.isSlowActive) return;
+        this.isSlowActive = false;
+
+      //Paramos el zoomIN
+        this.screenBorder.setVisible(true);
+        if (this.screenTweenSlow) {
             this.screenTweenSlow.stop();
             this.screenTweenSlow = null;
         }
-        this.screenBorder.setVisible(false);
-        this.screenMask.setScale(this.maskScaleX, this.maskScaleY); //Reinciar escala o sino cada vez que ejecutemos posibildad de que empiece con una escala distinta  
-    }  
+        
+        //Zoom out rápido
+        this.screenFadeSlow = this.tweens.add({
+            targets: this.screenMask,
+            scaleX: this.maskScaleX*1.15,
+            scaleY: this.maskScaleY*1.15,
+            duration: 250,
+            ease: 'Quad.easeIn',
+            onComplete:() =>{
+                //Limpieza tras completarlo
+                this.screenBorder.setVisible(false);
+                this.screenMask.setScale(this.maskScaleX, this.maskScaleY);
+                this.screenFadeSlow = null;
+            }
+        })
+    }
 
     playSlowKillAnim() {
         if (this.slowKillEffect) {
