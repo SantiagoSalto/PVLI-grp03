@@ -112,6 +112,7 @@ h3 {
   position: fixed;
   inset: 0;
   z-index: 1000;
+  cursor: pointer;
 }
 
 /* Las dos mitades del telón*/
@@ -125,12 +126,10 @@ h3 {
 
 .izquierdo {
   left: 0;
-  animation: abrir-izquierdo 2s ease-in-out 1s forwards;
 }
 
 .derecho {
   right: 0;
-  animation: abrir-derecho 2s ease-in-out 1s forwards;
 }
 
 .intro-titulo {
@@ -141,8 +140,23 @@ h3 {
   text-align: center;
   color: #f5d77a;
   font-size: 48px;
-  animation: desvanecer 0.5s 0.7s forwards;
 }
+
+.intro-aviso {
+  position: absolute;
+  top: 55%;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: #f5d77a;
+  font-size: 22px;
+}
+
+/* Al hacer clic se abre el telón y se van los textos */
+.abierto .izquierdo    { animation: abrir-izquierdo 2s ease-in-out forwards; }
+.abierto .derecho      { animation: abrir-derecho 2s ease-in-out forwards; }
+.abierto .intro-titulo { animation: desvanecer 0.5s forwards; }
+.abierto .intro-aviso  { animation: desvanecer 0.5s forwards; }
 
 @keyframes abrir-izquierdo { to { transform: translateX(-100%); } }
 @keyframes abrir-derecho   { to { transform: translateX(100%); } }

@@ -16,7 +16,13 @@ function mostrarPestana(idPanel, boton) {
   boton.classList.add('activa');
 }
 
-// Quitar el telón cuando termina de abrirse
-setTimeout(function () {
-  document.getElementById('intro').remove();
-}, 3000);
+// Abrir el telón con un clic (ese clic tambien deja sonar la musica del juego)
+function abrirTelon() {
+  var intro = document.getElementById('intro');
+  intro.classList.add('abierto');
+
+  // Quitar el telón cuando termina de abrirse
+  setTimeout(function () {
+    intro.remove();
+  }, 2000);
+}
