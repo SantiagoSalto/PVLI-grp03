@@ -1,5 +1,6 @@
 import Player from '../player/Player.js';
 import Enemy from '../Enemy.js';
+import EnemyCanon from './EnemyCanon.js';
 import Platform from '../Platform.js';
 import Box from '../structures/Box.js';
 import DestructibleBlock from '../structures/DestructibleBlock.js';
@@ -68,6 +69,8 @@ export default class PlayScene extends Phaser.Scene {
 
         // ---------------PERSONAJES---------------
         this.enemies = this.add.group();
+        this.enemyProjectiles = this.physics.add.group();
+        this.enemyCanons = [];
         map.getObjectLayer('Characters').objects.forEach((object) => {
             switch (object.name) {
                 case 'player':
@@ -79,9 +82,15 @@ export default class PlayScene extends Phaser.Scene {
                         this.getProperty(object, 'speedY') * SCALE,
                         toPx(this.getProperty(object, 'range'))));   //range en bloques
                     break;
+                case 'enemyCanon':
+                    this.enemyCanons.push(
+                    new EnemyCanon(this, object.x, object.y)
+                    );
+                 break;
 
             }
         });
+        
 
         // ---------------ESTRUCTURAS---------------
         this.boxes = this.add.group();
@@ -215,6 +224,38 @@ export default class PlayScene extends Phaser.Scene {
             enemy.destroy();
         });
 
+        //Colisiones projectile enemigo
+        this.physics.add.overlap(
+            this.enemyProjectiles,
+            this.player,
+            (projectile, player) => {
+            projectile.destroy();
+
+             if (!player.invencible) {
+            player.lives -= 1;
+            player.invencible = true;
+        }
+         }
+        );
+
+        this.physics.add.collider(
+            this.enemyProjectiles,
+            ground,
+            (projectile) => projectile.destroy()
+        );
+
+        this.physics.add.collider(
+            this.enemyProjectiles,
+            this.platforms,
+            (projectile) => projectile.destroy()
+        );
+
+        this.physics.add.collider(
+            this.enemyProjectiles,
+            this.boxes,
+            (projectile) => projectile.destroy()
+);
+
         //---------------ICONOS UI---------------
         // Vidas del jugador en el UI
         this.heart1 = this.add.image(ancho - 900, 10, 'life');
@@ -272,7 +313,7 @@ export default class PlayScene extends Phaser.Scene {
                                                            // También haré que la velocidad del juego afecte al cronómetro
         this.timeonlevelText.setText("Tiempo: " + this.timeevaluate(this.timeonlevel)); 
     
-
+        this.enemyCanons.forEach(enemy => enemy.update());
 
         // enemigos y pinchos hacen el mismo daño
         // Al tocar un enemigo o pincho en el aire, overlap hace creer al jugador que esta en el suelo y podria volver a saltar

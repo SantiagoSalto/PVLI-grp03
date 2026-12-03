@@ -19,6 +19,9 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('squirrel', './assets/Personajes/squirrel.png');
         //Enemigo
         this.load.image('enemy', './assets/Personajes/parrot.png');
+
+        this.load.image('enemy_canon', './assets/Personajes/canon.png');
+        this.load.image('enemy_projectile', './assets/Personajes/canonball.png');
         //Plataforma
         this.load.image('platform1', './assets/Suelos/hierba-1.png');
 
