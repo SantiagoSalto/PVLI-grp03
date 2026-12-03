@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TÍTULO DEL JUEGO</title>
+  <title>Proyecto Bellota</title>
   <link rel="icon" type="image/png" href="./assets/Menu/logodef.png">
   <link rel="stylesheet" href="./estilo.css">
   <script src="./script.js"></script>
@@ -21,7 +21,11 @@
   <div class="pagina">
 
     <header>
-      <h1>PROYECTO BELLOTA</h1>
+      <img class="logo" src="./assets/Menu/logodef.png" alt="Logo de KOSA Studio">
+      <div>
+        <h1>PROYECTO BELLOTA</h1>
+        <p class="lema">Una ardilla, un tesoro y muchos loros pirata</p>
+      </div>
     </header>
 
     <!-- Aquí se montará el juego de Phaser -->
@@ -41,10 +45,28 @@
       <p>Eres una ardilla exploradora y tienes que abrirte camino entre obstáculos y loros pirata para llegar antes que nadie al tesoro de la «gran bellota». Es un juego de plataformas y puzzles contrarreloj que se controla solo con el ratón.</p>
 
       <h3>Objetivo de cada nivel</h3>
-      <ol>
-        <li><b>Recoge todas las piezas del símbolo</b> (un kanji) repartidas por el nivel. Sin ellas, la salida no se abre.</li>
-        <li><b>Llega a la salida antes de que acabe el tiempo.</b></li>
-      </ol>
+      <div class="objetivos">
+        <div class="objetivo">
+          <img src="./assets/Objetos/portal.png" alt="Portal">
+          <p><b>Llega al portal</b><br>Es la salida del nivel.</p>
+        </div>
+        <div class="objetivo">
+          <span class="icono">🧩</span>
+          <p><b>Recoge las piezas</b><br>Si el nivel tiene un símbolo, el portal no se abre hasta completarlo.</p>
+        </div>
+        <div class="objetivo">
+          <span class="icono">⏱️</span>
+          <p><b>Date prisa</b><br>Cuanto antes llegues, más puntos. Si tardas más del tiempo objetivo, pierdes puntos.</p>
+        </div>
+        <div class="objetivo">
+          <img src="./assets/Menu/Heart.png" alt="Vida">
+          <p><b>Tienes 3 vidas</b><br>La lava y los pinchos del Inframundo matan de un golpe.</p>
+        </div>
+        <div class="objetivo">
+          <img src="./assets/Menu/star.png" alt="Estrella">
+          <p><b>Hasta 3 estrellas</b><br>Según la puntuación con la que termines el nivel.</p>
+        </div>
+      </div>
       <p>Por el camino te encontrarás con pinchos, plataformas que se mueven, cajas que puedes empujar, bloques frágiles que se rompen y dianas que activan mecanismos. Los loros pirata se pueden esquivar o derrotar con tus proyectiles. No hace falta derrotarlos para pasar el nivel.</p>
     </section>
 
@@ -60,8 +82,8 @@
 
       <h3>Victoria y derrota</h3>
       <ul>
-        <li><b>Ganas</b> si sales del nivel con todas las piezas y a tiempo.</li>
-        <li><b>Pierdes</b> si te quedas sin tus 3 vidas o se acaba el tiempo, y tendrás que repetir el nivel.</li>
+        <li><b>Ganas</b> si llegas al portal con todas las piezas del símbolo.</li>
+        <li><b>Pierdes</b> si te quedas sin tus 3 vidas, y tendrás que repetir el nivel. Tardar más del tiempo objetivo no te hace perder, pero te quita puntos.</li>
       </ul>
 
       <h3>Puntuación y estrellas</h3>
@@ -95,21 +117,28 @@
 
     <section id="autores" class="panel">
       <h2>KOSA Studio</h2>
-      <ul>
-        <li>Santiago Salto Molodojen</li>
-        <li>Zhuokai Zhu</li>
-        <li>Óscar Silva Urbina</li>
-        <li>Alejandro Menéndez Fierro</li>
-      </ul>
+      <div class="autores">
+        <div class="autor">Santiago Salto Molodojen</div>
+        <div class="autor">Zhuokai Zhu</div>
+        <div class="autor">Óscar Silva Urbina</div>
+        <div class="autor">Alejandro Menéndez Fierro</div>
+      </div>
       <h2>Créditos</h2>
       <p>Proyecto realizado en el Grado en Desarrollo de Videojuegos, Facultad de Informática (UCM).</p>
     </section>
 
     <section id="redes" class="panel">
-      <h2>Síguenos</h2>
-      <p><a href="https://x.com/kosa_estudios" target="_blank">X: @kosa_estudios</a></p>
-      <h2>Código</h2>
-      <p><a href="https://github.com/SantiagoSalto/PVLI-grp03" target="_blank">Repositorio en GitHub</a></p>
+      <h2>Síguenos y mira el código</h2>
+      <div class="redes">
+        <a class="red" href="https://x.com/kosa_estudios" target="_blank">
+          <span class="icono">𝕏</span>
+          <b>X (Twitter)</b><br>@kosa_estudios
+        </a>
+        <a class="red" href="https://github.com/SantiagoSalto/PVLI-grp03" target="_blank">
+          <span class="icono">💻</span>
+          <b>GitHub</b><br>Repositorio del juego
+        </a>
+      </div>
     </section>
 
     <footer>

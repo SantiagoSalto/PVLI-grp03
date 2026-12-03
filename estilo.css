@@ -1,7 +1,7 @@
 body {
   margin: 0;
-  background-color: #fbf6e3;
-  color: #3a3326;
+  background-color: #3b2a1e;
+  color: #f3e9d2;
   font-family: Georgia, serif;
   line-height: 1.6;
 }
@@ -12,40 +12,75 @@ body {
   padding: 40px 20px;
 }
 
+/* Cabecera con logo y título sobre la imagen del bosque */
+header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 30px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./assets/Mapa/islandfirst.png');
+  background-size: cover;
+  background-position: center;
+  color: #f5d77a;
+}
+
+.logo {
+  width: 90px;
+}
+
 header h1 {
   font-size: 40px;
-  margin-top: 0;
+  margin: 0;
+}
+
+.lema {
+  margin: 0;
+  color: #fbf6e3;
+  font-style: italic;
 }
 
 /* Aquí se colocará el juego de Phaser */
 #game {
   width: 100%;
   margin: 0 auto 30px;
+  border: 6px solid #b5823f;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(58, 51, 38, 0.35);
 }
 
-/* Pestañas */
+/* Pestañas con botones redondeados */
 nav {
-  border-bottom: 1px solid #b5a77a;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #6b5440;
 }
 
 .pestana {
-  background: none;
-  border: none;
-  padding: 10px 15px;
+  background: #4e3828;
+  border: 1px solid #6b5440;
+  border-radius: 20px;
+  padding: 8px 16px;
   font-family: Georgia, serif;
   font-size: 16px;
-  color: #7a6f5a;
+  color: #d8c9a8;
   cursor: pointer;
 }
 
 .pestana:hover {
-  color: #3a3326;
+  background: #66492f;
+  color: #fbf6e3;
 }
 
 .pestana.activa {
-  color: #3a3326;
+  background: #b5651d;
+  border-color: #b5651d;
+  color: white;
   font-weight: bold;
-  border-bottom: 3px solid #b5651d;
 }
 
 /* Contenido de cada pestaña */
@@ -60,39 +95,55 @@ nav {
 
 h2 {
   font-size: 22px;
-}
-
-a {
-  color: #b5651d;
-}
-
-footer {
-  margin-top: 30px;
-  padding-top: 15px;
-  border-top: 1px solid #b5a77a;
-  color: #7a6f5a;
-  font-size: 14px;
+  color: #f5d77a;
 }
 
 h3 {
   font-size: 18px;
   margin-bottom: 5px;
+  color: #f5d77a;
+}
+
+a {
+  color: #e0a050;
+}
+
+footer {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid #6b5440;
+  color: #c9b896;
+  font-size: 14px;
+}
+
+/* Estilo común de todas las tarjetas */
+.mundo, .objetivo, .red, .autor {
+  background: #ddd2b8;
+  color: #3a3326;
+  border: 1px solid #b8a682;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(58, 51, 38, 0.15);
+}
+
+/* Las tarjetas de mundos y redes crecen un poco al pasar el ratón */
+.mundo, .red {
+  transition: transform 0.2s;
+}
+
+.mundo:hover, .red:hover {
+  transform: scale(1.05);
 }
 
 /* Pestaña Mundos */
 .mundos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
 .mundo {
   margin: 0;
-  background: #fffaf0;
-  border: 1px solid #d8cba3;
-  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 3px 8px rgba(58, 51, 38, 0.15);
 }
 
 .mundo img {
@@ -107,15 +158,77 @@ h3 {
   font-size: 15px;
 }
 
-/* Intro: telón de teatro */
+/* Objetivo de cada nivel */
+.objetivos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.objetivo {
+  padding: 15px 10px;
+  text-align: center;
+}
+
+.objetivo img {
+  height: 60px;
+}
+
+.objetivo .icono {
+  display: block;
+  font-size: 45px;
+  line-height: 60px;
+}
+
+.objetivo p {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+/* Redes */
+.redes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.red {
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.red .icono {
+  display: block;
+  font-size: 40px;
+}
+
+/* Autores */
+.autores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.autor {
+  border-left: 5px solid #b5651d;
+  padding: 15px;
+  font-weight: bold;
+}
+
+/* Intro con telón de teatro */
 #intro {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1000;
   cursor: pointer;
 }
 
-/* Las dos mitades del telón*/
+/* Las dos mitades del telón */
 .telon {
   position: absolute;
   top: 0;
@@ -132,23 +245,22 @@ h3 {
   right: 0;
 }
 
-.intro-titulo {
+/* Textos del telón */
+.intro-titulo, .intro-aviso {
   position: absolute;
-  top: 40%;
   width: 100%;
   margin: 0;
   text-align: center;
   color: #f5d77a;
+}
+
+.intro-titulo {
+  top: 40%;
   font-size: 48px;
 }
 
 .intro-aviso {
-  position: absolute;
   top: 55%;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-  color: #f5d77a;
   font-size: 22px;
 }
 
