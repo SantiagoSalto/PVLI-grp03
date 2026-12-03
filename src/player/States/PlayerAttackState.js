@@ -136,6 +136,8 @@ export default class PlayerAttackState extends BaseState {
         const scene = player.scene;
         const shot = this.getShot(player);
 
+        scene.audioManager.playSfx('sfx_throw');
+
         // Sin arrastre: lanzamiento fallido, sale sin fuerza delante del player y cae
         if (!shot) {
             let side = 1;

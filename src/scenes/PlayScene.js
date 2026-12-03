@@ -36,6 +36,7 @@ export default class PlayScene extends Phaser.Scene {
         if (this.level <= 5) this.audioManager.playMusic('music_tutorial');
         else if (this.level <= 10) this.audioManager.playMusic('music_asia');
         else this.audioManager.playMusic('music_hell');
+        this.audioManager.addButtonClicks();
 
         this.background = this.add.image(ancho / 2, alto / 2, 'background3');
         this.background.setScrollFactor(0.05);
@@ -238,9 +239,9 @@ export default class PlayScene extends Phaser.Scene {
 
         // el proyectil desaparece al chocar
         this.projectiles = this.add.group();
-        this.physics.add.collider(this.projectiles, ground, (projectile) => projectile.impact());
-        this.physics.add.collider(this.projectiles, this.platforms, (projectile) => projectile.impact());
-        this.physics.add.collider(this.projectiles, this.boxes, (projectile) => projectile.impact());
+        this.physics.add.collider(this.projectiles, ground, (projectile) => this.projectileHit(projectile));
+        this.physics.add.collider(this.projectiles, this.platforms, (projectile) => this.projectileHit(projectile));
+        this.physics.add.collider(this.projectiles, this.boxes, (projectile) => this.projectileHit(projectile));
 
         // bloques destructibles: paran al jugador y a las cajas, y se rompen con un disparo
         this.physics.add.collider(this.player, this.destructibles);
@@ -248,6 +249,7 @@ export default class PlayScene extends Phaser.Scene {
         this.physics.add.overlap(this.projectiles, this.destructibles, (projectile, block) => {
             projectile.impact();
             block.destroy();
+            this.audioManager.playSfx('sfx_break');
         });
 
         // el proyectil desaparece al acertar una diana: cada disparo solo vale para una
@@ -255,6 +257,7 @@ export default class PlayScene extends Phaser.Scene {
             const group = target.group;
             projectile.impact();
             target.destroy();
+            this.audioManager.playSfx('sfx_target');
             this.checkTargets(group);
         });
 
@@ -264,6 +267,7 @@ export default class PlayScene extends Phaser.Scene {
             const wasSlowShot = projectile.IsSlowMotionShot;
             projectile.impact();
             enemy.destroy();
+            this.audioManager.playSfx('sfx_enemy_die');
             this.enemiesdefeated +=1;
             //Si se esta en slow motion y matas a un enemigo se reproduce la animacion
             if (wasSlowShot || this.gameSpeed < 1) {
@@ -388,6 +392,7 @@ export default class PlayScene extends Phaser.Scene {
         {
             this.player.lives -= 1; // Pierde una vida
             this.playerhit += 1;
+            this.audioManager.playSfx('sfx_hurt');
             this.player.invencible = true; // El jugador se vuelve invencible temporalmente
         }
         if (this.player.lives <= 0) // Cuando el jugador se queda sin vidas pierde el nivel
@@ -452,9 +457,11 @@ export default class PlayScene extends Phaser.Scene {
         this.portalSymbol.fill(piece.texture.key);
         this.uiSymbol.fill(piece.texture.key);
         piece.destroy();
+        this.audioManager.playSfx('sfx_piece');
         if (this.pieces.getLength() > 0) return;
 
         this.portalSymbol.complete();
+        this.audioManager.playSfx('sfx_portal_open');
         
         this.tweens.add({
             targets: [this.portalSymbol, this.portal, this.portalOpen],
@@ -469,6 +476,12 @@ export default class PlayScene extends Phaser.Scene {
         this.uiSymbol.complete();
         this.portal.clearTint();
         this.portalOpen = true;
+    }
+
+    //El proyectil choca con el suelo, una plataforma o una caja
+    projectileHit(projectile) {
+        projectile.impact();
+        this.audioManager.playSfx('sfx_hit');
     }
 
     //Si ya no quedan dianas del grupo aparece su plataforma

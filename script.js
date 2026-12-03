@@ -21,6 +21,13 @@ function abrirTelon() {
   var intro = document.getElementById('intro');
   intro.classList.add('abierto');
 
+  // Sonido del telón, con el volumen de efectos de Ajustes
+  var sonido = new Audio('./assets/Musicas_Sonidos/sfx_curtain.mp3');
+  var ajustes = JSON.parse(localStorage.getItem('ajustes'));
+  if (ajustes === null) sonido.volume = 0.5;
+  else sonido.volume = ajustes[0] / 100;
+  sonido.play();
+
   // Quitar el telón cuando termina de abrirse
   setTimeout(function () {
     intro.remove();

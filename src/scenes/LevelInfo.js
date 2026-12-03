@@ -1,4 +1,5 @@
 import TimersScoreManager from '../managers/TimersScoreManager.js';
+import AudioManager from '../managers/AudioManager.js';
 
 export default class LevelInfo extends Phaser.Scene {
 
@@ -13,6 +14,8 @@ export default class LevelInfo extends Phaser.Scene {
     create(){
         const ancho = this.cameras.main.width;
         const alto = this.cameras.main.height;
+
+        new AudioManager(this).addButtonClicks();
 
         this.timescoreManager = new TimersScoreManager(this);
 

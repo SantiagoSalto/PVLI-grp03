@@ -10,6 +10,7 @@ create() {
         const ancho = this.cameras.main.width;
         const alto = this.cameras.main.height;
         this.audioManager = new AudioManager(this);
+        this.audioManager.addButtonClicks();
 
         //---------FONDO NEGRO OPACO---------
         let overlay = this.add.rectangle(ancho / 2, alto / 2, ancho, alto, 0x000000);

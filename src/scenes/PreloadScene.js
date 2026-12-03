@@ -167,6 +167,19 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.audio('music_win', './assets/Musicas_Sonidos/music_win.mp3');
         this.load.audio('music_lose', './assets/Musicas_Sonidos/music_lose.mp3');
 
+        //Efectos de sonido
+        this.load.audio('sfx_jump', './assets/Musicas_Sonidos/sfx_jump.mp3');
+        this.load.audio('sfx_land', './assets/Musicas_Sonidos/sfx_land.mp3');
+        this.load.audio('sfx_throw', './assets/Musicas_Sonidos/sfx_throw.mp3');
+        this.load.audio('sfx_hurt', './assets/Musicas_Sonidos/sfx_hurt.mp3');
+        this.load.audio('sfx_hit', './assets/Musicas_Sonidos/sfx_hit.mp3');
+        this.load.audio('sfx_break', './assets/Musicas_Sonidos/sfx_break.mp3');
+        this.load.audio('sfx_target', './assets/Musicas_Sonidos/sfx_target.mp3');
+        this.load.audio('sfx_enemy_die', './assets/Musicas_Sonidos/sfx_enemy_die.mp3');
+        this.load.audio('sfx_piece', './assets/Musicas_Sonidos/sfx_piece.mp3');
+        this.load.audio('sfx_portal_open', './assets/Musicas_Sonidos/sfx_portal_open.mp3');
+        this.load.audio('sfx_click', './assets/Musicas_Sonidos/sfx_click.mp3');
+
         this.load.spritesheet('player','./assets/Personajes/Placeholder2.png',{frameWidth:64,frameHeight:64} )
         // this.load.spritesheet('player','./assets/Personajes/Placeholder.png',{frameWidth:147,frameHeight:245} )
         this.load.spritesheet('enemy','./assets/Personajes/ParrotAssets.png',{frameWidth:1024,frameHeight:1024} )

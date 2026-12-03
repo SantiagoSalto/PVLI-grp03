@@ -13,6 +13,7 @@ export default class MainMenuScene extends Phaser.Scene {
         this.background.setScale(1.3);
 
         new AudioManager(this).playMusic('music_menu');
+        new AudioManager(this).addButtonClicks();
         var play = this.add.image(ancho/ 2, alto/ 1.25, 'play');
 
         var credits = this.add.image(100, 500, 'credits');

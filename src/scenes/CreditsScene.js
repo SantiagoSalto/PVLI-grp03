@@ -1,12 +1,16 @@
+import AudioManager from '../managers/AudioManager.js';
+
 export default class CreditsScene extends Phaser.Scene {
 
 constructor() {
     super({ key: 'CreditsScene' });
 }
 
-create() {   
+create() {
         const ancho = this.cameras.main.width;
         const alto = this.cameras.main.height;
+
+        new AudioManager(this).addButtonClicks();
 
         const estilo1 = {
             fontFamily: 'Arial',

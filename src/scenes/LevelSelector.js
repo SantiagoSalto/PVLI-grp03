@@ -11,6 +11,7 @@ create() {
         const height = this.cameras.main.height;
 
         new AudioManager(this).playMusic('music_menu');            // al volver de un nivel
+        new AudioManager(this).addButtonClicks();
 
         this.background = this.add.image(width/2, height/2, 'background4');
         this.background.setScale(1.9);

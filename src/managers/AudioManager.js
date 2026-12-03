@@ -27,4 +27,24 @@ export default class AudioManager {
         if (settings === null) return 0.5;              // sin ajustes guardados: 50
         return settings[1] / 100;
     }
+
+    // efecto de sonido: suena una vez
+    playSfx(key) {
+        this.scene.sound.play(key, { volume: this.getSfxVolume() });
+    }
+
+    // volumen guardado en Ajustes (ajustes[0]), de 0 a 1
+    getSfxVolume() {
+        let settings = JSON.parse(localStorage.getItem('ajustes'));
+        if (settings === null) return 0.5;              // sin ajustes guardados: 50
+        return settings[0] / 100;
+    }
+
+    // clic al pulsar cualquier boton de la escena
+    addButtonClicks() {
+        this.scene.input.on('gameobjectdown', (pointer, gameObject) => {
+            if (document.getElementById('intro')) return;
+            if (gameObject.type === 'Image') this.playSfx('sfx_click');
+        });
+    }
 }

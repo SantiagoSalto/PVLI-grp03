@@ -13,6 +13,7 @@ constructor() {
 
         this.timescoreManager = new TimersScoreManager(this);
         new AudioManager(this).playMusic('music_win', false);  // una vez, sin bucle
+        new AudioManager(this).addButtonClicks();
 
         //Creamos manualmente rectangulo negro que ocupe toda la pantalla
         let overlay = this.add.rectangle(ancho / 2, alto / 2, ancho, alto, 0x000000);

@@ -14,7 +14,10 @@ export default class PlayerJumpState extends BaseState {
         // this.speedX = player.getSpeed(player.mouse.getX() - player.x);
 
         // la altura del salto siempre es la misma (solo desde el suelo: al volver de attack en el aire no hay impulso)
-        if (player.isGrounded()) player.setVelocityY(-player.jumpSpeed);
+        if (player.isGrounded()) {
+            player.setVelocityY(-player.jumpSpeed);
+            player.scene.audioManager.playSfx('sfx_jump');
+        }
 
         // saltar hacia el lado del cursor
         this.moveTowardsCursor(player);
@@ -31,6 +34,7 @@ export default class PlayerJumpState extends BaseState {
         // si toca el suelo (bajando) volver a move o idle
         // no vale velocity.y >= 0: sobre una plataforma que sube la velocidad es negativa
         if (player.isGrounded() && player.body.velocity.y > -player.jumpSpeed / 2) {
+            player.scene.audioManager.playSfx('sfx_land');
             if (player.wantsToMove()) player.stateMachine.setState('move');
             else player.stateMachine.setState('idle');
             return;
