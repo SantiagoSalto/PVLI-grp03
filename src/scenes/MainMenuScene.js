@@ -21,18 +21,21 @@ export default class MainMenuScene extends Phaser.Scene {
 
         play.setInteractive();
         play.on('pointerdown', () => {
+            if (document.getElementById('intro')) return;   // el telon aun esta no reacciona
             this.scene.stop();
             this.scene.start('LevelSelector'); 
         });
 
         ajustes.setInteractive();
         ajustes.on('pointerdown', () =>{
+            if (document.getElementById('intro')) return;
             //Clave para que se ejecuten las 2 escenas "al mismo tiempo"
             this.scene.launch('AjustesScene');
         });
 
         credits.setInteractive();
         credits.on('pointerdown', ()=>{
+            if (document.getElementById('intro')) return;
             this.scene.stop();
             this.scene.start('CreditsScene');
         });
