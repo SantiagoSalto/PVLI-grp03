@@ -1,6 +1,6 @@
 import Player from '../player/Player.js';
 import Enemy from '../Enemy.js';
-import EnemyCanon from './EnemyCanon.js';
+import EnemyCanon from '../EnemyCanon.js';
 import Platform from '../Platform.js';
 import Box from '../structures/Box.js';
 import DestructibleBlock from '../structures/DestructibleBlock.js';
@@ -83,7 +83,7 @@ export default class PlayScene extends Phaser.Scene {
                         toPx(this.getProperty(object, 'range'))));   //range en bloques
                     break;
                 case 'enemyCanon':
-                    this.enemyCanons.push(
+                    this.enemyCanon.push(
                     new EnemyCanon(this, object.x, object.y)
                     );
                  break;

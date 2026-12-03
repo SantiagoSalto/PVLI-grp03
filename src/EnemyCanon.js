@@ -1,5 +1,5 @@
 import {SCALE} from './Measures.js';
-impor EnemyProjectile from './EnemyProjectile'
+import EnemyProjectile from './EnemyProjectile.js'
 export default class EnemyCanon extends Phaser.GameObjects.Sprite{
 
 constructor(scene,x,y){
