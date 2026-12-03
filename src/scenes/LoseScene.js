@@ -1,3 +1,5 @@
+import AudioManager from '../managers/AudioManager.js';
+
 export default class LoseScene extends Phaser.Scene{
 
 constructor() {
@@ -7,6 +9,8 @@ constructor() {
     create(){
         const ancho = this.cameras.main.width;
         const alto = this.cameras.main.height;
+
+        new AudioManager(this).playMusic('music_lose', false);   // una vez, sin bucle
 
         //Creamos manualmente rectangulo negro que ocupe toda la pantalla
         let overlay = this.add.rectangle(ancho / 2, alto / 2, ancho, alto, 0x000000);

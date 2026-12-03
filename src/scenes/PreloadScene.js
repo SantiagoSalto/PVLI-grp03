@@ -159,6 +159,14 @@ export default class PreloadScene extends Phaser.Scene {
         
         this.load.image('projectile', './assets/Personajes/projectile.png')
 
+        //Musica
+        this.load.audio('music_menu', './assets/Musicas_Sonidos/music_menu.mp3');
+        this.load.audio('music_tutorial', './assets/Musicas_Sonidos/music_tutorial.mp3');
+        this.load.audio('music_asia', './assets/Musicas_Sonidos/music_asia.mp3');
+        this.load.audio('music_hell', './assets/Musicas_Sonidos/music_hell.mp3');
+        this.load.audio('music_win', './assets/Musicas_Sonidos/music_win.mp3');
+        this.load.audio('music_lose', './assets/Musicas_Sonidos/music_lose.mp3');
+
         this.load.spritesheet('player','./assets/Personajes/Placeholder2.png',{frameWidth:64,frameHeight:64} )
         // this.load.spritesheet('player','./assets/Personajes/Placeholder.png',{frameWidth:147,frameHeight:245} )
         this.load.spritesheet('enemy','./assets/Personajes/ParrotAssets.png',{frameWidth:1024,frameHeight:1024} )

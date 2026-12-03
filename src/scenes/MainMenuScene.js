@@ -1,3 +1,5 @@
+import AudioManager from '../managers/AudioManager.js';
+
 export default class MainMenuScene extends Phaser.Scene {
     constructor() {
         super({ key: 'MainMenuScene' }); 
@@ -9,6 +11,8 @@ export default class MainMenuScene extends Phaser.Scene {
 
         this.background = this.add.image(ancho/ 2, alto / 2, 'background1');
         this.background.setScale(1.3);
+
+        new AudioManager(this).playMusic('music_menu');
         var play = this.add.image(ancho/ 2, alto/ 1.25, 'play');
 
         var credits = this.add.image(100, 500, 'credits');

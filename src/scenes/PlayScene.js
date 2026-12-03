@@ -11,6 +11,7 @@ import PortalSymbol from '../structures/PortalSymbol.js';
 import InputManager from '../managers/InputManager.js';
 import ArrowCursor from '../managers/ArrowCursor.js';
 import TimersScoreManager from '../managers/TimersScoreManager.js';
+import AudioManager from '../managers/AudioManager.js';
 
 import { toPx, SCALE } from '../Measures.js';
 
@@ -29,6 +30,12 @@ export default class PlayScene extends Phaser.Scene {
         this.physics.world.OVERLAP_BIAS = 16; // Esto ayudará a evaluar la colisión del jugador y la caja sin que las dos se atraviesen.
 
         this.setGameSpeed(1);                                  // velocidad normal al empezar
+
+        //Musica del mundo: 1-5 tutorial, 6-10 Asia, 11-15 infierno
+        this.audioManager = new AudioManager(this);
+        if (this.level <= 5) this.audioManager.playMusic('music_tutorial');
+        else if (this.level <= 10) this.audioManager.playMusic('music_asia');
+        else this.audioManager.playMusic('music_hell');
 
         this.background = this.add.image(ancho / 2, alto / 2, 'background3');
         this.background.setScrollFactor(0.05);

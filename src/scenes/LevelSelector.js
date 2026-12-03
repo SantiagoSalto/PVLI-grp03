@@ -1,3 +1,5 @@
+import AudioManager from '../managers/AudioManager.js';
+
 export default class LevelSelector extends Phaser.Scene{
 
 constructor() {
@@ -7,6 +9,8 @@ constructor() {
 create() {
         const width = this.cameras.main.width;
         const height = this.cameras.main.height;
+
+        new AudioManager(this).playMusic('music_menu');            // al volver de un nivel
 
         this.background = this.add.image(width/2, height/2, 'background4');
         this.background.setScale(1.9);

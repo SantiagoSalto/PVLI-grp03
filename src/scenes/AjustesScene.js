@@ -1,3 +1,5 @@
+import AudioManager from '../managers/AudioManager.js';
+
 export default class AjustesScene extends Phaser.Scene{
 
 constructor() {
@@ -7,6 +9,7 @@ constructor() {
 create() {
         const ancho = this.cameras.main.width;
         const alto = this.cameras.main.height;
+        this.audioManager = new AudioManager(this);
 
         //---------FONDO NEGRO OPACO---------
         let overlay = this.add.rectangle(ancho / 2, alto / 2, ancho, alto, 0x000000);
@@ -118,6 +121,7 @@ create() {
 
             this.ajustes[0] = this.sfx = (bolita1 === gameObject) ? valorFinal : this.sfx;
             this.ajustes[1] = this.musica = (bolita2 === gameObject) ? valorFinal : this.musica;
+            if (bolita2 === gameObject) this.audioManager.setMusicVolume(valorFinal);   // se oye el cambio al arrastrar
             this.ajustes[2] = this.sens = (bolita3 === gameObject) ? valorFinal : this.sens;
         });
 
