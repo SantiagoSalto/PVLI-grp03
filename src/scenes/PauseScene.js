@@ -1,3 +1,5 @@
+import AudioManager from '../managers/AudioManager.js';
+
 export default class PauseScene extends Phaser.Scene {
 
     constructor(){
@@ -8,6 +10,8 @@ export default class PauseScene extends Phaser.Scene {
     create(){
         const ancho = this.cameras.main.width;
         const alto = this.cameras.main.height;
+
+        new AudioManager(this).addButtonClicks();
 
         //Creamos manualmente rectangulo negro que ocupe toda la pantalla
         let overlay = this.add.rectangle(ancho / 2, alto / 2, ancho, alto, 0x000000);

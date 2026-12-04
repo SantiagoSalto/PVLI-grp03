@@ -12,21 +12,41 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('background5', './assets/Mapa/asia.jpg');
         this.load.image('background6', './assets/Mapa/hell.png');
 
+        //Logo equipo: 
+        this.load.image('logo', './assets/Menu/logodef.png');
+
+        //Fondo efecto slow
+        this.load.image('fondo', '/assets/Mapa/borde.png');
+        this.load.image('fondo2', '/assets/Mapa/borde2.png');
+        
         //Provisionales
         this.load.image('play', './assets/Menu/playProvisional.png');
         this.load.image('lose', './assets/Menu/lose.png');
         //Jugador
         this.load.image('squirrel', './assets/Personajes/squirrel.png');
         //Enemigo
-        this.load.image('enemy', './assets/Personajes/parrot.png');
-
-        this.load.image('enemy_canon', './assets/Personajes/canon.png');
-        this.load.image('enemy_projectile', './assets/Personajes/canonball.png');
+        //this.load.image('enemy', './assets/Personajes/parrot.png');
         //Plataforma
         this.load.image('platform1', './assets/Suelos/hierba-1.png');
 
-        //OBJETOS INTERACTUABLES
+        //Mascarilla AURA
+        this.load.image('aura','./assets/Personajes/aura.png');
+        this.load.image('invmask','./assets/Personajes/invmask.png');
+        this.load.image('invmask2','./assets/Personajes/invmask2.png');
+        this.load.image('invmask3','./assets/Personajes/invmask3.png');
+        //Animacion Aura
+        this.load.spritesheet('slowaura', './assets/Personajes/natureaura.png',{
+            frameWidth: 256,
+            frameHeight: 256
+        });
 
+        this.load.spritesheet('slowaura2', './assets/Personajes/arcaneaura.png',{
+            frameWidth: 256,
+            frameHeight: 256
+        });
+
+
+        //OBJETOS INTERACTUABLES
         //Caja
         this.load.image('box', './assets/Objetos/Box.png');
         //Pincho
@@ -138,10 +158,77 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('yellowSquare', './assets/Menu/creditsSquare.png')
         
         this.load.image('projectile', './assets/Personajes/projectile.png')
+
+        //Musica
+        this.load.audio('music_menu', './assets/Musicas_Sonidos/music_menu.mp3');
+        this.load.audio('music_tutorial', './assets/Musicas_Sonidos/music_tutorial.mp3');
+        this.load.audio('music_asia', './assets/Musicas_Sonidos/music_asia.mp3');
+        this.load.audio('music_hell', './assets/Musicas_Sonidos/music_hell.mp3');
+        this.load.audio('music_win', './assets/Musicas_Sonidos/music_win.mp3');
+        this.load.audio('music_lose', './assets/Musicas_Sonidos/music_lose.mp3');
+
+        //Efectos de sonido
+        this.load.audio('sfx_jump', './assets/Musicas_Sonidos/sfx_jump.mp3');
+        this.load.audio('sfx_land', './assets/Musicas_Sonidos/sfx_land.mp3');
+        this.load.audio('sfx_throw', './assets/Musicas_Sonidos/sfx_throw.mp3');
+        this.load.audio('sfx_hurt', './assets/Musicas_Sonidos/sfx_hurt.mp3');
+        this.load.audio('sfx_hit', './assets/Musicas_Sonidos/sfx_hit.mp3');
+        this.load.audio('sfx_break', './assets/Musicas_Sonidos/sfx_break.mp3');
+        this.load.audio('sfx_target', './assets/Musicas_Sonidos/sfx_target.mp3');
+        this.load.audio('sfx_enemy_die', './assets/Musicas_Sonidos/sfx_enemy_die.mp3');
+        this.load.audio('sfx_piece', './assets/Musicas_Sonidos/sfx_piece.mp3');
+        this.load.audio('sfx_portal_open', './assets/Musicas_Sonidos/sfx_portal_open.mp3');
+        this.load.audio('sfx_click', './assets/Musicas_Sonidos/sfx_click.mp3');
+
+        this.load.spritesheet('player','./assets/Personajes/Placeholder2.png',{frameWidth:64,frameHeight:64} )
+        // this.load.spritesheet('player','./assets/Personajes/Placeholder.png',{frameWidth:147,frameHeight:245} )
+        this.load.spritesheet('enemy','./assets/Personajes/ParrotAssets.png',{frameWidth:1024,frameHeight:1024} )
     }
 
     create() {
-        this.scene.stop();          
+        // Animaciones
+        this.anims.create({
+            key: 'player_idle',
+            frames: this.anims.generateFrameNumbers('player', { start: 0, end: 3 }),
+            frameRate: 6,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'player_walk',
+            frames: this.anims.generateFrameNumbers('player', { start: 11*3+1, end: 11*3+7 }),
+            frameRate: 8,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'player_run',
+            frames: this.anims.generateFrameNumbers('player', { start: 11*5+1, end: 11*5+7 }),
+            frameRate: 12,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'player_jump',
+            frames: this.anims.generateFrameNumbers('player', { start:11*8+3, end: 11*8 +8 }),
+            // frames: this.anims.generateFrameNumbers('player', { start:11*7+3, end: 11*7+7 }),
+            frameRate: 8,
+            repeat: 0                                           // una sola vez, se queda en el ultimo frame
+        });
+
+        console.log('¿Existe la textura enemy?', this.textures.exists('enemy'));
+
+        this.anims.create({
+        key: 'enemy_fly',
+        frames: this.anims.generateFrameNumbers('enemy', {
+            start: 0,
+            end: 4
+        }),
+        frameRate: 8,
+        repeat: -1
+         });
+
+        console.log('¿Existe enemy_fly?', this.anims.exists('enemy_fly'));
+
+
+        this.scene.stop();
         this.scene.start('MainMenuScene'); 
         
     }

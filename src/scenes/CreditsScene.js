@@ -1,3 +1,5 @@
+import AudioManager from '../managers/AudioManager.js';
+
 export default class CreditsScene extends Phaser.Scene {
 
 constructor() {
@@ -8,24 +10,7 @@ create() {
         const ancho = this.cameras.main.width;
         const alto = this.cameras.main.height;
 
-        this.background = this.add.image(ancho/2, alto/2, 'background3');
-
-        //fondo negro titulo
-        let overlay = this.add.rectangle(ancho / 2, 60, ancho/2-35, alto/6-5, 0x000000);
-        overlay.setAlpha(0.6); // 60% de opacidad. Oscurece Main Menu
-
-        //Borde titulo
-        var title= this.add.image(ancho/2, 60, 'border');
-        title.setDisplaySize(ancho/2, alto/6);
-
-        //----------TITULO----------
-        var titleTexto = this.add.text(ancho/2, 50, 'Créditos', {
-            fontFamily: 'Arial',
-            fontSize: '48px',
-            color: '#ffffffff',
-            fontStyle: 'bold'
-        });
-        titleTexto.setOrigin(0.5);
+        new AudioManager(this).addButtonClicks();
 
         const estilo1 = {
             fontFamily: 'Arial',
@@ -40,14 +25,25 @@ create() {
             color: '#ffffffff',
             fontStyle: 'bold'
         }
+        //----------------BACKGROUND-----------------
+        this.background = this.add.image(ancho/2, alto/2, 'background3');
+
+        //--------------------------TÍTULO--------------------------
+        let overlay = this.add.rectangle(ancho / 2, 60, ancho/2-5, alto/6-5, 0x000000);
+        overlay.setAlpha(0.6); // 60% de opacidad. Oscurece Main Menu
+        this.titulo = this.crearBordeConTexto(ancho / 2, 60, ancho / 2, alto / 6, 'border', 'Créditos');
+  
 
         //------------STUDIO----------
-        const margenIzquierdo = this.background.x - (this.background.displayWidth/2) + 100;
-        let studio = this.add.text(50, 150, 'Realizado por KOSA studios: ', estilo1);
-        studio.setFill('green');
-        //--------------------BLOQUES DE CREDITOS--------------
+        //Bloque opaco fondo
+        let overlay2 = this.add.rectangle(180, 160, ancho/3-5, alto/10-5, 0x000000);
+        overlay2.setAlpha(0.6);
+        this.studio = this.crearBordeConTexto(180, 160, ancho/3, alto/10, 'border','Hecho por: KOSA Studios', {fontSize: '18px', color: '#ffffff'});
 
-        let assets = this.add.text(ancho/2 - 100,200, 'Assets utilizados ', estilo2);
+        //--------------------BLOQUES DE CREDITOS--------------
+        let overlay3 = this.add.rectangle(ancho/2+30, 180, ancho/3-5, alto/8-5, 0x000000);
+        overlay3.setAlpha(0.6);
+        this.assets = this.crearBordeConTexto(ancho/2+30, 180, ancho/3, alto/8, 'border', 'Assets Utilizados', estilo2);
 
         let sonido = this.add.image(150, alto/1.45, 'yellowSquare');
         sonido.setScale(1.5);
@@ -79,9 +75,6 @@ create() {
         titlemusic.setOrigin(0.5, 0)
         titlevisuales.setOrigin(0.5, 0)
 
-
-
-
         //Boton exit
         var exit = this.add.image(ancho-50, 50, 'exit');
         exit.setInteractive();
@@ -92,4 +85,35 @@ create() {
         });
     }
 
+    //Funcion auxiliar para crear facilmente bordes, con texto centrado.
+    crearBordeConTexto(x, y, anchoCaja, altoCaja, textura, texto, estiloPersonalizado = {}) 
+    {
+    //Principio del 9-Slice Scaling (Para que los bordes de la imagen no esten distorsionados)
+    const borde = this.add.nineslice(
+        x,          //Posicion x
+        y,          //Posicion y
+        textura,    //Textura del borde
+        0,          //Frame de la imagen: 0 (Imagen sin frames)
+        anchoCaja,  //Ancho total a estirar
+        altoCaja,   //Alto total a estirar
+        16,         // Borde Izquierda
+        16,         // Borde Derecha
+        16,         // Borde Arriba
+        16);        // Borde Abajo
+
+    
+    //Declaro el texto con un estilo por defecto
+    const contenido = this.add.text(x, y,texto,{
+        fontFamily: 'Arial',
+        fontSize: '48px',
+        color: '#ffffff',
+        fontStyle: 'bold'
+    }).setOrigin(0.5); //Centrado del texto
+
+    //Como ya tengo varios estilos creados, declaro un parametro para dar la posibilidad
+    //de asignar uno nuevo o cambiar algunos detalles menores del por defecto
+    contenido.setStyle(estiloPersonalizado);
+
+    return { borde, contenido };
+    }
 }

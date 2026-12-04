@@ -8,27 +8,48 @@ import { SCALE } from '../Measures.js';
 export default class Player extends Phaser.Physics.Arcade.Sprite {
 
     constructor(scene, x, y) {
-        super(scene, x, y, 'squirrel');
+        super(scene, x, y, 'player');
 
         scene.add.existing(this);                              // agregar sprite
         scene.physics.add.existing(this);                      // activar fisicas
         this.setCollideWorldBounds(true);                      // colision con bordes
 
+        //Efectos ataque lento
+        this.shine = this.scene.add.sprite(x,y,'aura'); //efecto
+        this.shine.setScale(1 * SCALE);
+        this.maskShape = this.scene.add.sprite(x,y,'invmask'); //mascara
+        this.maskShape.setScale(1 * SCALE);
+        this.maskShape.setVisible(false);
+        this.shine.setVisible(false); //aura invisible hasta que se de el caso
+        this.shine.enableFilters();
+        this.shine.filters.external.addMask(this.maskShape);
+        this.maskOffset =  {x: 0, y: 0};
+
         //Cambios suavizado eje Y
         this.setGravityY(550 * SCALE);                                  // gravedad
         this.body.setMaxVelocityY(900 * SCALE); //900                   // velocidad maxima de caida (si es mayor atraviesa el suelo de Tiled)
         this.body.setDragY(20 * SCALE)                                  //Añade ligera resistencia al aire vertical
+        //tamaños spritesheet 1
+        // this.setScale(0.28 * SCALE);        
+        // this.body.setSize(86, 214);         
+        // this.body.setOffset(37, 38);
+        
+        //tamaño spritesheet 2
+        this.setScale(1.4 * SCALE);      
+        this.body.setSize(32, 48);   
+        this.body.setOffset(16, 16);
 
-        this.setScale(0.15 * SCALE);                                   // tamaño en pantalla
-        this.body.setSize(300, 400);                           // hitbox ajustada
-        this.body.setOffset(130, 70);                          // colocar hitbox
+        //Tamaños png ardilla
+        // this.setScale(0.15 * SCALE);                            // tamaño en pantalla
+        // this.body.setSize(300, 400);                           // hitbox ajustada
+        // this.body.setOffset(130, 70);                          // colocar hitbox
 
         // movimiento
         this.walkSpeed = 120 * SCALE;                                  // velocidad andando
         //nuevos
         this.maxSpeedMultiplier = 4.2;                              //velocidad maxima = 120 *4.2 = 504
         this.maxSpeedDistance = 250 * SCALE;                        //Distna cia a la que ya no acelera mas
-
+        this.runSpeedAnimation = 300 * SCALE;                       //300 porque es aprox la mitad entre 120 y 504 (vel andar y vel max)
         this.stopDistance = 5 * SCALE;                                 // distancia al cursor para pararse
 
         // salto
@@ -62,6 +83,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     }
     preUpdate(t, dt)
     {
+        super.preUpdate(t, dt);                                // necesario para que avancen las animaciones
+
         //Hang time = Flotando unos instantes cuando llega a punto maximo de salto
         if (!this.isGrounded()) {
             // Si la velocidad vertical es cercana a 0 (está en la cúspide del salto)
@@ -84,6 +107,13 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
                 this.invincibilityframe = 0;
             }
         }
+
+        //sigue a player efecto
+        if (this.shine.visible){
+            this.shine.setPosition(this.x, this.y);
+            this.maskShape.setPosition(this.x + this.maskOffset.x, this.y + this.maskOffset.y);
+        }
+
         else this.setAlpha(1);
     }
     update(time, delta) {
@@ -137,4 +167,27 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         // touching.down cuenta tambien las cajas (onFloor solo cuenta objetos inmoviles)
         return this.body.onFloor() || this.body.touching.down;
     }
+    slowEffect(){
+    if(this.tweenSlow && this.tweenSlow.isPlaying()) return;
+
+    this.shine.setVisible(true);
+
+     this.tweenSlow = this.scene.tweens.add({
+            targets: this.maskOffset,
+            y: { from: -32, to: 40 },
+            duration: 800,
+            repeat:-1,
+            yoyo: true,
+            ease: 'Sine.easeInOut',
+        });
+    }
+    
+    stopSlowEffect(){
+        if(this.tweenSlow){
+            this.tweenSlow.stop(); //Lo para
+            this.tweenSlow = null;
+        }
+        this.shine.setVisible(false);
+    }
+
 }
