@@ -31,7 +31,23 @@ export default class LevelInfo extends Phaser.Scene {
         this.background = this.add.image(ancho/2, alto/2, 'blueSquare');
         this.background.setScale(3);
 
-        //---------ESTRELLAS---------      
+        // Nivel
+        const tituloY = this.background.y - this.background.displayHeight/2 - 6;
+
+        let bloqueTitulo = this.add.image(ancho/2, tituloY, 'blueSquare');
+        bloqueTitulo.setScale(2, 0.45); //mas ancho que alto
+
+        let titulo = this.add.text(ancho/2, tituloY, "Nivel " + this.level, {
+            fontFamily: 'Arial',
+            fontSize: '28px',
+            color: '#ffffffff',
+            fontStyle: 'bold',
+            stroke: '#000000',
+            strokeThickness: 4
+        });
+        titulo.setOrigin(0.5);
+
+        //---------ESTRELLAS---------
         //Hecho sin contenedores
         const estrellaX = ancho/2 -100;
         const estrellaY = alto/3.5; 

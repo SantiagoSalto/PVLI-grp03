@@ -105,6 +105,17 @@ create() {
                 this.scene.launch('LevelInfo', { level: i + 1 });
             });
 
+            // Numero del nivel encima del boton (no es interactivo, asi el click llega al boton)
+            const numero = this.add.text(pos.x, pos.y, i + 1, {
+                fontFamily: 'Arial',
+                fontSize: '28px',
+                color: '#ffffff',
+                fontStyle: 'bold',
+                stroke: '#000000',
+                strokeThickness: 4
+            });
+            numero.setOrigin(0.5);
+
             // 3 estrellas debajo del boton
             for (let star = 0; star < 3; star++) {
                 const conseguida = mejorpuntos[i] >= scoreManager.estrellas[i][star];
