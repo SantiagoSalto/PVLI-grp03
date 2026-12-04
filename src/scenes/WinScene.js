@@ -87,6 +87,9 @@ constructor() {
 
         var playerdamagedpoints = 0;
 
+        var top = alto/2-90;
+        var textposition = alto/2-50;
+
         if (playscene.objectivetime() > playscene.leveltimer) 
         {
             timepoints = ((playscene.objectivetime()**1.5/playscene.leveltimer)) * 100;
@@ -95,23 +98,25 @@ constructor() {
                 timepoints = 3000 + (timepoints-3000)**0.6;
             }
             puntos += timepoints;
-            var timepointstext = this.add.text(ancho/2,alto/2-50, "Tiempo tardado: +" + Math.floor(timepoints) + "pts", {
+            var timepointstext = this.add.text(ancho/2,textposition, "Tiempo tardado: +" + Math.floor(timepoints) + "pts", {
                 fontFamily: 'Arial',
                 fontSize: '16px',
                 color: 'rgb(26, 129, 0)',
                 fontStyle: 'bold'
             });
+            textposition += 20;
         }
         else if (playscene.objectivetime() < playscene.leveltimer)
         {
             timepenpoints = (playscene.objectivetime()/playscene.leveltimer)**2;
             completedpoints *= timepenpoints;
-            var timepointstext = this.add.text(ancho/2,alto/2-50, "Tiempo tardado: x" + Phaser.Math.FloorTo(timepenpoints, -3, 10) + "pts", {
+            var timepointstext = this.add.text(ancho/2,textposition, "Tiempo tardado: x" + Phaser.Math.FloorTo(timepenpoints, -3, 10) + "pts", {
                 fontFamily: 'Arial',
                 fontSize: '16px',
                 color: 'rgb(177, 0, 0)',
                 fontStyle: 'bold'
             });
+            textposition += 20;
         }
         timepointstext.setOrigin(0.5);
         if (playscene.enemiesinlevel != 0) enemiespoints = Math.floor(((playscene.enemiesdefeated/playscene.enemiesinlevel)*this.timescoreManager.enemyscoremultiplier[playscene.level - 1]) * timepenpoints);
@@ -119,49 +124,55 @@ constructor() {
 
         if (enemiespoints != 0)
         {
-            var enemypointstext = this.add.text(ancho/2,alto/2-30, "Enemigos derrotados: +" + enemiespoints + "pts", {
+            var enemypointstext = this.add.text(ancho/2,textposition, "Enemigos derrotados: +" + enemiespoints + "pts", {
                 fontFamily: 'Arial',
                 fontSize: '16px',
                 color: 'rgb(26, 129, 0)',
                 fontStyle: 'bold'
             });
             enemypointstext.setOrigin(0.5);
+            textposition += 20;
+
             puntos += enemiespoints;
         }
         if (enemiesaurapoints != 0)
         {
-            var enemyaurapointstext = this.add.text(ancho/2,alto/2-10, "Aura acumulada: +" + enemiesaurapoints + "pts", {
+            var enemyaurapointstext = this.add.text(ancho/2,textposition, "Aura acumulada: +" + enemiesaurapoints + "pts", {
                 fontFamily: 'Arial',
                 fontSize: '16px',
                 color: 'rgb(26, 129, 0)',
                 fontStyle: 'bold'
             });
             enemyaurapointstext.setOrigin(0.5);
+            textposition += 20;
+
             puntos += enemiesaurapoints;
         }
         if (playscene.playerhit != 0)
         {
             playerdamagedpoints = playscene.playerhit * 50;
-            var playerdamagetext = this.add.text(ancho/2,alto/2+10, "Daño recibido: -" + playerdamagedpoints + "pts", {
+            var playerdamagetext = this.add.text(ancho/2,textposition, "Daño recibido: -" + playerdamagedpoints + "pts", {
                 fontFamily: 'Arial',
                 fontSize: '16px',
                 color: 'rgb(177, 0, 0)',
                 fontStyle: 'bold'
             });
             playerdamagetext.setOrigin(0.5);
+            textposition += 20;
+
             puntos -= playerdamagedpoints;
         }
 
         puntos += completedpoints;
 
         //puntos += this.scene.timeonlevel;
-        var puntostext = this.add.text(ancho/2,alto/2-90, "Puntos totales: " + Math.floor(puntos), {
+        var puntostext = this.add.text(ancho/2,top, "Puntos totales: " + Math.floor(puntos), {
             fontFamily: 'Arial',
             fontSize: '20px',
             color: 'rgb(255, 255, 255)',
             fontStyle: 'bold'
         });
-        var levelcompletedpointstext = this.add.text(ancho/2,alto/2-70, "Nivel completado: +" + Math.floor(completedpoints) + "pts", {
+        var levelcompletedpointstext = this.add.text(ancho/2,top+20, "Nivel completado: +" + Math.floor(completedpoints) + "pts", {
             fontFamily: 'Arial',
             fontSize: '16px',
             color: 'rgb(26, 129, 0)',
