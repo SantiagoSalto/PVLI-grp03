@@ -1,35 +1,35 @@
-import {SCALE} from './Measures.js';
-import EnemyProjectile from './EnemyProjectile.js'
-export default class EnemyCanon extends Phaser.GameObjects.Sprite{
+import { SCALE } from './Measures.js';
+import EnemyProjectile from './EnemyProjectile.js';
 
-constructor(scene,x,y){
-    super(scene,x,y);
-    scene.add.existing(this);
+export default class EnemyCanon extends Phaser.Physics.Arcade.Sprite {
 
-    scene.add.existing(this);
-    scene.physics.add.existing(this);
+    constructor(scene, x, y) {
+        super(scene, x, y, 'enemy_canon');
 
-    this.setScale(0.1* SCALE);
+        scene.add.existing(this);
+        scene.physics.add.existing(this);
 
-    this.body.setAllowGravity(false);
-    this.body.setImmovable(true);
+        this.setScale(0.1 * SCALE);
 
+        this.body.setAllowGravity(false);
+        this.body.setImmovable(true);
 
-    //Configuracón de disparo
-    this.projectileSpeed = 450* SCALE;
-    this.fireRate =1800;
-    this.detectionRange = 700*SCALE;
+        // Configuración del disparo
+        this.projectileSpeed = 450 * SCALE;
+        this.fireRate = 3000;
+        this.detectionRange = 700 * SCALE;
 
-    //Temporizador de disparo
-    this.fireTimer = scene.time.addEvent({
-        delay: this.fireRate,
-        callback: this.shoot,
-        callbackScope :this,
-        loop: true,
-        paused: true
-    })
-}
-shoot() {
+        // Temporizador
+        this.fireTimer = scene.time.addEvent({
+            delay: this.fireRate,
+            callback: this.shoot,
+            callbackScope: this,
+            loop: true,
+            paused: false
+        });
+    }
+
+    shoot() {
 
         const player = this.scene.player;
 
@@ -49,6 +49,9 @@ shoot() {
             player.y - this.y
         ).normalize();
 
+        // Girar el cañón hacia el jugador
+        this.rotation = direction.angle();
+
         // Crear proyectil
         const projectile = new EnemyProjectile(
             this.scene,
@@ -58,22 +61,8 @@ shoot() {
             this.projectileSpeed
         );
 
+        // Añadirlo al grupo de proyectiles enemigos
         this.scene.enemyProjectiles.add(projectile);
-    }
-
-    update() {
-
-        const player = this.scene.player;
-
-        if (!player || !player.active) return;
-
-        const distance = Phaser.Math.Distance.Between(
-            this.x, this.y,
-            player.x, player.y
-        );
-
-        // Solo dispara cuando el jugador está cerca
-        this.fireTimer.paused = distance > this.detectionRange;
     }
 
     destroy(fromScene) {
@@ -84,7 +73,4 @@ shoot() {
 
         super.destroy(fromScene);
     }
-
-
-    
 }

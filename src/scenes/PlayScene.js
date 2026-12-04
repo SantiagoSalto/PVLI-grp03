@@ -66,7 +66,7 @@ export default class PlayScene extends Phaser.Scene {
         this.timeonlevelText.setScrollFactor(0); // El texto se queda quieto en la pantalla
         this.timeonlevelText.setShadow(3, 3, 'rgba(0,0,0,0.5)', 4, true, true); // Añado una sombra para que el
                                                                                   // texto siempre sea legible.
-
+  
         // ---------------PERSONAJES---------------
         this.enemies = this.add.group();
         this.enemyProjectiles = this.physics.add.group();
@@ -83,7 +83,7 @@ export default class PlayScene extends Phaser.Scene {
                         toPx(this.getProperty(object, 'range'))));   //range en bloques
                     break;
                 case 'enemyCanon':
-                    this.enemyCanon.push(
+                    this.enemyCanons.push(
                     new EnemyCanon(this, object.x, object.y)
                     );
                  break;
@@ -225,18 +225,19 @@ export default class PlayScene extends Phaser.Scene {
         });
 
         //Colisiones projectile enemigo
-        this.physics.add.overlap(
-            this.enemyProjectiles,
-            this.player,
-            (projectile, player) => {
-            projectile.destroy();
+        
+           //COLISIONES ENEMIE CANON
 
-             if (!player.invencible) {
-            player.lives -= 1;
-            player.invencible = true;
+        this.physics.add.overlap(
+        this.enemyProjectiles,
+        this.player,
+        (projectile, player) => {
+            console.log('Impacto con el jugador');
+
+            projectile.destroy();
         }
-         }
         );
+        // Proyectiles enemigos contra el escenario
 
         this.physics.add.collider(
             this.enemyProjectiles,

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="118" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="19">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="118" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="22">
  <editorsettings>
   <export target="nivel1.json" format="json"/>
  </editorsettings>
@@ -51,10 +51,7 @@
   <object id="3" name="player" x="192" y="832">
    <point/>
   </object>
-  <object id="17" name="enemyCanon" type="enemyCanon" x="787.879" y="803.03">
-   <point/>
-  </object>
-  <object id="18" x="409.091" y="112.121">
+  <object id="20" name="enemyCanon" x="778.788" y="830.303">
    <point/>
   </object>
  </objectgroup>

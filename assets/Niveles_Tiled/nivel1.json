@@ -11,6 +11,7 @@
                  "height":0,
                  "id":1,
                  "name":"platform",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -34,6 +35,7 @@
                  "height":0,
                  "id":2,
                  "name":"platform",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -68,6 +70,7 @@
                  "height":0,
                  "id":3,
                  "name":"player",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -75,6 +78,19 @@
                  "width":0,
                  "x":192,
                  "y":832
+                }, 
+                {
+                 "height":0,
+                 "id":20,
+                 "name":"enemyCanon",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":778.787878787879,
+                 "y":830.30303030303
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -91,6 +107,7 @@
                  "height":128,
                  "id":4,
                  "name":"meta",
+                 "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -102,6 +119,7 @@
                  "height":0,
                  "id":5,
                  "name":"hint",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -120,6 +138,7 @@
                  "height":0,
                  "id":6,
                  "name":"hint",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -138,6 +157,7 @@
                  "height":0,
                  "id":7,
                  "name":"hint",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -156,6 +176,7 @@
                  "height":0,
                  "id":8,
                  "name":"hint",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -174,6 +195,7 @@
                  "height":0,
                  "id":9,
                  "name":"hint",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -192,6 +214,7 @@
                  "height":0,
                  "id":10,
                  "name":"hint",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -210,6 +233,7 @@
                  "height":0,
                  "id":11,
                  "name":"hint",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -272,10 +296,10 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":12,
+ "nextobjectid":22,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.2",
+ "tiledversion":"1.12.2",
  "tileheight":32,
  "tilesets":[
         {
