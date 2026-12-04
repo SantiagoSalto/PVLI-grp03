@@ -95,15 +95,24 @@ create() {
 
         const scoreManager = new TimersScoreManager(this);
         const mejorpuntos = JSON.parse(localStorage.getItem('recordpuntos')) || scoreManager.mejorpuntos;
+        const mejortiempo = JSON.parse(localStorage.getItem('recordtiempo')) || scoreManager.mejortiempo;
 
         // Botones de los niveles
         levelPositions.forEach((pos, i) => {
+            // El nivel 1 siempre esta desbloqueado; los demas cuando se supera el anterior
+            const desbloqueado = i == 0 || mejortiempo[i - 1] > 0;
+
             const iconLevel = this.add.image(pos.x, pos.y, 'iconLevel');
             iconLevel.setScale(0.5);
-            iconLevel.setInteractive();
-            iconLevel.on('pointerdown', () => {
-                this.scene.launch('LevelInfo', { level: i + 1 });
-            });
+            if (desbloqueado) {
+                iconLevel.setInteractive();
+                iconLevel.on('pointerdown', () => {
+                    this.scene.launch('LevelInfo', { level: i + 1 });
+                });
+            }
+            else {
+                iconLevel.setTint(0x555555);   // gris oscuro: bloqueado
+            }
 
             // Numero del nivel encima del boton (no es interactivo, asi el click llega al boton)
             const numero = this.add.text(pos.x, pos.y, i + 1, {
@@ -115,6 +124,7 @@ create() {
                 strokeThickness: 4
             });
             numero.setOrigin(0.5);
+            if (!desbloqueado) numero.setAlpha(0.5);
 
             // 3 estrellas debajo del boton
             for (let star = 0; star < 3; star++) {
