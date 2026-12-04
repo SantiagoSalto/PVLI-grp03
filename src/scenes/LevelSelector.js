@@ -1,4 +1,5 @@
 import AudioManager from '../managers/AudioManager.js';
+import TimersScoreManager from '../managers/TimersScoreManager.js';
 
 export default class LevelSelector extends Phaser.Scene{
 
@@ -92,6 +93,9 @@ create() {
         // Camino de puntitos que une los niveles
         this.drawPath(levelPositions);
 
+        const scoreManager = new TimersScoreManager(this);
+        const mejorpuntos = JSON.parse(localStorage.getItem('recordpuntos')) || scoreManager.mejorpuntos;
+
         // Botones de los niveles
         levelPositions.forEach((pos, i) => {
             const iconLevel = this.add.image(pos.x, pos.y, 'iconLevel');
@@ -100,6 +104,13 @@ create() {
             iconLevel.on('pointerdown', () => {
                 this.scene.launch('LevelInfo', { level: i + 1 });
             });
+
+            // 3 estrellas debajo del boton
+            for (let star = 0; star < 3; star++) {
+                const conseguida = mejorpuntos[i] >= scoreManager.estrellas[i][star];
+                const estrella = this.add.image(pos.x + (star - 1) * 24, pos.y + 45, conseguida ? 'star' : 'nostar');
+                estrella.setScale(0.35);
+            }
         });
 
         //Boton retorno
