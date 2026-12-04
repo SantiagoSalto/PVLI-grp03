@@ -45,6 +45,8 @@ export default class PreloadScene extends Phaser.Scene {
             frameHeight: 256
         });
 
+        //
+
 
         //OBJETOS INTERACTUABLES
         //Caja
@@ -147,7 +149,7 @@ export default class PreloadScene extends Phaser.Scene {
         //Lose Scene
         this.load.image('redSquare', './assets/Menu/loseSquare.png');
         this.load.image('redbutton', './assets/Menu/button2.png')
-        this.load.image('death', './assets/Menu/death.png');
+        this.load.image('death', './assets/Menu/deathimage.png')
 
         //Ajustes barras
         this.load.image('barra', './assets/Menu/barra.png');

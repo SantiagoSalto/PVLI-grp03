@@ -26,6 +26,22 @@ export default class PauseScene extends Phaser.Scene {
         // var nostar1 = this.add.image(ancho/2, alto/2.8, 'nostar');
         // var nostar2 = this.add.image(ancho/2 + 100, alto/2.8, 'nostar');
         
+          // Titulo Pausa
+        const tituloY = this.background.y - this.background.displayHeight/2 - 6;
+
+        let bloqueTitulo = this.add.image(ancho/2, tituloY, 'greenSquare');
+        bloqueTitulo.setScale(2, 0.45); //mas ancho que alto
+
+        let titulo = this.add.text(ancho/2, tituloY, "Pausa", {
+            fontFamily: 'Arial',
+            fontSize: '28px',
+            color: '#ffffffff',
+            fontStyle: 'bold',
+            stroke: '#000000',
+            strokeThickness: 4
+        });
+        titulo.setOrigin(0.5);
+
         //Boton resume nivel
         var resume = this.add.image(ancho/2, alto/2-100, 'button');
         resume.setScale(0.5);
