@@ -86,7 +86,7 @@ export default class PauseScene extends Phaser.Scene {
 
         const posicionInicial1 = minX + (anchoBarra * (this.ajustes[0] / 100));
         const posicionInicial2 = minX + (anchoBarra * (this.ajustes[1] / 100));
-        const posicionInicial3 = minX + (anchoBarra * (this.ajustes[2] / 100));
+        const posicionInicial3 = minX + (anchoBarra * (this.ajustes[2] / 5));
 
         // Círculo 1 (SFX) - Color Rosa Oscuro (0xd946ef)
         let bolita1 = this.add.circle(posicionInicial1, sfxY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });
@@ -123,7 +123,9 @@ export default class PauseScene extends Phaser.Scene {
             // Calculamos el porcentaje recorrido y lo convertimos a un valor de 0 a 100
             const distancia = dragX - limites;
             const porcentaje = distancia / totalAncho;
-            const valorFinal = Math.round(porcentaje * 100);
+            var valorFinal;
+            if (gameObject != bolita3) valorFinal = Math.round(porcentaje * 100);
+            else valorFinal = Phaser.Math.RoundTo(porcentaje * 4 + 1, -2);
 
             // Actualizamos el texto correspondiente en tiempo real, transformando el valor numerico en texto
             texto.setText(valorFinal.toString());

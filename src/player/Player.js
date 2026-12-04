@@ -86,7 +86,9 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         super.preUpdate(t, dt);                                // necesario para que avancen las animaciones
 
         const ajustes = JSON.parse(localStorage.getItem('ajustes'));
-        this.sens = ajustes[2]/70 + 0.5;
+        //this.sens = ajustes[2]/70 + 0.5;
+        this.sens = ajustes[2];
+
         //Hang time = Flotando unos instantes cuando llega a punto maximo de salto
         if (!this.isGrounded()) {
             // Si la velocidad vertical es cercana a 0 (está en la cúspide del salto)
