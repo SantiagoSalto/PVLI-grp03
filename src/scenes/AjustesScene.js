@@ -21,7 +21,8 @@ create() {
         this.background = this.add.image(ancho/2, alto/2, 'greenSquare');
         this.background.setScale(3);
 
-        this.ajustes = [50, 50, 50];
+        this.ajustes = [50, 50, 2.5];
+        if (this.ajustes[2] > 5) this.ajustes[2] = 5;
         if (!localStorage.getItem('ajustes')) localStorage.setItem('ajustes', JSON.stringify(this.ajustes));
 
         this.ajustes = JSON.parse(localStorage.getItem('ajustes'));
@@ -68,7 +69,7 @@ create() {
 
         const posicionInicial1 = minX + (anchoBarra * (this.ajustes[0] / 100));
         const posicionInicial2 = minX + (anchoBarra * (this.ajustes[1] / 100));
-        const posicionInicial3 = minX + (anchoBarra * (this.ajustes[2] / 5));
+        const posicionInicial3 = minX + (anchoBarra * (Phaser.Math.RoundTo(this.ajustes[2] - 1, -2)) / 4);
 
         // Círculo 1 (SFX) - Color Rosa Oscuro (0xd946ef)
         let bolita1 = this.add.circle(posicionInicial1, sfxY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });

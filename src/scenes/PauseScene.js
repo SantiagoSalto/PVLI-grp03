@@ -86,7 +86,7 @@ export default class PauseScene extends Phaser.Scene {
 
         const posicionInicial1 = minX + (anchoBarra * (this.ajustes[0] / 100));
         const posicionInicial2 = minX + (anchoBarra * (this.ajustes[1] / 100));
-        const posicionInicial3 = minX + (anchoBarra * (this.ajustes[2] / 5));
+        const posicionInicial3 = minX + (anchoBarra * (Phaser.Math.RoundTo(this.ajustes[2] - 1, -2)) / 4);
 
         // Círculo 1 (SFX) - Color Rosa Oscuro (0xd946ef)
         let bolita1 = this.add.circle(posicionInicial1, sfxY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });

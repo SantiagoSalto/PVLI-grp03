@@ -23,6 +23,21 @@ constructor() {
         this.background = this.add.image(ancho/2, alto/2, 'blueSquare');
         this.background.setScale(3);
         
+        const playscene = this.scene.get('PlayScene');
+
+        var TimeWindow = this.add.image(ancho/2, alto/10, 'greenSquare');
+        TimeWindow.setScale(3.5, 0.5);
+        var TimeText = this.add.text(ancho/2, alto/10, "Tiempo tardado: " + this.timeevaluate(playscene.leveltimer) + " segundos", {
+            fontFamily: 'Arial',
+            fontSize: '20px',
+            fontStyle: 'bold',
+            color: 'rgb(255, 255, 255)',
+            stroke: '#000000ff',
+            strokeThickness: 3
+        });
+        TimeText.setOrigin(0.5);
+
+
         //Boton continuar ->level selector
         var resume = this.add.image(ancho/2, alto/2 + 70, 'bluebutton');
         resume.setScale(0.5);
@@ -48,7 +63,6 @@ constructor() {
         reset.setScale(0.5);
         reset.setInteractive();
 
-
         const estrellaX = ancho/2 -100;
         const estrellaY = alto/3.8; 
 
@@ -73,7 +87,6 @@ constructor() {
             this.scene.stop();
             this.scene.start('PlayScene'); 
         });
-        const playscene = this.scene.get('PlayScene');
 
 
         var puntos = 0;
@@ -119,8 +132,12 @@ constructor() {
             textposition += 20;
         }
         timepointstext.setOrigin(0.5);
-        if (playscene.enemiesinlevel != 0) enemiespoints = Math.floor(((playscene.enemiesdefeated/playscene.enemiesinlevel)*this.timescoreManager.enemyscoremultiplier[playscene.level - 1]) * timepenpoints);
-        if (playscene.enemiesinlevel != 0) enemiesaurapoints = Math.floor(((playscene.enemiesdefeataura/playscene.enemiesinlevel)*(this.timescoreManager.enemyscoremultiplier[playscene.level - 1]/10)) * timepenpoints);
+
+        if (playscene.enemiesinlevel != 0) 
+        {
+            enemiespoints = Math.floor(((playscene.enemiesdefeated/playscene.enemiesinlevel)*this.timescoreManager.enemyscoremultiplier[playscene.level - 1]) * timepenpoints);
+            enemiesaurapoints = Math.floor(((playscene.enemiesdefeataura/playscene.enemiesinlevel)*(this.timescoreManager.enemyscoremultiplier[playscene.level - 1]/10)) * timepenpoints);
+        }
 
         if (enemiespoints != 0)
         {
@@ -206,8 +223,8 @@ constructor() {
         let puntuacion2 = this.add.text(estrellaX + 200,estrellaY, this.getStarScore(playscene.level, 3), estiloPuntuacion);
         puntuacion2.setOrigin(0.5);
 
-        this.checkRecords(puntos, playscene.leveltimer, playscene.level);
-        
+        this.checkRecords(puntos, playscene.leveltimer, playscene.level, ancho, alto);
+
     }
     checkStar(level, star, puntos)
     {
@@ -217,23 +234,23 @@ constructor() {
     {
         return this.timescoreManager.estrellas[level-1][star-1];
     }
-    checkRecords(nuevaPuntuacion, nuevoTiempo, level)
+    checkRecords(nuevaPuntuacion, nuevoTiempo, level, ancho, alto)
     {
         if (localStorage.getItem('recordpuntos')) 
         { 
             const mejorpuntos = JSON.parse(localStorage.getItem('recordpuntos'));
             if (nuevaPuntuacion > mejorpuntos[level-1])
             {
-                console.log("¡Nuevo récord de puntuación!");
                 mejorpuntos[level-1] = Math.floor(nuevaPuntuacion);
                 localStorage.setItem('recordpuntos', JSON.stringify(mejorpuntos));
+                this.createNewScoreWindow(nuevaPuntuacion, ancho, alto);
             }
         }   
         else
         {
-            console.log("¡Nuevo récord de puntuación!");
             this.timescoreManager.mejorpuntos[level-1] = Math.floor(nuevaPuntuacion);
             localStorage.setItem('recordpuntos', JSON.stringify(this.timescoreManager.mejorpuntos))
+            this.createNewScoreWindow(nuevaPuntuacion, ancho, alto);
         }
 
         if (localStorage.getItem('recordtiempo'))
@@ -241,18 +258,52 @@ constructor() {
             const mejortiempo = JSON.parse(localStorage.getItem('recordtiempo'));
             if (nuevoTiempo < mejortiempo[level-1] || mejortiempo[level-1] == 0)
             {
-                console.log("¡Nuevo récord de tiempo!");
                 mejortiempo[level-1] = nuevoTiempo;
                 localStorage.setItem('recordtiempo', JSON.stringify(mejortiempo));
+                this.createNewTimeWindow(nuevoTiempo, ancho, alto);
             }
         }
         else 
         {
-            console.log("¡Nuevo récord de tiempo!");
             this.timescoreManager.mejortiempo[level-1] = nuevoTiempo;
             localStorage.setItem('recordtiempo', JSON.stringify(this.timescoreManager.mejortiempo))
+            this.createNewTimeWindow(nuevoTiempo, ancho, alto);
         }
+    }
+    createNewScoreWindow(completedpoints, ancho, alto)
+    {
+        var newscoreWindow = this.add.image(ancho/2, alto/1.15, 'blueSquare');
+        newscoreWindow.setScale(3.5, 0.3);
+        var newScoreText = this.add.text(ancho/2, alto/1.15, "¡Nuevo récord de puntuación: " + Math.floor(completedpoints) + " pts!", {
+            fontFamily: 'Arial',
+            fontSize: '16px',
+            color: 'rgb(0, 0, 0)',
+            fontStyle: 'bold'
+        });
+        newScoreText.setOrigin(0.5);
+    }
+    createNewTimeWindow(time, ancho, alto)
+    {
+        var newTimeWindow = this.add.image(ancho/2, alto/1.06, 'yellowSquare');
+        newTimeWindow.setScale(3.5, 0.3);
+        var newTimeText = this.add.text(ancho/2, alto/1.06, "¡Nuevo récord de tiempo: " + this.timeevaluate(time) + " segundos!", {
+            fontFamily: 'Arial',
+            fontSize: '16px',
+            color: 'rgb(0, 0, 0)',
+            fontStyle: 'bold'
+        });
+        newTimeText.setOrigin(0.5);
+    }
+    timeevaluate(seconds)
+    {
+        var str1 = Math.floor(seconds/60);
+        var str2 = Math.floor(seconds%60);
+        var str3 = Math.floor((seconds*1000)%1000);
 
+        if (str1 < 10 && str2 < 10) return "0" + str1 + ":0" + str2 + "," + str3;
+        else if (str1 < 10) return "0" + str1 + ":" + str2 + "," + str3;
+        else if (str2 < 10) return str1 + ":0" + str2 + "," + str3;
+        else return str1 + ":" + str2 + "," + str3;
     }
 };
 
