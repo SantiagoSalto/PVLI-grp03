@@ -35,6 +35,11 @@ create() {
         this.scrollSpeed = 600;   //px por segundo
         this.edgeTime = 0;
 
+        //con el raton fuera del juego no se mueve la camara
+        this.insideGame = true;
+        this.input.on('gameout', () => { this.insideGame = false; });
+        this.input.on('gameover', () => { this.insideGame = true; });
+
         //INPUT MOVIMIENTO CON RUEDA DEL RATON
         this.input.on('wheel', (pointer, gameObjects, deltaX, deltaY) =>{
             if(this.scene.isActive('LevelInfo')) return;
@@ -173,7 +178,10 @@ create() {
 
         //-1 izquierda, 1 derecha, 0 nada
         let direction = 0;
-        if (pointer.x < this.edgeMargin) {
+        if (!this.insideGame) {
+            direction = 0;
+        }
+        else if (pointer.x < this.edgeMargin) {
             direction = -1;
         }
         else if (pointer.x > width - this.edgeMargin) {
