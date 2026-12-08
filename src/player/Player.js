@@ -85,9 +85,17 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     {
         super.preUpdate(t, dt);                                // necesario para que avancen las animaciones
 
-        const ajustes = JSON.parse(localStorage.getItem('ajustes'));
-        //this.sens = ajustes[2]/70 + 0.5;
-        this.sens = ajustes[2];
+        if(localStorage.getItem('ajustes')) 
+        { 
+            const ajustes = JSON.parse(localStorage.getItem('ajustes'));
+            this.sens = ajustes[2];
+        }
+        else 
+        {
+            const ajustes = [50, 50, 2.5];
+            localStorage.setItem('ajustes', JSON.stringify(ajustes));
+            this.sens = ajustes[2];
+        }
 
         //Hang time = Flotando unos instantes cuando llega a punto maximo de salto
         if (!this.isGrounded()) {
@@ -111,6 +119,9 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
                 this.invincibilityframe = 0;
             }
         }
+        else {
+            this.setAlpha(1);
+        }
 
         //sigue a player efecto
         if (this.shine.visible){
@@ -118,7 +129,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
             this.maskShape.setPosition(this.x + this.maskOffset.x, this.y + this.maskOffset.y);
         }
 
-        else this.setAlpha(1);
     }
     update(time, delta) {
         // avanzar maquina de estados

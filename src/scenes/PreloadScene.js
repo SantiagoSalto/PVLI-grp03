@@ -181,6 +181,12 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.audio('sfx_piece', './assets/Musicas_Sonidos/sfx_piece.mp3');
         this.load.audio('sfx_portal_open', './assets/Musicas_Sonidos/sfx_portal_open.mp3');
         this.load.audio('sfx_click', './assets/Musicas_Sonidos/sfx_click.mp3');
+        this.load.audio('sfx_shine1', './assets/Musicas_Sonidos/sfx_shine1.mp3');
+        this.load.audio('sfx_shine2', './assets/Musicas_Sonidos/sfx_shine2.mp3');
+        this.load.audio('sfx_shine3', './assets/Musicas_Sonidos/sfx_shine3.mp3');
+
+
+
 
         this.load.spritesheet('player','./assets/Personajes/Placeholder2.png',{frameWidth:64,frameHeight:64} )
         // this.load.spritesheet('player','./assets/Personajes/Placeholder.png',{frameWidth:147,frameHeight:245} )

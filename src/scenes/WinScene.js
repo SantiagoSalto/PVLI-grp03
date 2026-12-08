@@ -15,6 +15,8 @@ constructor() {
         new AudioManager(this).playMusic('music_win', false);  // una vez, sin bucle
         new AudioManager(this).addButtonClicks();
 
+        this.audio = new AudioManager(this);
+
         //Creamos manualmente rectangulo negro que ocupe toda la pantalla
         let overlay = this.add.rectangle(ancho / 2, alto / 2, ancho, alto, 0x000000);
         overlay.setAlpha(0.6); // 60% de opacidad. Oscurece Main Menu
@@ -201,7 +203,17 @@ constructor() {
         let nostar = this.add.image(estrellaX, estrellaY, 'nostar');
         nostar.setScale(1.2);
         
-        if (this.checkStar(playscene.level, 1, puntos)) nostar.setTexture('star');
+        if (this.checkStar(playscene.level, 1, puntos)) {
+            nostar.setTexture('star');
+            nostar.setScale(0);
+            this.tweens.add({
+                targets: nostar, 
+                scale: 1.2,
+                duration: 400,
+                ease: 'Power2',
+                onStart:()=>{this.audio.playSfx('sfx_shine1');}
+            });
+        }
 
         let puntuacion = this.add.text(estrellaX,estrellaY, this.getStarScore(playscene.level, 1),estiloPuntuacion);
         puntuacion.setOrigin(0.5);
@@ -209,7 +221,18 @@ constructor() {
         let nostar1 = this.add.image(estrellaX + 100, estrellaY, 'nostar');
         nostar1.setScale(1.2)
 
-        if (this.checkStar(playscene.level, 2, puntos)) nostar1.setTexture('star');
+        if (this.checkStar(playscene.level, 2, puntos)) {
+            nostar1.setTexture('star');
+            nostar1.setScale(0);
+            this.tweens.add({
+                targets:nostar1,
+                scale: 1.2,
+                duration: 400, 
+                delay:500,
+                ease: 'Power2',
+                onStart:()=>{this.audio.playSfx('sfx_shine2');}
+            });
+        }
 
         let puntuacion1 = this.add.text(estrellaX + 100,estrellaY, this.getStarScore(playscene.level, 2), estiloPuntuacion);
         puntuacion1.setOrigin(0.5);
@@ -217,8 +240,18 @@ constructor() {
         let nostar2 = this.add.image(estrellaX + 200, estrellaY, 'nostar');
         nostar2.setScale(1.2)
 
-        if (this.checkStar(playscene.level, 3, puntos)) nostar2.setTexture('star');
-
+        if (this.checkStar(playscene.level, 3, puntos)) {
+            nostar2.setTexture('star');
+            nostar2.setScale(0);
+            this.tweens.add({
+                targets:nostar2,
+                scale:1.2,
+                duration: 400, 
+                delay:800,
+                ease: 'Power2',
+                onStart:()=>{this.audio.playSfx('sfx_shine3');}
+            });
+        }
 
         let puntuacion2 = this.add.text(estrellaX + 200,estrellaY, this.getStarScore(playscene.level, 3), estiloPuntuacion);
         puntuacion2.setOrigin(0.5);

@@ -35,6 +35,11 @@ create() {
         this.scrollSpeed = 600;   //px por segundo
         this.edgeTime = 0;
 
+        //con el raton fuera del juego no se mueve la camara
+        this.insideGame = true;
+        this.input.on('gameout', () => { this.insideGame = false; });
+        this.input.on('gameover', () => { this.insideGame = true; });
+
         //INPUT MOVIMIENTO CON RUEDA DEL RATON
         this.input.on('wheel', (pointer, gameObjects, deltaX, deltaY) =>{
             if(this.scene.isActive('LevelInfo')) return;
@@ -51,22 +56,18 @@ create() {
         this.buttonRight = this.add.image(width-40, height/2, 'arrow');
         this.buttonRight.setScrollFactor(0);
         this.buttonRight.setScale(0.12);
+        this.buttonRight.setDepth(1);
         this.buttonRight.setInteractive();
-        // buttonRight.on('pointerdown', ()=>{
 
-
-        // });
 
         //flecha movimiento izquierda
         this.buttonLeft = this.add.image(0+50, height/2, 'arrowblank');
         this.buttonLeft.setScrollFactor(0);
         this.buttonLeft.setScale(0.12);
         this.buttonLeft.setInteractive();
+        this.buttonLeft.setDepth(1);
         this.buttonLeft.setFlipX(true);
-        // buttonLeft.on('pointerdown', ()=> {
-
-
-        // });
+  
 
         // Posiciones de los niveles en el mapa
         const levelPositions = [
@@ -173,7 +174,10 @@ create() {
 
         //-1 izquierda, 1 derecha, 0 nada
         let direction = 0;
-        if (pointer.x < this.edgeMargin) {
+        if (!this.insideGame) {
+            direction = 0;
+        }
+        else if (pointer.x < this.edgeMargin) {
             direction = -1;
         }
         else if (pointer.x > width - this.edgeMargin) {
