@@ -119,6 +119,9 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
                 this.invincibilityframe = 0;
             }
         }
+        else {
+            this.setAlpha(1);
+        }
 
         //sigue a player efecto
         if (this.shine.visible){
@@ -126,7 +129,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
             this.maskShape.setPosition(this.x + this.maskOffset.x, this.y + this.maskOffset.y);
         }
 
-        else this.setAlpha(1);
     }
     update(time, delta) {
         // avanzar maquina de estados
