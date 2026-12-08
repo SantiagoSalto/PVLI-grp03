@@ -131,15 +131,19 @@ export default class LevelInfo extends Phaser.Scene {
 
         //--------------------BOTONES JUGAR Y SALIR--------------
         //Boton play
-        var play = this.add.image(ancho/2, alto/1.5, 'play');
-        play.setScale(0.5);
-        play.setInteractive();
-        play.on('pointerdown', () => {
+
+        var play = this.crearBordeConTexto(ancho/2, alto/1.5, 200, 50, 'greenSquare', "Jugar",{
+            fontSize: '25px',
+            stroke: '#000000ff',
+            strokeThickness: 4
+        });
+        play.borde.setInteractive();
+
+        play.borde.on('pointerdown', () => {
             this.scene.stop('LevelSelector'); //Paramos escena padre
             this.scene.stop(); //Paramos escena pop-up
             this.scene.start("PlayScene", { level: this.level }); //Iniciamos nivel
         });
-
         
         //Boton exit
         var exit = this.add.image(margenX, 120, 'exit_button');
@@ -150,16 +154,6 @@ export default class LevelInfo extends Phaser.Scene {
             this.scene.stop();
             this.scene.resume('LevelSelector'); 
         });
-
-        // USADA. DÉJARE ESTO AQUÍ POR SI ACASO
-        //Funcion a futuro:
-        // mostrarResultado(nuevaPuntuacion, nuevoTiempo){
-        // if (nuevaPuntuacion > bestScore) this.bestScore.setText(nuevaPuntuacion);
-        // if (nuevoTiempo > bestTime) this.bestTime.setText(nuevoTiempo);
-
-        //Si puntuacion > valor estrella 1 
-        //nostar.setTexture('star');
-        // };
         
     }
     timeevaluate(seconds)
@@ -184,5 +178,19 @@ export default class LevelInfo extends Phaser.Scene {
     getStarScore(level, star)
     {
         return this.timescoreManager.estrellas[level-1][star-1];
+    }
+
+    crearBordeConTexto(x, y, anchoCaja, altoCaja, textura, texto, estiloPersonalizado = {}) 
+    {
+    const borde = this.add.nineslice(x,y,textura,0,anchoCaja,altoCaja,16,16,16,16);        
+
+    const contenido = this.add.text(x, y,texto,{
+        fontFamily: 'Arial',
+        fontSize: '48px',
+        color: '#ffffff',
+        fontStyle: 'bold'
+    }).setOrigin(0.5); 
+    contenido.setStyle(estiloPersonalizado);
+    return { borde, contenido };
     }
 };

@@ -44,7 +44,7 @@ export default class AudioManager {
     addButtonClicks() {
         this.scene.input.on('gameobjectdown', (pointer, gameObject) => {
             if (document.getElementById('intro')) return;
-            if (gameObject.type === 'Image') this.playSfx('sfx_click');
+            if (gameObject.type === 'Image' || gameObject.type === 'NineSlice') this.playSfx('sfx_click');
         });
     }
 }
