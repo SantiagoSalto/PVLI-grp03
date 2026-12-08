@@ -56,22 +56,18 @@ create() {
         this.buttonRight = this.add.image(width-40, height/2, 'arrow');
         this.buttonRight.setScrollFactor(0);
         this.buttonRight.setScale(0.12);
+        this.buttonRight.setDepth(1);
         this.buttonRight.setInteractive();
-        // buttonRight.on('pointerdown', ()=>{
 
-
-        // });
 
         //flecha movimiento izquierda
         this.buttonLeft = this.add.image(0+50, height/2, 'arrowblank');
         this.buttonLeft.setScrollFactor(0);
         this.buttonLeft.setScale(0.12);
         this.buttonLeft.setInteractive();
+        this.buttonLeft.setDepth(1);
         this.buttonLeft.setFlipX(true);
-        // buttonLeft.on('pointerdown', ()=> {
-
-
-        // });
+  
 
         // Posiciones de los niveles en el mapa
         const levelPositions = [
