@@ -188,7 +188,7 @@ export default class PreloadScene extends Phaser.Scene {
 
 
 
-        this.load.spritesheet('player','./assets/Personajes/Placeholder2.png',{frameWidth:64,frameHeight:64} )
+        this.load.spritesheet('player','./assets/Personajes/player.png',{frameWidth:64,frameHeight:64} )
         // this.load.spritesheet('player','./assets/Personajes/Placeholder.png',{frameWidth:147,frameHeight:245} )
         this.load.spritesheet('enemy','./assets/Personajes/ParrotAssets.png',{frameWidth:1024,frameHeight:1024} )
     }
