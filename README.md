@@ -254,6 +254,37 @@ D
 - **Nivel 10**
 E
 ## 3.7.3 Mundo 3
+<p align="center">
+  <img src="Images/GDD/Nivel11Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 11**
+A
+<p align="center">
+  <img src="Images/GDD/Nivel12Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 12**
+B
+<p align="center">
+  <img src="Images/GDD/Nivel13Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 13**
+C
+<p align="center">
+  <img src="Images/GDD/Nivel14Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 14**
+D
+<p align="center">
+  <img src="Images/GDD/Nivel15Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 15**
+A
+
 Estos serán los objetos/obstáculos que se introducirán durante el tutorial y más adelante en el juego:
 
 - **Plataformas que se mueven:** son como cualquier plataforma por la que la ardilla puede caminar, con la diferencia de que se moverán de una dirección a la siguiente lentamente. Podemos hacer que se muevan horizontalmente, verticalmente y hasta diagonalmente según la necesidad en el nivel.
