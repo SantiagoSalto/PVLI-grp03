@@ -37,11 +37,14 @@ export default class InputManager {
 
     // posicion del raton en el mundo (pantalla + desplazamiento de la camara)
     // fuera del canvas se usa el ultimo punto guardado
+
+    // Posición X
     getX() {
         if (!this.insideGame) return this.lastX;
         return this.pointer.x + this.camera.scrollX;
     }
 
+    // Posición Y
     getY() {
         if (!this.insideGame) return this.lastY;
         return this.pointer.y + this.camera.scrollY;
