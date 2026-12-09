@@ -9,7 +9,7 @@ export default class EnemyCanon extends Phaser.Physics.Arcade.Sprite {
         scene.add.existing(this);
         scene.physics.add.existing(this);
 
-        this.setScale(0.1 * SCALE);
+        this.setScale(0.9 * SCALE);
 
         this.body.setAllowGravity(false);
         this.body.setImmovable(true);
