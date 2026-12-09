@@ -150,7 +150,7 @@ Además, en cada nivel tienes estrellas que puedes conseguir superando el nivel 
 <p align="center">
   <img src="Images/GDD/PuntosTiempo.jpg" alt="" width="500"/>
 </p>
-
+a
 ***Fórmula de puntuación por el tiempo tardado (sólo disponible cuando el tiempo objetivo del nivel > tiempo en el nivel)***
 
 3. **Derrotando enemigos a lo largo del nivel:** Para que los enemigos hagan algo más que solo ser obstáculos por los niveles, haremos que te puntúen algo de puntuación según los que has derrotado del nivel. Por ejemplo, si derrotas a 8 enemigos en un nivel donde habían 12, ganarás la misma puntuación en ese nivel que en uno donde derrotas a 4 de 6. También estará un multiplicador de valor constante (tampoco lo hemos decidido todavía, pero seguramente sea distinto que el del tiempo ahorrado en el nivel)
@@ -177,7 +177,7 @@ Además, en cada nivel tienes estrellas que puedes conseguir superando el nivel 
 2. **Sufriendo daño por el nivel:** Si recibes cualquier fuente de daño durante el nivel, se guardará si consigues completar el nivel para castigarte ligeramente por haber recibido daño. Por ahora, nuestro plan es que te quite una cantidad plana de puntuación por cada vida que pierda el jugador.
 
 <p align="center">
-  <img src="Images/GDD/NivelGanado.jpg" alt="" width="500"/>
+  <img src="Images/GDD/NivelGanado.png" alt="" width="500"/>
 </p>
 
 Se observa la pantalla de victoria del nivel. Se muestran las estrellas obtenidas por haber superado su puntuación mínima, en caso de no haber superado dicha puntuación, tendrán todavía dicho hueco vacío. Le siguen líneas de información relacionadas con la suma de puntos totales y su desglose, con todos los parámetros de puntuación que la dan o la quitan. 
@@ -303,7 +303,7 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/MainMenuInGame.jpg" alt="" width="500"/>
+  <img src="Images/GDD/MainMenuInGame.png" alt="" width="500"/>
 </p>
 
 
@@ -316,7 +316,7 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/AjustesInGame.jpg" alt="" width="500"/>
+  <img src="Images/GDD/AjustesInGame.png" alt="" width="500"/>
 </p>
 
 **Notas extra:** cuanta mayor sensibilidad en los ajustes (entre los valores 1 y 5), menos distancia/altura del cursor se necesitará para hacer que la ardilla corra/salte respectivamente. Cada barra de los ajustes, a la izquierda del deslizador, tendrá su mitad de color verde mientras que el resto se verá de negro. También se observa un botón de contorno rojo que tal y como señala su título, servirá para poder resetear todo el progreso del juego, borrando todas las puntuaciones conseguidas en todos los niveles. Se empieza de nuevo en el nivel uno, con el resto de niveles todavía por desbloquear.
@@ -331,7 +331,7 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/CreditosInGame.jpg" alt="" width="500"/>
+  <img src="Images/GDD/CreditosInGame.png" alt="" width="500"/>
 </p>
 
 Tendrá 1 línea de texto dedicada a nombrar el estudio. Aunque principalmente se centrará en dar crédito a todos los assets utilizados (ya sean nuestros o utilizados), siendo estos divididos en las secciones de Sonido, Música y Visuales/Arte.
@@ -346,7 +346,7 @@ Tendrá 1 línea de texto dedicada a nombrar el estudio. Aunque principalmente s
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/MenuPausaInGame.jpg" alt="" width="500"/>
+  <img src="Images/GDD/MenuPausaInGame.png" alt="" width="500"/>
 </p>
 
 Se presenta una ventana emergente en medio de la pantalla. Cuando sale, hace que la escena del nivel quede de fondo, con una tonalidad algo opaca. Tenemos los botones:
@@ -365,7 +365,16 @@ Se presenta una ventana emergente en medio de la pantalla. Cuando sale, hace que
   <img src="Images/GDD/Seleccion.png" alt="" width="500"/>
 </p>
 
+**Vista In Game:**
+<p align="center">
+  <img src="Images/README/NivelSelector.png" alt="" width="500"/>
+</p>
+
 A la hora de seleccionar el nivel a jugar, como el mapa de niveles es más grande que la propia cámara, haremos que si acercas el ratón al extremo de la pantalla, la cámara se mueva hacia ese lado pasados unos pocos instantes si no alejando la pantalla de ese extremo.
+
+<p align="center">
+  <img src="Images/README/DatosNivel.png" alt="" width="500"/>
+</p>
 
 Cuando el jugador pulse a un icono del nivel (es decir, un círculo que muestra las estrellas que ha conseguido el jugador si ya ha jugado el nivel, pero el cual estará vacío si no lo ha superado aún) se mostrará una ventana que indicará las estrellas conseguidas en el nivel, cómo se consiguen (requisito de puntos en el nivel para obtenerlas), la mejor puntuación en el nivel, y el mejor tiempo en el nivel, aprovechando la mecánica contrarreloj del juego y también para aportar algo de rejugabilidad al juego.
 
