@@ -45,6 +45,8 @@ export default class PreloadScene extends Phaser.Scene {
             frameHeight: 256
         });
 
+        //
+
 
         //OBJETOS INTERACTUABLES
         //Caja
@@ -147,7 +149,7 @@ export default class PreloadScene extends Phaser.Scene {
         //Lose Scene
         this.load.image('redSquare', './assets/Menu/loseSquare.png');
         this.load.image('redbutton', './assets/Menu/button2.png')
-        this.load.image('death', './assets/Menu/death.png');
+        this.load.image('death', './assets/Menu/deathimage.png')
 
         //Ajustes barras
         this.load.image('barra', './assets/Menu/barra.png');
@@ -155,8 +157,12 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('blueBar', './assets/Menu/settingsbar2.png')
         //Credits
         this.load.image('border', './assets/Menu/border.png');
+        this.load.image('border2', './assets/Menu/border2.png');
+        this.load.image('border3', './assets/Menu/border3.png');
+        this.load.image('divider', './assets/Menu/divider.png');
+
+
         this.load.image('yellowSquare', './assets/Menu/creditsSquare.png')
-        
         this.load.image('projectile', './assets/Personajes/projectile.png')
 
         //Musica
@@ -179,10 +185,16 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.audio('sfx_piece', './assets/Musicas_Sonidos/sfx_piece.mp3');
         this.load.audio('sfx_portal_open', './assets/Musicas_Sonidos/sfx_portal_open.mp3');
         this.load.audio('sfx_click', './assets/Musicas_Sonidos/sfx_click.mp3');
+        this.load.audio('sfx_shine1', './assets/Musicas_Sonidos/sfx_shine1.mp3');
+        this.load.audio('sfx_shine2', './assets/Musicas_Sonidos/sfx_shine2.mp3');
+        this.load.audio('sfx_shine3', './assets/Musicas_Sonidos/sfx_shine3.mp3');
 
-        this.load.spritesheet('player','./assets/Personajes/Placeholder2.png',{frameWidth:64,frameHeight:64} )
+
+
+
+        this.load.spritesheet('player','./assets/Personajes/player2.png',{frameWidth:64,frameHeight:64} )
         // this.load.spritesheet('player','./assets/Personajes/Placeholder.png',{frameWidth:147,frameHeight:245} )
-        this.load.spritesheet('enemy','./assets/Personajes/ParrotAssets.png',{frameWidth:1024,frameHeight:1024} )
+        this.load.spritesheet('enemy','./assets/Personajes/ParrotAssets_1.png',{frameWidth:1024,frameHeight:1024} )
     }
 
     create() {
@@ -190,7 +202,7 @@ export default class PreloadScene extends Phaser.Scene {
         this.anims.create({
             key: 'player_idle',
             frames: this.anims.generateFrameNumbers('player', { start: 0, end: 3 }),
-            frameRate: 6,
+            frameRate: 4,
             repeat: -1
         });
         this.anims.create({

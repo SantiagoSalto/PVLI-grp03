@@ -35,6 +35,11 @@ create() {
         this.scrollSpeed = 600;   //px por segundo
         this.edgeTime = 0;
 
+        //con el raton fuera del juego no se mueve la camara
+        this.insideGame = true;
+        this.input.on('gameout', () => { this.insideGame = false; });
+        this.input.on('gameover', () => { this.insideGame = true; });
+
         //INPUT MOVIMIENTO CON RUEDA DEL RATON
         this.input.on('wheel', (pointer, gameObjects, deltaX, deltaY) =>{
             if(this.scene.isActive('LevelInfo')) return;
@@ -51,22 +56,18 @@ create() {
         this.buttonRight = this.add.image(width-40, height/2, 'arrow');
         this.buttonRight.setScrollFactor(0);
         this.buttonRight.setScale(0.12);
+        this.buttonRight.setDepth(1);
         this.buttonRight.setInteractive();
-        // buttonRight.on('pointerdown', ()=>{
 
-
-        // });
 
         //flecha movimiento izquierda
         this.buttonLeft = this.add.image(0+50, height/2, 'arrowblank');
         this.buttonLeft.setScrollFactor(0);
         this.buttonLeft.setScale(0.12);
         this.buttonLeft.setInteractive();
+        this.buttonLeft.setDepth(1);
         this.buttonLeft.setFlipX(true);
-        // buttonLeft.on('pointerdown', ()=> {
-
-
-        // });
+  
 
         // Posiciones de los niveles en el mapa
         const levelPositions = [
@@ -95,15 +96,24 @@ create() {
 
         const scoreManager = new TimersScoreManager(this);
         const mejorpuntos = JSON.parse(localStorage.getItem('recordpuntos')) || scoreManager.mejorpuntos;
+        const mejortiempo = JSON.parse(localStorage.getItem('recordtiempo')) || scoreManager.mejortiempo;
 
         // Botones de los niveles
         levelPositions.forEach((pos, i) => {
+            // El nivel 1 siempre esta desbloqueado; los demas cuando se supera el anterior
+            const desbloqueado = i == 0 || mejortiempo[i - 1] > 0;
+
             const iconLevel = this.add.image(pos.x, pos.y, 'iconLevel');
             iconLevel.setScale(0.5);
-            iconLevel.setInteractive();
-            iconLevel.on('pointerdown', () => {
-                this.scene.launch('LevelInfo', { level: i + 1 });
-            });
+            if (desbloqueado) {
+                iconLevel.setInteractive();
+                iconLevel.on('pointerdown', () => {
+                    this.scene.launch('LevelInfo', { level: i + 1 });
+                });
+            }
+            else {
+                iconLevel.setTint(0x555555);   // gris oscuro: bloqueado
+            }
 
             // Numero del nivel encima del boton (no es interactivo, asi el click llega al boton)
             const numero = this.add.text(pos.x, pos.y, i + 1, {
@@ -115,6 +125,7 @@ create() {
                 strokeThickness: 4
             });
             numero.setOrigin(0.5);
+            if (!desbloqueado) numero.setAlpha(0.5);
 
             // 3 estrellas debajo del boton
             for (let star = 0; star < 3; star++) {
@@ -163,7 +174,10 @@ create() {
 
         //-1 izquierda, 1 derecha, 0 nada
         let direction = 0;
-        if (pointer.x < this.edgeMargin) {
+        if (!this.insideGame) {
+            direction = 0;
+        }
+        else if (pointer.x < this.edgeMargin) {
             direction = -1;
         }
         else if (pointer.x > width - this.edgeMargin) {

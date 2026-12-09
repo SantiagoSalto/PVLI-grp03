@@ -85,6 +85,18 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     {
         super.preUpdate(t, dt);                                // necesario para que avancen las animaciones
 
+        if(localStorage.getItem('ajustes')) 
+        { 
+            const ajustes = JSON.parse(localStorage.getItem('ajustes'));
+            this.sens = ajustes[2];
+        }
+        else 
+        {
+            const ajustes = [50, 50, 2.5];
+            localStorage.setItem('ajustes', JSON.stringify(ajustes));
+            this.sens = ajustes[2];
+        }
+
         //Hang time = Flotando unos instantes cuando llega a punto maximo de salto
         if (!this.isGrounded()) {
             // Si la velocidad vertical es cercana a 0 (está en la cúspide del salto)
@@ -107,6 +119,9 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
                 this.invincibilityframe = 0;
             }
         }
+        else {
+            this.setAlpha(1);
+        }
 
         //sigue a player efecto
         if (this.shine.visible){
@@ -114,7 +129,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
             this.maskShape.setPosition(this.x + this.maskOffset.x, this.y + this.maskOffset.y);
         }
 
-        else this.setAlpha(1);
     }
     update(time, delta) {
         // avanzar maquina de estados
@@ -129,7 +143,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     //Comprobador de zona valida para saltar
     //Aplicado en player y en ArrowCursor, para que vayan a la par
     isInJumpZone() {
-        return this.mouse.getY() < this.body.top - this.jumpMargin;
+        return this.mouse.getY() < this.body.top - this.jumpMargin / this.sens;
     }
 
     // clic con el cursor por encima de la cabeza estando en el suelo
