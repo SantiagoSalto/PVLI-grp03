@@ -105,8 +105,9 @@ create() {
         .setFlipX(true);
 
         //------------SONIDO----------
-        this.sonido = this.crearBordeConTexto(150, alto/1.60, 200, 270, 'border2','Sonido ', estilo3);
+        this.sonido = this.crearBordeConTexto(150, alto/1.60, 200, 270, 'border6','Sonido ', estilo3);
         this.sonido.contenido.setOrigin(0.5, 0).setY(this.sonido.borde.y - (this.sonido.borde.height / 2) + 20);
+        // this.sonido.borde.setTint(0x57d06a);
 
         this.fadeSonido1 = this.add.image(this.sonido.contenido.x - 40, this.sonido.contenido.y+10, 'divider')
             .setOrigin(1, 0.5)
@@ -130,9 +131,10 @@ create() {
         ).setOrigin(0.5, 0);
 
         //------------MUSICA----------
-        this.musica = this.crearBordeConTexto(ancho/2, alto/1.60, 200, 270, 'border2','Musica', estilo3);
+        this.musica = this.crearBordeConTexto(ancho/2, alto/1.60, 200, 270, 'border6','Musica', estilo3);
         this.musica.contenido.setOrigin(0.5, 0).setY(this.musica.borde.y - (this.musica.borde.height / 2) + 20);
-        
+        // this.musica.borde.setTint(0x57d06a);
+
         this.fadeMusica1 = this.add.image(this.musica.contenido.x - 40, this.musica.contenido.y+10, 'divider')
             .setOrigin(1, 0.5)
             .setScale(0.35 ,0.42)
@@ -155,7 +157,8 @@ create() {
         ).setOrigin(0.5, 0);
 
         //------------VISUALES----------
-        this.visuales = this.crearBordeConTexto(ancho-175, alto/1.60, 200, 270, 'border2','Visuales', estilo3);
+        this.visuales = this.crearBordeConTexto(ancho-175, alto/1.60, 200, 270, 'border6','Visuales', estilo3);
+        // this.visuales.borde.setTint(0x57d06a);
         this.visuales.contenido.setOrigin(0.5, 0).setY(this.visuales.borde.y - (this.visuales.borde.height / 2) + 20);
         
         this.fadeVisuales1 = this.add.image(this.visuales.contenido.x - 40, this.visuales.contenido.y+10, 'divider')
