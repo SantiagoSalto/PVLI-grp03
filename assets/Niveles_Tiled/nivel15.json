@@ -129,7 +129,7 @@
          "visible":true,
          "width":150,
          "x":0,
-         "y":0
+         "y":8960
         }, 
         {
          "draworder":"topdown",
@@ -144,14 +144,19 @@
                         {
                          "name":"speed",
                          "type":"float",
-                         "value":1
+                         "value":1.2
+                        }, 
+                        {
+                         "name":"waitPieces",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":4800,
                  "x":0,
-                 "y":8000
+                 "y":4000
                 }, 
                 {
                  "height":128,
@@ -5424,7 +5429,8 @@
                  "width":0,
                  "x":2992,
                  "y":448
-                }],
+                }, 
+        {"height":0,"id":250,"name":"hint","point":true,"properties":[{"name":"text","type":"string","value":"Empuja la caja hasta el muro alto"}],"rotation":0,"type":"","visible":true,"width":0,"x":1728,"y":3456}],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -6201,7 +6207,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":80
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -6443,7 +6449,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":80
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -6481,7 +6487,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":90
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -6519,7 +6525,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":90
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -6646,7 +6652,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":80
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -6684,7 +6690,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":90
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -6760,7 +6766,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":90
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -6918,7 +6924,7 @@
                         {
                          "name":"speedY",
                          "type":"float",
-                         "value":150
+                         "value":200
                         }, 
                         {
                          "name":"width",
@@ -7043,7 +7049,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":130
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -7069,7 +7075,7 @@
          "y":0
         }],
  "nextlayerid":5,
- "nextobjectid":250,
+ "nextobjectid":251,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.0",
