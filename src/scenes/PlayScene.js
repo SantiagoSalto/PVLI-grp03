@@ -413,6 +413,9 @@ this.physics.add.overlap(
         this.leveltimer += delta / 1000 * this.gameSpeed; // El tiempo del nivel se actualiza cada instante de update, dividido entre 1000 para
                                                            // que se exprese el tiempo en segundos y no en milisegundos.
                                                            // También haré que la velocidad del juego afecte al cronómetro
+        this.enemyCanons.forEach(enemy => {
+            enemy.update();
+        });
 
         this.timeonlevelText.setText("Tiempo: " + this.timeevaluate(this.leveltimer)); 
         this.children.bringToTop(this.timeonlevelText);

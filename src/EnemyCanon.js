@@ -1,59 +1,65 @@
 import { SCALE } from './Measures.js';
-import EnemyProjectile from './EnemyProjectile.js';
+import EnemyProjectile from './CanonProjectile.js';
 
 export default class EnemyCanon extends Phaser.Physics.Arcade.Sprite {
 
     constructor(scene, x, y) {
+
         super(scene, x, y, 'enemy_canon');
+
+        this.scene = scene;
 
         scene.add.existing(this);
         scene.physics.add.existing(this);
 
-        this.setScale(0.9 * SCALE);
-
+        // Propiedades físicas del cañón
         this.body.setAllowGravity(false);
         this.body.setImmovable(true);
 
-        // Configuración del disparo
-        this.projectileSpeed = 450 * SCALE;
-        this.fireRate = 3000;
-        this.detectionRange = 700 * SCALE;
+        // Propiedades del disparo
+        this.projectileSpeed = 450;
+        this.fireRate = 2000;
+        this.detectionRange = 700;
 
-        // Temporizador
-        this.fireTimer = scene.time.addEvent({
-            delay: this.fireRate,
-            callback: this.shoot,
-            callbackScope: this,
-            loop: true,
-            paused: false
-        });
+        // Temporizador de disparo
+        this.canShoot = true;
     }
 
-    shoot() {
+    update() {
 
         const player = this.scene.player;
 
         if (!player || !player.active) return;
 
-        // Comprobar distancia al jugador
+        // Calculamos la distancia hasta el jugador
         const distance = Phaser.Math.Distance.Between(
-            this.x, this.y,
-            player.x, player.y
+            this.x,
+            this.y,
+            player.x,
+            player.y
         );
 
-        if (distance > this.detectionRange) return;
+        // Comprobamos si está dentro del rango
+        if (distance <= this.detectionRange && this.canShoot) {
+            this.shoot(player);
+        }
+    }
 
-        // Calcular dirección hacia el jugador
+    shoot(player) {
+
+        this.canShoot = false;
+
+        // Calculamos el vector de dirección
         const direction = new Phaser.Math.Vector2(
             player.x - this.x,
             player.y - this.y
-        ).normalize();
+        );
 
-        // Girar el cañón hacia el jugador
-        this.rotation = direction.angle();
+        // Normalizamos el vector
+        direction.normalize();
 
-        // Crear proyectil
-        const projectile = new EnemyProjectile(
+        // Creamos el proyectil
+        const projectile = new CanonProjectile(
             this.scene,
             this.x,
             this.y,
@@ -61,16 +67,13 @@ export default class EnemyCanon extends Phaser.Physics.Arcade.Sprite {
             this.projectileSpeed
         );
 
-        // Añadirlo al grupo de proyectiles enemigos
+        // Lo añadimos al grupo de proyectiles
         this.scene.enemyProjectiles.add(projectile);
+
+        // Esperamos antes de volver a disparar
+        this.scene.time.delayedCall(this.fireRate, () => {
+            this.canShoot = true;
+        });
     }
-
-    destroy(fromScene) {
-
-        if (this.fireTimer) {
-            this.fireTimer.remove();
-        }
-
-        super.destroy(fromScene);
-    }
+  
 }
