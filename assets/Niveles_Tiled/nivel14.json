@@ -5337,8 +5337,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1745.21212121212,
-                 "y":1053.21212121212
+                 "x":1745.21,
+                 "y":1053.21
                 }, 
                 {
                  "height":0,
@@ -5371,7 +5371,7 @@
                  "visible":true,
                  "width":0,
                  "x":1940,
-                 "y":850.666666666667
+                 "y":850.667
                 }, 
                 {
                  "height":0,
@@ -5615,7 +5615,24 @@
                  "x":1040,
                  "y":464
                 }, 
-        {"height":0,"id":282,"name":"hint","point":true,"properties":[{"name":"text","type":"string","value":"Salta y apunta en el aire para ver la otra diana"}],"rotation":0,"type":"","visible":true,"width":0,"x":2880,"y":1696}],
+                {
+                 "height":0,
+                 "id":282,
+                 "name":"hint",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"text",
+                         "type":"string",
+                         "value":"Salta y apunta en el aire para ver la otra diana"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":2880,
+                 "y":1645
+                }],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -6364,8 +6381,8 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":4413.33333333333,
-                 "y":902.666666666667
+                 "x":4413.33,
+                 "y":902.667
                 }, 
                 {
                  "height":0,
@@ -6477,7 +6494,7 @@
                  "visible":true,
                  "width":0,
                  "x":4292,
-                 "y":3189.33333333333
+                 "y":3189.33
                 }, 
                 {
                  "height":0,
@@ -6504,7 +6521,7 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":3425.33333333333,
+                 "x":3425.33,
                  "y":1384
                 }, 
                 {
@@ -6593,7 +6610,7 @@
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
@@ -7753,12 +7770,12 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1941.21212121212,
-                 "y":950.787878787879
+                 "x":1941.21,
+                 "y":950.788
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }],
@@ -7766,7 +7783,7 @@
  "nextobjectid":283,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.0",
+ "tiledversion":"1.11.2",
  "tileheight":32,
  "tilesets":[
         {
