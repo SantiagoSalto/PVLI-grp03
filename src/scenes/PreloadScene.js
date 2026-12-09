@@ -157,8 +157,12 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('blueBar', './assets/Menu/settingsbar2.png')
         //Credits
         this.load.image('border', './assets/Menu/border.png');
+        this.load.image('border2', './assets/Menu/border2.png');
+        this.load.image('border3', './assets/Menu/border3.png');
+        this.load.image('divider', './assets/Menu/divider.png');
+
+
         this.load.image('yellowSquare', './assets/Menu/creditsSquare.png')
-        
         this.load.image('projectile', './assets/Personajes/projectile.png')
 
         //Musica
@@ -188,9 +192,9 @@ export default class PreloadScene extends Phaser.Scene {
 
 
 
-        this.load.spritesheet('player','./assets/Personajes/player.png',{frameWidth:64,frameHeight:64} )
+        this.load.spritesheet('player','./assets/Personajes/player2.png',{frameWidth:64,frameHeight:64} )
         // this.load.spritesheet('player','./assets/Personajes/Placeholder.png',{frameWidth:147,frameHeight:245} )
-        this.load.spritesheet('enemy','./assets/Personajes/ParrotAssets.png',{frameWidth:1024,frameHeight:1024} )
+        this.load.spritesheet('enemy','./assets/Personajes/ParrotAssets_1.png',{frameWidth:1024,frameHeight:1024} )
     }
 
     create() {
@@ -198,7 +202,7 @@ export default class PreloadScene extends Phaser.Scene {
         this.anims.create({
             key: 'player_idle',
             frames: this.anims.generateFrameNumbers('player', { start: 0, end: 3 }),
-            frameRate: 6,
+            frameRate: 4,
             repeat: -1
         });
         this.anims.create({

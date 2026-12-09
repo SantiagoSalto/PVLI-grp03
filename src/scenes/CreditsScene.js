@@ -32,18 +32,24 @@ create() {
         let overlay = this.add.rectangle(ancho / 2, 60, ancho/2-5, alto/6-5, 0x000000);
         overlay.setAlpha(0.6); // 60% de opacidad. Oscurece Main Menu
         this.titulo = this.crearBordeConTexto(ancho / 2, 60, ancho / 2, alto / 6, 'border', 'Créditos');
-  
+        const mitadAncho = this.titulo.borde.width/2;
+        this.fade = this.add.image(this.titulo.borde.x-mitadAncho, this.titulo.borde.y,'divider')
+        .setOrigin(1,0.5);
+        
+        this.fade2 = this.add.image(this.titulo.borde.x + mitadAncho, this.titulo.borde.y, 'divider')
+        .setOrigin(0,0.5)
+        .setFlipX(true);
 
         //------------STUDIO----------
         //Bloque opaco fondo
         let overlay2 = this.add.rectangle(180, 160, ancho/3-5, alto/10-5, 0x000000);
         overlay2.setAlpha(0.6);
-        this.studio = this.crearBordeConTexto(180, 160, ancho/3, alto/10, 'border','Hecho por: KOSA Studios', {fontSize: '18px', color: '#ffffff'});
+        this.studio = this.crearBordeConTexto(180, 160, ancho/3, alto/10, 'border2','Hecho por: KOSA Studios', {fontSize: '18px', color: '#6f3838'});
 
         //--------------------BLOQUES DE CREDITOS--------------
         let overlay3 = this.add.rectangle(ancho/2+30, 180, ancho/3-5, alto/8-5, 0x000000);
         overlay3.setAlpha(0.6);
-        this.assets = this.crearBordeConTexto(ancho/2+30, 180, ancho/3, alto/8, 'border', 'Assets Utilizados', estilo2);
+        this.assets = this.crearBordeConTexto(ancho/2+30, 180, ancho/3, alto/8, 'border3', 'Assets Utilizados', estilo2);
 
         let sonido = this.add.image(150, alto/1.45, 'yellowSquare');
         sonido.setScale(1.5);
@@ -96,10 +102,10 @@ create() {
         0,          //Frame de la imagen: 0 (Imagen sin frames)
         anchoCaja,  //Ancho total a estirar
         altoCaja,   //Alto total a estirar
-        16,         // Borde Izquierda
-        16,         // Borde Derecha
-        16,         // Borde Arriba
-        16);        // Borde Abajo
+        32,         // Borde Izquierda
+        32,         // Borde Derecha
+        32,         // Borde Arriba
+        32);        // Borde Abajo
 
     
     //Declaro el texto con un estilo por defecto
