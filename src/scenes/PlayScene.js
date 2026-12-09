@@ -195,7 +195,8 @@ export default class PlayScene extends Phaser.Scene {
                 case 'lava':
                     //Lava que sube desde (x, y) y cubre hasta el fondo del mapa; speed en bloques por segundo
                     this.lava = new Lava(this, object.x, object.y, object.width,
-                        map.heightInPixels * SCALE, toPx(this.getProperty(object, 'speed')));
+                        map.heightInPixels * SCALE, toPx(this.getProperty(object, 'speed')),
+                        this.getProperty(object, 'waitPieces'));     //true: no sube hasta tener todas las piezas
                     break;
             }
         });
