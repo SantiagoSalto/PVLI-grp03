@@ -180,17 +180,12 @@ Además, en cada nivel tienes estrellas que puedes conseguir superando el nivel 
   <img src="Images/GDD/NivelGanado.jpg" alt="" width="500"/>
 </p>
 
-***La ventana que aparece cuando se completa el nivel***
+Se observa la pantalla de victoria del nivel. Se muestran las estrellas obtenidas por haber superado su puntuación mínima, en caso de no haber superado dicha puntuación, tendrán todavía dicho hueco vacío. Le siguen líneas de información relacionadas con la suma de puntos totales y su desglose, con todos los parámetros de puntuación que la dan o la quitan. 
 
+Se observan 2 botones para poder salir de esta pantalla: 
+El botón de continuar que lleva al selector de niveles y el botón de reiniciar en caso que se quiera jugar el nivel de nuevo.
 
-
-<p align="center">
-  <img src="Images/GDD/ResultadosDemo.jpg" alt="" width="500"/>
-</p>
-
-***AVISO: (Esto es un simulador que he hecho con la ayuda del programa de desarrollo Scratch, y los gráficos/objetos usados aquí no representarán el acabado final de esta ventana)***
-
-***Una representación de lo que saldrá  cuando completes el nivel (la pantalla todavía se oscurecerá como en la versión actual y la ventana tendría un tamaño muy parecido), con las estrellas teniendo un requisito de puntuación mínima encima suya para conseguirla. Abajo estará la puntuación total junto a todos los parámetros de puntuación que dan/quitan puntuación. Si al jugador le da tiempo a pasar el nivel antes del tiempo objetivo, se sustituirá la penalización por el bonus de puntuación por tiempo ahorrado.***
+Finalmente se muestran 3 paneles más de información, uno verde, mostrando el tiempo tardado al superar el nivel, uno azul que mostrará si es que se consigue una nueva puntuación y uno dorado que indicará si es que se ha conseguido un nuevo record de tiempo. Estos 2 últimos se mostrarán siempre que se consiga una mejora en dichos campos.
 
 
 ### 3.7 Niveles
@@ -324,7 +319,7 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
   <img src="Images/GDD/AjustesInGame.jpg" alt="" width="500"/>
 </p>
 
-**Notas extra:** cuanta mayor sensibilidad en los ajustes (entre los valores 1 y 5), menos distancia/altura del cursor se necesitará para hacer que la ardilla corra/salte respectivamente. Cada barra de los ajustes, a la izquierda del deslizador, tendrá su mitad de color verde mientras que el resto se verá de negro.
+**Notas extra:** cuanta mayor sensibilidad en los ajustes (entre los valores 1 y 5), menos distancia/altura del cursor se necesitará para hacer que la ardilla corra/salte respectivamente. Cada barra de los ajustes, a la izquierda del deslizador, tendrá su mitad de color verde mientras que el resto se verá de negro. También se observa un botón de contorno rojo que tal y como señala su título, servirá para poder resetear todo el progreso del juego, borrando todas las puntuaciones conseguidas en todos los niveles. Se empieza de nuevo en el nivel uno, con el resto de niveles todavía por desbloquear.
 
 
 #### **Pantalla de créditos**
@@ -339,7 +334,7 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
   <img src="Images/GDD/CreditosInGame.jpg" alt="" width="500"/>
 </p>
 
-Tendrá 2 líneas de texto destinadas a nombrar el estudio y a los autores. Aunque principalmente se centrará en dar crédito a todos los assets utilizados (ya sean nuestros o utilizados), siendo estos divididos en las secciones de Sonido, Música y Visuales/Arte.
+Tendrá 1 línea de texto dedicada a nombrar el estudio. Aunque principalmente se centrará en dar crédito a todos los assets utilizados (ya sean nuestros o utilizados), siendo estos divididos en las secciones de Sonido, Música y Visuales/Arte.
 
 
 #### **Pantalla de pausa en un nivel**
