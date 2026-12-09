@@ -189,15 +189,71 @@ Finalmente se muestran 3 paneles más de información, uno verde, mostrando el t
 
 
 ### 3.7 Niveles
+## 3.7.1 Mundo 1
+Los 5 primeros niveles del juego, que constituyen el mundo 1, se van a utilizar para introducir al jugador a las mecánicas del juego.
+<p align="center">
+  <img src="Images/GDD/Nivel1Tiled.png" alt="" width="500"/>
+</p>
 
-Los primeros niveles del juego (unos 4 o 5) se van a utilizar para introducir al jugador a las mecánicas del juego.
-- El **primer nivel** introducirá al jugador al movimiento del personaje. 
-- El **segundo nivel** introducirá el ataque de la ardilla añadiendo unos bloques frágiles que bloquean el camino y al final unas dianas a las que hay que disparar para invocar una plataforma que lleve al final del nivel.
-- El **tercer nivel** le enseñará al jugador los enemigos más sencillos (los que se mueven verticalmente y horizontalmente sin atacar) y varias camas de pinchos que pueden hacer daño a la ardilla.
-- El **cuarto nivel** introduce brevemente las cajas irrompibles que se pueden empujar con el jugador y su proyectil de ataque.
-- El **quinto nivel** introduce la mecánica de símbolos que hay que recoger para poder salir del nivel actual
-- El **sexto nivel** en adelante irá introduciendo progresivamente los objetos y mecánicas para los puzzles que hay que completar para seguir adelante en el juego.
+- **Nivel 1** 
+Introducirá al jugador al movimiento del personaje.  
+<p align="center">
+  <img src="Images/GDD/Nivel2Tiled.png" alt="" width="500"/>
+</p>
 
+- **Nivel 2**
+Introducirá el ataque de la ardilla añadiendo unos bloques frágiles que bloquean el camino y al final unas dianas a las que hay que disparar para invocar una plataforma que lleve al final del nivel.
+<p align="center">
+  <img src="Images/GDD/Nivel3Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 3**
+Enseñará al jugador los enemigos más sencillos (los que se mueven verticalmente y horizontalmente sin atacar) y varias camas de pinchos que pueden hacer daño a la ardilla.
+<p align="center">
+  <img src="Images/GDD/Nivel4Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 4**
+Introduce brevemente las cajas irrompibles que se pueden empujar con el jugador y su proyectil de ataque.
+<p align="center">
+  <img src="Images/GDD/Nivel5Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 5**
+Introduce la mecánica de símbolos que hay que recoger para poder salir del nivel actual
+
+## 3.7.2 Mundo 2
+<p align="center">
+  <img src="Images/GDD/Nivel6Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 6**
+A
+<p align="center">
+  <img src="Images/GDD/Nivel7Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 7**
+B
+<p align="center">
+  <img src="Images/GDD/Nivel8Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 8**
+C
+<p align="center">
+  <img src="Images/GDD/Nivel9Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 9**
+D
+<p align="center">
+  <img src="Images/GDD/Nivel10Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 10**
+E
+## 3.7.3 Mundo 3
 Estos serán los objetos/obstáculos que se introducirán durante el tutorial y más adelante en el juego:
 
 - **Plataformas que se mueven:** son como cualquier plataforma por la que la ardilla puede caminar, con la diferencia de que se moverán de una dirección a la siguiente lentamente. Podemos hacer que se muevan horizontalmente, verticalmente y hasta diagonalmente según la necesidad en el nivel.
