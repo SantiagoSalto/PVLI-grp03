@@ -17,9 +17,10 @@ export default class LevelInfo extends Phaser.Scene {
 
         new AudioManager(this).addButtonClicks();
 
-        this.timescoreManager = new TimersScoreManager(this);
+        this.timescoreManager = new TimersScoreManager(this); // Manager de tiempo y puntuación para leer la puntuación, las estrellas, el tiempo tardado y el tiempo objetivo
 
-        if (!localStorage.getItem('recordpuntos')) localStorage.setItem('recordpuntos', JSON.stringify(this.timescoreManager.mejorpuntos))
+        // Coge la mejor puntuación y tiempos del almacén local si existe. Si no, crea un vacío con la ayuda del timescoreManager vacío por defecto
+        if (!localStorage.getItem('recordpuntos')) localStorage.setItem('recordpuntos', JSON.stringify(this.timescoreManager.mejorpuntos)) 
         if (!localStorage.getItem('recordtiempo')) localStorage.setItem('recordtiempo', JSON.stringify(this.timescoreManager.mejortiempo))
 
         //-------------RECTANGULO NEGRO OPACO FONDO------------
@@ -62,6 +63,7 @@ export default class LevelInfo extends Phaser.Scene {
         const mejorpuntos = JSON.parse(localStorage.getItem('recordpuntos'));
         const mejortiempo = JSON.parse(localStorage.getItem('recordtiempo')); 
  
+        //---Estrella 1---
 
         let nostar = this.add.image(estrellaX, estrellaY, 'nostar');
         nostar.setScale(1.2)
@@ -71,6 +73,7 @@ export default class LevelInfo extends Phaser.Scene {
 
         if (this.checkStar(this.level, 1, mejorpuntos[this.level-1])) nostar.setTexture('star');
 
+        //---Estrella 2---
 
         let nostar1 = this.add.image(estrellaX+ 100, estrellaY, 'nostar');
         nostar1.setScale(1.2)
@@ -79,6 +82,7 @@ export default class LevelInfo extends Phaser.Scene {
 
         if (this.checkStar(this.level, 2, mejorpuntos[this.level-1])) nostar1.setTexture('star');
 
+        //---Estrella 3---
 
         let nostar2 = this.add.image(estrellaX + 200, estrellaY, 'nostar');
         nostar2.setScale(1.2)
@@ -125,6 +129,7 @@ export default class LevelInfo extends Phaser.Scene {
 
         this.valorBestTime = this.add.text(margenIzquierdo + bestTime.displayWidth + 10, tiempoY, this.timeevaluate(mejortiempo[this.level-1]), estiloPuntos);
 
+        // Tiempo objetivo
         let TimeObjective = this.add.text(margenIzquierdo - 20, tiempoY - 70, "Tiempo objetivo: ", estiloTitulos);
 
         this.valorTimeObjective = this.add.text(margenIzquierdo + bestTime.displayWidth + 20, tiempoY - 70, this.timeevaluate(this.objectivetime()), estiloPuntos);
@@ -156,16 +161,18 @@ export default class LevelInfo extends Phaser.Scene {
         });
         
     }
-    timeevaluate(seconds)
+    timeevaluate(seconds) // El tiempo transcurrido en el nivel se pasa en el siguiente formato: {"minutos"/"segundos","milisegundos"}
     {
-        var str1 = Math.floor(seconds/60);
-        var str2 = Math.floor(seconds%60);
-        var str3 = Math.floor((seconds*1000)%1000);
+        var str1 = Math.floor(seconds/60); // Minutos
+        var str2 = Math.floor(seconds%60); // Segundos
+        var str3 = Math.floor((seconds*1000)%1000); // Milisegundos
 
-        if (str1 < 10 && str2 < 10) return "0" + str1 + ":0" + str2 + "," + str3;
-        else if (str1 < 10) return "0" + str1 + ":" + str2 + "," + str3;
-        else if (str2 < 10) return str1 + ":0" + str2 + "," + str3;
-        else return str1 + ":" + str2 + "," + str3;
+        if (str1 < 10) str1 = "0" + str1; // Añadimos ceros detrás de cada número si estos tienen solo una cifra (o menos de tres en el caso de los milisegundos)
+        if (str2 < 10) str2 = "0" + str2;
+        if (str3 < 100) str3 = "0" + str3;
+        else if (str3 < 10) str3 = "00" + str3;
+
+        return str1 + ":" + str2 + "," + str3;
     }
     objectivetime()
     {

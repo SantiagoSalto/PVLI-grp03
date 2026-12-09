@@ -371,10 +371,12 @@ constructor() {
         var str2 = Math.floor(seconds%60); // Segundos
         var str3 = Math.floor((seconds*1000)%1000); // Milisegundos
 
-        if (str1 < 10 && str2 < 10) return "0" + str1 + ":0" + str2 + "," + str3; // Añadimos ceros si los minutos/segundos solo tienen una cifra
-        else if (str1 < 10) return "0" + str1 + ":" + str2 + "," + str3;
-        else if (str2 < 10) return str1 + ":0" + str2 + "," + str3;
-        else return str1 + ":" + str2 + "," + str3;
+        if (str1 < 10) str1 = "0" + str1; // Añadimos ceros detrás de cada número si estos tienen solo una cifra (o menos de tres en el caso de los milisegundos)
+        if (str2 < 10) str2 = "0" + str2;
+        if (str3 < 100) str3 = "0" + str3;
+        else if (str3 < 10) str3 = "00" + str3;
+
+        return str1 + ":" + str2 + "," + str3;
     }
 };
 
