@@ -217,6 +217,11 @@
                          "name":"speed",
                          "type":"float",
                          "value":0.5
+                        }, 
+                        {
+                         "name":"waitPieces",
+                         "type":"bool",
+                         "value":false
                         }],
                  "rotation":0,
                  "type":"",
@@ -10936,7 +10941,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":80
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -10979,7 +10984,7 @@
                         {
                          "name":"speedY",
                          "type":"float",
-                         "value":140
+                         "value":200
                         }, 
                         {
                          "name":"width",
@@ -11081,7 +11086,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":90
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -11262,7 +11267,7 @@
                         {
                          "name":"speedY",
                          "type":"float",
-                         "value":90
+                         "value":200
                         }, 
                         {
                          "name":"width",
@@ -11295,7 +11300,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":90
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -11356,7 +11361,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":80
+                         "value":200
                         }, 
                         {
                          "name":"speedY",
@@ -11699,7 +11704,7 @@
                         {
                          "name":"speedX",
                          "type":"float",
-                         "value":150
+                         "value":200
                         }, 
                         {
                          "name":"speedY",

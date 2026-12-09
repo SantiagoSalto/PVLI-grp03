@@ -229,6 +229,7 @@
   <object id="1" name="lava" x="0" y="6272" width="3840" height="64">
    <properties>
     <property name="speed" type="float" value="0.5"/>
+    <property name="waitPieces" type="bool" value="false"/>
    </properties>
   </object>
   <object id="2" name="meta" x="2336" y="96" width="80" height="128"/>
@@ -3291,7 +3292,7 @@
    <properties>
     <property name="height" type="float" value="6"/>
     <property name="range" type="float" value="4"/>
-    <property name="speedX" type="float" value="80"/>
+    <property name="speedX" type="float" value="200"/>
     <property name="speedY" type="float" value="0"/>
     <property name="width" type="float" value="40"/>
    </properties>
@@ -3302,7 +3303,7 @@
     <property name="height" type="float" value="6"/>
     <property name="range" type="float" value="4"/>
     <property name="speedX" type="float" value="0"/>
-    <property name="speedY" type="float" value="140"/>
+    <property name="speedY" type="float" value="200"/>
     <property name="width" type="float" value="40"/>
    </properties>
    <point/>
@@ -3332,7 +3333,7 @@
    <properties>
     <property name="height" type="float" value="6"/>
     <property name="range" type="float" value="5"/>
-    <property name="speedX" type="float" value="90"/>
+    <property name="speedX" type="float" value="200"/>
     <property name="speedY" type="float" value="0"/>
     <property name="width" type="float" value="40"/>
    </properties>
@@ -3385,7 +3386,7 @@
     <property name="height" type="float" value="6"/>
     <property name="range" type="float" value="4"/>
     <property name="speedX" type="float" value="0"/>
-    <property name="speedY" type="float" value="90"/>
+    <property name="speedY" type="float" value="200"/>
     <property name="width" type="float" value="40"/>
    </properties>
    <point/>
@@ -3394,7 +3395,7 @@
    <properties>
     <property name="height" type="float" value="6"/>
     <property name="range" type="float" value="6"/>
-    <property name="speedX" type="float" value="90"/>
+    <property name="speedX" type="float" value="200"/>
     <property name="speedY" type="float" value="0"/>
     <property name="width" type="float" value="40"/>
    </properties>
@@ -3411,7 +3412,7 @@
    <properties>
     <property name="height" type="float" value="6"/>
     <property name="range" type="float" value="4"/>
-    <property name="speedX" type="float" value="80"/>
+    <property name="speedX" type="float" value="200"/>
     <property name="speedY" type="float" value="0"/>
     <property name="width" type="float" value="40"/>
    </properties>
@@ -3506,7 +3507,7 @@
    <properties>
     <property name="height" type="float" value="6"/>
     <property name="range" type="float" value="5"/>
-    <property name="speedX" type="float" value="150"/>
+    <property name="speedX" type="float" value="200"/>
     <property name="speedY" type="float" value="0"/>
     <property name="width" type="float" value="35"/>
    </properties>
