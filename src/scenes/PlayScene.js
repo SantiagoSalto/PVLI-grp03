@@ -44,16 +44,20 @@ export default class PlayScene extends Phaser.Scene {
         //Mascara efecto slowmotion de pantalla
         this.createSlowAttackEffect(ancho,alto);
 
+        //Instanciamos los managers de Input y de TimersScore
         this.inputManager = new InputManager(this);
         this.timescoreManager = new TimersScoreManager(this);
 
+
+        // Temporizador del nivel (en segundos)
         this.leveltimer = 0;
 
+        // Contador de enmigos del nivel y de los derrotados (incluyendo los eliminados con slowmotion para el bonus de puntuación por aura acumulada)
         this.enemiesinlevel = 0;
-
         this.enemiesdefeated = 0;
         this.enemiesdefeataura = 0;
 
+        // Veces que el jugador ha recibido daño. Usado para reducir la puntuación según el daño recibido en el nivel.
         this.playerhit = 0;
 
         //Animacion aura v.1
@@ -109,13 +113,13 @@ export default class PlayScene extends Phaser.Scene {
                                                                                   // texto siempre sea legible.
         this.timeonlevelText.setDepth(2);
         // ---------------PERSONAJES---------------
-        this.enemies = this.add.group();
+        this.enemies = this.add.group(); // Lista de enemigos.
         map.getObjectLayer('Characters').objects.forEach((object) => {
             switch (object.name) {
-                case 'player':
+                case 'player': // Jugador/Ardilla
                     this.player = new Player(this, object.x, object.y);
                     break;
-                case 'enemy':
+                case 'enemy': // Enemigo/Loro
                     this.enemies.add(new Enemy(this, object.x, object.y,
                         this.getProperty(object, 'speedX') * SCALE,
                         this.getProperty(object, 'speedY') * SCALE,
@@ -127,15 +131,15 @@ export default class PlayScene extends Phaser.Scene {
         });
 
         // ---------------ESTRUCTURAS---------------
-        this.boxes = this.add.group();
-        this.destructibles = this.add.group();
-        this.spikes = this.add.group();
-        this.targets = this.add.group();
-        this.pieces = this.add.group();
+        this.boxes = this.add.group(); // Grupo de cajas
+        this.destructibles = this.add.group(); // Grupo de bloques destructibles
+        this.spikes = this.add.group(); // Grupo de pinchos
+        this.targets = this.add.group(); // Grupo de dianas que abren plataformas ocultas
+        this.pieces = this.add.group(); // Grupo de piezas que completan el trazo de la letra del portal
         this.portalOpen = true;                                //solo se cierra si el nivel tiene piezas
         map.getObjectLayer('Structures').objects.forEach((object) => {
             switch (object.name) {
-                case 'meta':
+                case 'meta': // Meta/Portal
                 //En Tiled x,y es la esquina superior izquierda; la zona va centrada
                 let goal = this.add.zone(object.x + object.width / 2, object.y + object.height / 2, object.width, object.height);
                 this.physics.add.existing(goal, true);
@@ -149,28 +153,29 @@ export default class PlayScene extends Phaser.Scene {
                     ease: 'Sine.easeInOut'
 
                 });
+                // Tocar el portal te lleva a la escena de victoria, pero solo si el portal está abierto (no hay piezas por recoger o se han recogido todas)
                 this.physics.add.overlap(this.player, goal, () => {
                     this.scene.pause();
                     this.scene.launch('WinScene');
                 }, () => this.portalOpen);
                 break;
-                case 'box':
+                case 'box': // Caja
                     this.boxes.add(new Box(this, object.x, object.y, this.getProperty(object, 'width') * SCALE, 
                     this.getProperty(object, 'height') * SCALE));
                     break;
-                case 'destructible':
+                case 'destructible': // Bloque destructible
                     this.destructibles.add(new DestructibleBlock(this, object.x, object.y,
                         toPx(this.getProperty(object, 'width')),      //width y height en bloques
                         toPx(this.getProperty(object, 'height'))));
                     break;
-                case 'target':
+                case 'target': // Diana
                     this.targets.add(new Target(this, object.x, object.y,
                         toPx(this.getProperty(object, 'size')),       //size y range en bloques
                         this.getProperty(object, 'speedY') * SCALE,
                         toPx(this.getProperty(object, 'range')),
                         this.getProperty(object, 'group')));
                     break;
-                case 'piece':
+                case 'piece': // Pieza de símbolo
                     this.pieces.add(new Piece(this, object.x, object.y,
                         toPx(this.getProperty(object, 'size')),       //size en bloques
                         this.getProperty(object, 'stroke')));         //imagen del trazo
@@ -186,7 +191,7 @@ export default class PlayScene extends Phaser.Scene {
                         align: 'center'
                     }).setOrigin(0.5);
                     break;
-                case 'spike':
+                case 'spike': // Pinchos
                     this.spikes.add(new Spike(this, object.x, object.y,
                         toPx(this.getProperty(object, 'width')),      //width y height en bloques
                         toPx(this.getProperty(object, 'height')),
@@ -202,14 +207,14 @@ export default class PlayScene extends Phaser.Scene {
         });
 
         // ---------------PLATAFORMAS---------------
-        this.platforms = this.add.group();
+        this.platforms = this.add.group(); // Grupo de plataformas
         map.getObjectLayer('Platforms').objects.forEach((object) => {
             if (object.name === 'platform') {
                 this.platforms.add(new Platform(this, object.x, object.y,
                     this.getProperty(object, 'width') * SCALE,
                     this.getProperty(object, 'height') * SCALE, this.player));
             }
-            if (object.name === 'movingPlatform') {
+            if (object.name === 'movingPlatform') { // Plataforma de movimiento horizontal, vertical o diagonal.
                 this.platforms.add(new Platform(this, object.x, object.y,
                     this.getProperty(object, 'width') * SCALE,
                     this.getProperty(object, 'height') * SCALE, this.player,
@@ -234,19 +239,19 @@ export default class PlayScene extends Phaser.Scene {
         if (this.lava) this.children.bringToTop(this.lava);
 
         // ---------------COLISIONES---------------
-        this.physics.add.collider(this.player, ground);
-        this.physics.add.collider(this.player, this.boxes);
-        this.physics.add.collider(this.boxes, ground);
+        this.physics.add.collider(this.player, ground); // Colisión entre el jugador y el suelo
+        this.physics.add.collider(this.player, this.boxes); // Colisión entre el jugador y las cajas
+        this.physics.add.collider(this.boxes, ground); // Colisión entre las cajas y el suelo
 
         // el proyectil desaparece al chocar
-        this.projectiles = this.add.group();
-        this.physics.add.collider(this.projectiles, ground, (projectile) => this.projectileHit(projectile));
-        this.physics.add.collider(this.projectiles, this.platforms, (projectile) => this.projectileHit(projectile));
-        this.physics.add.collider(this.projectiles, this.boxes, (projectile) => this.projectileHit(projectile));
+        this.projectiles = this.add.group(); // Grupo de proyectiles disparados por el jugador
+        this.physics.add.collider(this.projectiles, ground, (projectile) => this.projectileHit(projectile)); // Colisión entre el proyectil y el suelo
+        this.physics.add.collider(this.projectiles, this.platforms, (projectile) => this.projectileHit(projectile)); // Colisión entre el proyectil y las plataformas
+        this.physics.add.collider(this.projectiles, this.boxes, (projectile) => this.projectileHit(projectile)); // Colisión entre el proyectil y las cajas
 
         // bloques destructibles: paran al jugador y a las cajas, y se rompen con un disparo
-        this.physics.add.collider(this.player, this.destructibles);
-        this.physics.add.collider(this.boxes, this.destructibles);
+        this.physics.add.collider(this.player, this.destructibles); // Colisión entre el jugador y los bloques destructibles
+        this.physics.add.collider(this.boxes, this.destructibles); // Colisión entre las cajas y los bloques destructibles
         this.physics.add.overlap(this.projectiles, this.destructibles, (projectile, block) => {
             projectile.impact();
             block.destroy();
@@ -298,7 +303,7 @@ export default class PlayScene extends Phaser.Scene {
         this.heart3.setDepth(2);
 
 
-
+        // Tween para animar los iconos de vida y darle un poco más de vida a la UI
         this.tweens.add({
             targets: this.heart1,
             x: {from: ancho-900, to: ancho-900-10},
@@ -334,7 +339,7 @@ export default class PlayScene extends Phaser.Scene {
             this.uiSymbol = new PortalSymbol(this, ancho - 650, 50, size, strokes);
             this.uiSymbol.fixToScreen();
             this.portal.setTint(0x555555);
-            this.portalOpen = false;
+            this.portalOpen = false; // Cierra el portal si encuentra piezas en el nivel.
         }
 
         //Icono menu de pausa
@@ -369,30 +374,30 @@ export default class PlayScene extends Phaser.Scene {
                                                            // que se exprese el tiempo en segundos y no en milisegundos.
                                                            // También haré que la velocidad del juego afecte al cronómetro
 
-        this.timeonlevelText.setText("Tiempo: " + this.timeevaluate(this.leveltimer)); 
-        this.children.bringToTop(this.timeonlevelText);
+        this.timeonlevelText.setText("Tiempo: " + this.timeevaluate(this.leveltimer)); // Evaluación de texto del tiempo, mostrándose en el formato: mm::ss,ms
+        this.children.bringToTop(this.timeonlevelText); // Deja el texto de tiempo encima de los otros elementos de la escena para que no queden tapados por estos.
 
         // enemigos y pinchos hacen el mismo daño
         // Al tocar un enemigo o pincho en el aire, overlap hace creer al jugador que esta en el suelo y podria volver a saltar
         // Por eso guardamos touching.down antes de comprobarlo y lo dejamos como estaba despues
-        const touchingDown = this.player.body.touching.down;
-        let touchingDanger = this.physics.overlap(this.player, this.enemies);
-        let touchingMortal = false;
+        const touchingDown = this.player.body.touching.down; // touching.down es true si el jugador está tocando el suelo, una plataforma o una caja por abajo
+        let touchingDanger = this.physics.overlap(this.player, this.enemies); // Si toca un enemigo o pincho, se considera que está en peligro y sufre daño
+        let touchingMortal = false; // Si toca algo mortal (pincho mortal o lava) se muere de un golpe aunque sea invencible
         this.physics.overlap(this.player, this.spikes, (player, spike) => {
             touchingDanger = true;
             if (spike.mortal) touchingMortal = true;            // pincho mortal del Infierno
         });
         if (this.lava && this.physics.overlap(this.player, this.lava)) touchingMortal = true; // la lava tambien es mortal
-        this.physics.overlap(this.player, this.pieces, (player, piece) => this.collectPiece(piece));
+        this.physics.overlap(this.player, this.pieces, (player, piece) => this.collectPiece(piece)); // Colecciona una pieza, rellenando el trazo de la letra del portal y de la UI
         this.player.body.touching.down = touchingDown;
         if (touchingMortal) // Lo mortal mata de un golpe, aunque sea invencible
         {
             this.player.lives = 0;
         }
-        else if (touchingDanger && !this.player.invencible)
+        else if (touchingDanger && !this.player.invencible) // Si toca un enemigo o pincho y no es invencible, pierde una vida y se vuelve invencible temporalmente
         {
             this.player.lives -= 1; // Pierde una vida
-            this.playerhit += 1;
+            this.playerhit += 1; // Se incrementa el contador de veces que el jugador ha recibido daño
             this.audioManager.playSfx('sfx_hurt');
             this.player.invencible = true; // El jugador se vuelve invencible temporalmente
         }
@@ -449,7 +454,7 @@ export default class PlayScene extends Phaser.Scene {
     // se mantienen 60 pasos de fisica por segundo, cada uno mas pequeño, para que no vaya a tirones
     setGameSpeed(speed) {
         this.gameSpeed = speed;
-        this.physics.world.setFPS(60 / speed);
+        this.physics.world.setFPS(60 / speed); // Reduce los fotogramas por segundo para que el juego se mueva más lentamente
         this.physics.world.timeScale = 1 / speed;
     }
 
@@ -464,6 +469,7 @@ export default class PlayScene extends Phaser.Scene {
         this.portalSymbol.complete();
         this.audioManager.playSfx('sfx_portal_open');
         
+        // Tween para mover el portal de arriba a abajo fluidamente
         this.tweens.add({
             targets: [this.portalSymbol, this.portal, this.portalOpen],
             y: '-=20',
@@ -500,40 +506,41 @@ export default class PlayScene extends Phaser.Scene {
         const property = object.properties.find(p => p.name === name);
         return property.value;
     }
-    objectivetime()
+    objectivetime() // Comprobar el tiempo objetivo del nivel. Usado para comprobar el tiempo restante hasta
+                    // que se empiecen a quitar puntos y el tiempo de más que se ha tardado si se ha tardado demasiado.
     {
         return this.timescoreManager.objetivo[this.level - 1];
     }
-    timeevaluate(seconds)
+    timeevaluate(seconds) // El tiempo transcurrido en el nivel se pasa en el siguiente formato: {"minutos"/"segundos","milisegundos"}
     {
         var timeremaining = this.objectivetime() - seconds;
 
-        if (timeremaining > 0)
+        if (timeremaining > 0) // Si aún queda tiempo para superar el tiempo objetivo
         {
             // El resultado de this.timeonlevel se
             // redondea para evitar decimales.
-            var str1 = Math.floor(timeremaining/60);
-            var str2 = Math.floor(timeremaining%60);
-            var str3 = Math.floor((timeremaining*1000)%1000);
-            this.timeonlevelText.setTint(0xffffff);
+            var str1 = Math.floor(timeremaining/60); // Minutos
+            var str2 = Math.floor(timeremaining%60); // Segundos
+            var str3 = Math.floor((timeremaining*1000)%1000); // Milisegundos
+            this.timeonlevelText.setTint(0xffffff); // Color blanco. Todavía queda tiempo hasta que se quiten puntos
         }
         else
         {
             // El resultado de this.timeonlevel se
             // redondea para evitar decimales.
             seconds -= this.objectivetime();
-            var str1 = Math.floor(seconds/60);
-            var str2 = Math.floor(seconds%60);
-            var str3 = Math.floor((seconds*1000)%1000);
+            var str1 = Math.floor(seconds/60); // Minutos
+            var str2 = Math.floor(seconds%60); // Segundos
+            var str3 = Math.floor((seconds*1000)%1000); // Milisegundos
             this.timeonlevelText.setTint(0xff8585);
         }
-        if (str1 < 10 && str2 < 10) return "0" + str1 + ":0" + str2 + "," + str3;
+        if (str1 < 10 && str2 < 10) return "0" + str1 + ":0" + str2 + "," + str3; // Añadimos ceros si los minutos/segundos solo tienen una cifra
         else if (str1 < 10) return "0" + str1 + ":" + str2 + "," + str3;
         else if (str2 < 10) return str1 + ":0" + str2 + "," + str3;
         else return str1 + ":" + str2 + "," + str3;
 
     }
-
+    // Crea el efecto de slow motion, dándole al borde un efecto de color negro.
     createSlowAttackEffect(ancho, alto){
         this.screenBorder = this.add.image(ancho/2, alto/2, 'fondo2')
         .setDisplaySize(ancho, alto)
@@ -552,7 +559,7 @@ export default class PlayScene extends Phaser.Scene {
         this.screenBorder.filters.external.addMask(this.screenMask);
         this.screenMaskOffset = {x: 0, y:0};
     }
-
+    // El efecto empieza a cubrir más la pantalla cuando mantienes el botón de ataque mientras estás en el aire.
     startScreenSlowEffect(){
         if(this.screenTweenSlow && this.screenTweenSlow.isPlaying()) return;
         //Por si acaso: 
@@ -574,7 +581,7 @@ export default class PlayScene extends Phaser.Scene {
             ease: 'Sine.easeOut'
         });
     }
-
+    // Cuando ya no estás en slow motion, el efecto, en vez de desaparecer repentinamente, simplemente hace un zoomIn rápido para que desaparezca el efecto con fluidez
     fadeScreenSlowEffect(){
         if (!this.isSlowActive) return;
         this.isSlowActive = false;
@@ -601,7 +608,7 @@ export default class PlayScene extends Phaser.Scene {
             }
         })
     }
-
+    // Esto genera el efecto que el jugador recibe cuando elimina un enemigo un proyectil que tiró usando slow motion.
     playSlowKillAnim() {
         if (this.slowKillEffect) {
             this.slowKillEffect.destroy();

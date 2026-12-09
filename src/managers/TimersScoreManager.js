@@ -1,4 +1,18 @@
 export default class TimersScoreManager {
+    /**
+	 * Constructor de TimersScoreManager
+	 * 
+	 * @param {array} objetivo - tiempo objetivo de cada nivel hasta que empiece a penalizar puntos
+	 * @param {array} estrellas - requisitos de puntos para conseguir 1, 2 o 3 estrellas en cada nivel
+	 * 
+	 * @param {array} enemyscoremultiplier  //multiplicador de puntos conseguidos por 
+     *                                      //vencer a la cantidad máxima de enemigos en cada nivel
+     * @param {array} mejortiempo - puntos del mejor tiempo en cada nivel
+	 * @param {array} mejorpuntos - puntos de la mejor puntuación en cada nivel
+
+	 *      * 
+	 */
+
 
     constructor(scene) {
         this.objetivo = [15, 20, 25, 30, 15, 105, 105, 135, 120, 150, 180, 180, 180, 225, 180];

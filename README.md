@@ -150,7 +150,7 @@ Además, en cada nivel tienes estrellas que puedes conseguir superando el nivel 
 <p align="center">
   <img src="Images/GDD/PuntosTiempo.jpg" alt="" width="500"/>
 </p>
-
+a
 ***Fórmula de puntuación por el tiempo tardado (sólo disponible cuando el tiempo objetivo del nivel > tiempo en el nivel)***
 
 3. **Derrotando enemigos a lo largo del nivel:** Para que los enemigos hagan algo más que solo ser obstáculos por los niveles, haremos que te puntúen algo de puntuación según los que has derrotado del nivel. Por ejemplo, si derrotas a 8 enemigos en un nivel donde habían 12, ganarás la misma puntuación en ese nivel que en uno donde derrotas a 4 de 6. También estará un multiplicador de valor constante (tampoco lo hemos decidido todavía, pero seguramente sea distinto que el del tiempo ahorrado en el nivel)
@@ -177,32 +177,83 @@ Además, en cada nivel tienes estrellas que puedes conseguir superando el nivel 
 2. **Sufriendo daño por el nivel:** Si recibes cualquier fuente de daño durante el nivel, se guardará si consigues completar el nivel para castigarte ligeramente por haber recibido daño. Por ahora, nuestro plan es que te quite una cantidad plana de puntuación por cada vida que pierda el jugador.
 
 <p align="center">
-  <img src="Images/GDD/NivelGanado.jpg" alt="" width="500"/>
+  <img src="Images/GDD/NivelGanado.png" alt="" width="500"/>
 </p>
 
-***La ventana que aparece cuando se completa el nivel***
+Se observa la pantalla de victoria del nivel. Se muestran las estrellas obtenidas por haber superado su puntuación mínima, en caso de no haber superado dicha puntuación, tendrán todavía dicho hueco vacío. Le siguen líneas de información relacionadas con la suma de puntos totales y su desglose, con todos los parámetros de puntuación que la dan o la quitan. 
 
+Se observan 2 botones para poder salir de esta pantalla: 
+El botón de continuar que lleva al selector de niveles y el botón de reiniciar en caso que se quiera jugar el nivel de nuevo.
 
-
-<p align="center">
-  <img src="Images/GDD/ResultadosDemo.jpg" alt="" width="500"/>
-</p>
-
-***AVISO: (Esto es un simulador que he hecho con la ayuda del programa de desarrollo Scratch, y los gráficos/objetos usados aquí no representarán el acabado final de esta ventana)***
-
-***Una representación de lo que saldrá  cuando completes el nivel (la pantalla todavía se oscurecerá como en la versión actual y la ventana tendría un tamaño muy parecido), con las estrellas teniendo un requisito de puntuación mínima encima suya para conseguirla. Abajo estará la puntuación total junto a todos los parámetros de puntuación que dan/quitan puntuación. Si al jugador le da tiempo a pasar el nivel antes del tiempo objetivo, se sustituirá la penalización por el bonus de puntuación por tiempo ahorrado.***
+Finalmente se muestran 3 paneles más de información, uno verde, mostrando el tiempo tardado al superar el nivel, uno azul que mostrará si es que se consigue una nueva puntuación y uno dorado que indicará si es que se ha conseguido un nuevo record de tiempo. Estos 2 últimos se mostrarán siempre que se consiga una mejora en dichos campos.
 
 
 ### 3.7 Niveles
+## 3.7.1 Mundo 1
+Los 5 primeros niveles del juego, que constituyen el mundo 1, se van a utilizar para introducir al jugador a las mecánicas del juego.
+<p align="center">
+  <img src="Images/GDD/Nivel1Tiled.png" alt="" width="500"/>
+</p>
 
-Los primeros niveles del juego (unos 4 o 5) se van a utilizar para introducir al jugador a las mecánicas del juego.
-- El **primer nivel** introducirá al jugador al movimiento del personaje. 
-- El **segundo nivel** introducirá el ataque de la ardilla añadiendo unos bloques frágiles que bloquean el camino y al final unas dianas a las que hay que disparar para invocar una plataforma que lleve al final del nivel.
-- El **tercer nivel** le enseñará al jugador los enemigos más sencillos (los que se mueven verticalmente y horizontalmente sin atacar) y varias camas de pinchos que pueden hacer daño a la ardilla.
-- El **cuarto nivel** introduce brevemente las cajas irrompibles que se pueden empujar con el jugador y su proyectil de ataque.
-- El **quinto nivel** introduce la mecánica de símbolos que hay que recoger para poder salir del nivel actual
-- El **sexto nivel** en adelante irá introduciendo progresivamente los objetos y mecánicas para los puzzles que hay que completar para seguir adelante en el juego.
+- **Nivel 1** 
+Introducirá al jugador al movimiento del personaje.  
+<p align="center">
+  <img src="Images/GDD/Nivel2Tiled.png" alt="" width="500"/>
+</p>
 
+- **Nivel 2**
+Introducirá el ataque de la ardilla añadiendo unos bloques frágiles que bloquean el camino y al final unas dianas a las que hay que disparar para invocar una plataforma que lleve al final del nivel.
+<p align="center">
+  <img src="Images/GDD/Nivel3Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 3**
+Enseñará al jugador los enemigos más sencillos (los que se mueven verticalmente y horizontalmente sin atacar) y varias camas de pinchos que pueden hacer daño a la ardilla.
+<p align="center">
+  <img src="Images/GDD/Nivel4Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 4**
+Introduce brevemente las cajas irrompibles que se pueden empujar con el jugador y su proyectil de ataque.
+<p align="center">
+  <img src="Images/GDD/Nivel5Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 5**
+Introduce la mecánica de símbolos que hay que recoger para poder salir del nivel actual
+
+## 3.7.2 Mundo 2
+<p align="center">
+  <img src="Images/GDD/Nivel6Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 6**
+A
+<p align="center">
+  <img src="Images/GDD/Nivel7Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 7**
+B
+<p align="center">
+  <img src="Images/GDD/Nivel8Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 8**
+C
+<p align="center">
+  <img src="Images/GDD/Nivel9Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 9**
+D
+<p align="center">
+  <img src="Images/GDD/Nivel10Tiled.png" alt="" width="500"/>
+</p>
+
+- **Nivel 10**
+E
+## 3.7.3 Mundo 3
 Estos serán los objetos/obstáculos que se introducirán durante el tutorial y más adelante en el juego:
 
 - **Plataformas que se mueven:** son como cualquier plataforma por la que la ardilla puede caminar, con la diferencia de que se moverán de una dirección a la siguiente lentamente. Podemos hacer que se muevan horizontalmente, verticalmente y hasta diagonalmente según la necesidad en el nivel.
@@ -308,7 +359,7 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/MainMenuInGame.jpg" alt="" width="500"/>
+  <img src="Images/GDD/MainMenuInGame.png" alt="" width="500"/>
 </p>
 
 
@@ -321,10 +372,10 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/AjustesInGame.jpg" alt="" width="500"/>
+  <img src="Images/GDD/AjustesInGame.png" alt="" width="500"/>
 </p>
 
-**Notas extra:** cuanta mayor sensibilidad en los ajustes (entre los valores 1 y 5), menos distancia/altura del cursor se necesitará para hacer que la ardilla corra/salte respectivamente. Cada barra de los ajustes, a la izquierda del deslizador, tendrá su mitad de color verde mientras que el resto se verá de negro.
+**Notas extra:** cuanta mayor sensibilidad en los ajustes (entre los valores 1 y 5), menos distancia/altura del cursor se necesitará para hacer que la ardilla corra/salte respectivamente. Cada barra de los ajustes, a la izquierda del deslizador, tendrá su mitad de color verde mientras que el resto se verá de negro. También se observa un botón de contorno rojo que tal y como señala su título, servirá para poder resetear todo el progreso del juego, borrando todas las puntuaciones conseguidas en todos los niveles. Se empieza de nuevo en el nivel uno, con el resto de niveles todavía por desbloquear.
 
 
 #### **Pantalla de créditos**
@@ -336,10 +387,10 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/CreditosInGame.jpg" alt="" width="500"/>
+  <img src="Images/GDD/CreditosInGame.png" alt="" width="500"/>
 </p>
 
-Tendrá 2 líneas de texto destinadas a nombrar el estudio y a los autores. Aunque principalmente se centrará en dar crédito a todos los assets utilizados (ya sean nuestros o utilizados), siendo estos divididos en las secciones de Sonido, Música y Visuales/Arte.
+Tendrá 1 línea de texto dedicada a nombrar el estudio. Aunque principalmente se centrará en dar crédito a todos los assets utilizados (ya sean nuestros o utilizados), siendo estos divididos en las secciones de Sonido, Música y Visuales/Arte.
 
 
 #### **Pantalla de pausa en un nivel**
@@ -351,7 +402,7 @@ Tendrá 2 líneas de texto destinadas a nombrar el estudio y a los autores. Aunq
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/MenuPausaInGame.jpg" alt="" width="500"/>
+  <img src="Images/GDD/MenuPausaInGame.png" alt="" width="500"/>
 </p>
 
 Se presenta una ventana emergente en medio de la pantalla. Cuando sale, hace que la escena del nivel quede de fondo, con una tonalidad algo opaca. Tenemos los botones:
@@ -370,7 +421,16 @@ Se presenta una ventana emergente en medio de la pantalla. Cuando sale, hace que
   <img src="Images/GDD/Seleccion.png" alt="" width="500"/>
 </p>
 
+**Vista In Game:**
+<p align="center">
+  <img src="Images/README/NivelSelector.png" alt="" width="500"/>
+</p>
+
 A la hora de seleccionar el nivel a jugar, como el mapa de niveles es más grande que la propia cámara, haremos que si acercas el ratón al extremo de la pantalla, la cámara se mueva hacia ese lado pasados unos pocos instantes si no alejando la pantalla de ese extremo.
+
+<p align="center">
+  <img src="Images/README/DatosNivel.png" alt="" width="500"/>
+</p>
 
 Cuando el jugador pulse a un icono del nivel (es decir, un círculo que muestra las estrellas que ha conseguido el jugador si ya ha jugado el nivel, pero el cual estará vacío si no lo ha superado aún) se mostrará una ventana que indicará las estrellas conseguidas en el nivel, cómo se consiguen (requisito de puntos en el nivel para obtenerlas), la mejor puntuación en el nivel, y el mejor tiempo en el nivel, aprovechando la mecánica contrarreloj del juego y también para aportar algo de rejugabilidad al juego.
 

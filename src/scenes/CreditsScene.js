@@ -19,6 +19,19 @@ create() {
             fontStyle: 'bold'
         }
 
+        const estilo3 = {
+            fontFamily: 'Arial',
+            fontSize: '18px',
+            color: 'rgb(87, 208, 106)',
+            fontStyle: 'bold',
+             stroke: 'hsl(0, 0%, 0%)',
+
+            // color: 'rgb(235, 235, 235)',
+            // fontStyle: 'bold',
+            // stroke: 'hsl(140, 73%, 49%)',
+            strokeThickness: 2
+        }
+
         const estilo2 = {
             fontFamily: 'Arial',
             fontSize: '30px',
@@ -29,59 +42,174 @@ create() {
         this.background = this.add.image(ancho/2, alto/2, 'background3');
 
         //--------------------------TÍTULO--------------------------
-        let overlay = this.add.rectangle(ancho / 2, 60, ancho/2-5, alto/6-5, 0x000000);
-        overlay.setAlpha(0.6); // 60% de opacidad. Oscurece Main Menu
-        this.titulo = this.crearBordeConTexto(ancho / 2, 60, ancho / 2, alto / 6, 'border', 'Créditos');
-        const mitadAncho = this.titulo.borde.width/2;
-        this.fade = this.add.image(this.titulo.borde.x-mitadAncho, this.titulo.borde.y,'divider')
+        this.titulo = this.crearBordeConTexto(ancho / 2, 60, ancho / 2-10, alto / 6-10, 'yellowSquare', 'Créditos', {
+            fontStyle: 'bold',
+            stroke: '#000000ff',
+            strokeThickness: 4
+        });
+   
+        //--------------------BLOQUES FONDO CREDITOS--------------
+        const mitadXfondo = ancho/2-10;
+        const mitadYfondo = alto/1.69-10;
+        const anchofondo = ancho-50;
+        const altofondo = alto/1.3;
+        let overlay4 = this.add.rectangle(mitadXfondo, mitadYfondo, anchofondo-10, altofondo-10, 0x000000);
+        overlay4.setAlpha(0.6);
+        this.fondo = this.crearBordeConTexto(mitadXfondo, mitadYfondo, anchofondo, altofondo, 'border');
+        
+
+        //------------STUDIO----------
+        const bordeIzq = mitadXfondo - (anchofondo / 2) + 35;
+        const bordeArriba = mitadYfondo - (altofondo / 2) + 30;
+        const bordeAbajo = mitadYfondo + (altofondo / 2) - 30;
+
+        let estudio = this.add.text(mitadXfondo-170, bordeArriba+10, 'Hecho por: KOSA Studios', {
+            fontFamily: 'Arial',
+            fontSize: '20px',
+            color: '#ffd166',
+            fontStyle: 'bold'
+        }).setOrigin(0, 0.5);
+        
+        let imgEstudio = this.add.image(estudio.x + estudio.width + 45, estudio.y, 'logo')
+            .setOrigin(0.5, 0.5)
+            .setScale(0.10); 
+        
+        // this.tweens.add({
+        //     targets: imgEstudio,
+        //     angle: 360,
+        //     duration: 4000,
+        //     repeat: -1,
+        //     ease: 'Linear'
+        // });
+
+        this.fadeEstudio1 = this.add.image(estudio.x - 15, estudio.y, 'divider')
+            .setOrigin(1, 0.5)
+            .setTint(0xffd166);
+
+        this.fadeEstudio2 = this.add.image(imgEstudio.x + imgEstudio.displayWidth - 15, estudio.y, 'divider')
+            .setOrigin(0, 0.5)
+            .setFlipX(true)
+            .setTint(0xffd166);
+
+        //------------ASSETS UTILIZADOS----------
+        let tituloAssets = this.add.text(mitadXfondo, bordeArriba + 55, 'Assets Utilizados', estilo2)
+            .setOrigin(0.5, 0.5);
+        
+        const mitadAncho = (tituloAssets.width / 2+10);
+
+        this.fadeAssets1 = this.add.image(tituloAssets.x-mitadAncho, tituloAssets.y,'divider')
         .setOrigin(1,0.5);
         
-        this.fade2 = this.add.image(this.titulo.borde.x + mitadAncho, this.titulo.borde.y, 'divider')
+        this.fadeAssets2 = this.add.image(tituloAssets.x + mitadAncho, tituloAssets.y, 'divider')
         .setOrigin(0,0.5)
         .setFlipX(true);
 
-        //------------STUDIO----------
-        //Bloque opaco fondo
-        let overlay2 = this.add.rectangle(180, 160, ancho/3-5, alto/10-5, 0x000000);
-        overlay2.setAlpha(0.6);
-        this.studio = this.crearBordeConTexto(180, 160, ancho/3, alto/10, 'border2','Hecho por: KOSA Studios', {fontSize: '18px', color: '#6f3838'});
+        //------------SONIDO----------
+        this.sonido = this.crearBordeConTexto(150, alto/1.60, 200, 270, 'border6','Sonido ', estilo3);
+        this.sonido.contenido.setOrigin(0.5, 0).setY(this.sonido.borde.y - (this.sonido.borde.height / 2) + 20);
+        // this.sonido.borde.setTint(0x57d06a);
 
-        //--------------------BLOQUES DE CREDITOS--------------
-        let overlay3 = this.add.rectangle(ancho/2+30, 180, ancho/3-5, alto/8-5, 0x000000);
-        overlay3.setAlpha(0.6);
-        this.assets = this.crearBordeConTexto(ancho/2+30, 180, ancho/3, alto/8, 'border3', 'Assets Utilizados', estilo2);
+        this.fadeSonido1 = this.add.image(this.sonido.contenido.x - 40, this.sonido.contenido.y+10, 'divider')
+            .setOrigin(1, 0.5)
+            .setScale(0.35 ,0.42)
+            .setTint(0x57d06a);
 
-        let sonido = this.add.image(150, alto/1.45, 'yellowSquare');
-        sonido.setScale(1.5);
-        sonido.scaleX = 1.5;
-        sonido.scaleY = 2.5;
+        this.fadeSonido2 = this.add.image(this.sonido.contenido.x + this.sonido.contenido.width-25, this.sonido.contenido.y+10, 'divider')
+            .setOrigin(0, 0.5)
+            .setScale(0.35, 0.42)
+            .setFlipX(true)
+            .setTint(0x57d06a);
 
-        let music = this.add.image(ancho/2, alto/1.45, 'yellowSquare');
-        // music.setScale(1.5);
-        music.scaleX = 1.5;
-        music.scaleY = 2.5;
+        this.textoSonido = this.add.text(
+        this.sonido.borde.x,
+        this.sonido.contenido.y + 45,
+            [
+                'Freesound.org',
+                'Pixabay Sound',
+            ],
+            estilo3
+        ).setOrigin(0.5, 0);
 
-        let visuales = this.add.image(ancho-150, alto/1.45, 'yellowSquare');
-        // visuales.setScale(1.5);
-        visuales.scaleX = 1.5;
-        visuales.scaleY = 2.5;
+        //------------MUSICA----------
+        this.musica = this.crearBordeConTexto(ancho/2, alto/1.60, 200, 270, 'border6','Musica', estilo3);
+        this.musica.contenido.setOrigin(0.5, 0).setY(this.musica.borde.y - (this.musica.borde.height / 2) + 20);
+        // this.musica.borde.setTint(0x57d06a);
 
-        const margenSonido = sonido.x - (sonido.displayWidth/2);
-        const margenMusic = music.x - (music.displayWidth/2);
-        const margenVisual = visuales.x - (visuales.displayWidth/2);
-                         //Y                                        //margen
-        const bloquesY = (alto / 1.45) - (sonido.displayHeight / 2) + 20;
+        this.fadeMusica1 = this.add.image(this.musica.contenido.x - 40, this.musica.contenido.y+10, 'divider')
+            .setOrigin(1, 0.5)
+            .setScale(0.35 ,0.42)
+            .setTint(0x57d06a);
 
-        let titlesonido = this.add.text(margenSonido + 100, bloquesY, "Sonido:", estilo1)
-        let titlemusic = this.add.text(margenMusic + 100, bloquesY, "Music:", estilo1)
-        let titlevisuales = this.add.text(margenVisual + 100, bloquesY, "Visuales:", estilo1)
+        this.fadeMusica2 = this.add.image(this.musica.contenido.x + this.musica.contenido.width-25, this.musica.contenido.y+10, 'divider')
+            .setOrigin(0, 0.5)
+            .setScale(0.35 ,0.42)
+            .setFlipX(true)
+            .setTint(0x57d06a);
 
-        //alineado centro horzontal (0.5) y arriba vertical (0)
-        titlesonido.setOrigin(0.5, 0)
-        titlemusic.setOrigin(0.5, 0)
-        titlevisuales.setOrigin(0.5, 0)
+        this.textoMusica = this.add.text(
+        this.musica.borde.x,
+        this.musica.contenido.y + 45,
+            [
+                'Freesound.org',
+                'Youtube.com',
+            ],
+            estilo3
+        ).setOrigin(0.5, 0);
 
-        //Boton exit
+        //------------VISUALES----------
+        this.visuales = this.crearBordeConTexto(ancho-175, alto/1.60, 200, 270, 'border6','Visuales', estilo3);
+        // this.visuales.borde.setTint(0x57d06a);
+        this.visuales.contenido.setOrigin(0.5, 0).setY(this.visuales.borde.y - (this.visuales.borde.height / 2) + 20);
+        
+        this.fadeVisuales1 = this.add.image(this.visuales.contenido.x - 40, this.visuales.contenido.y+10, 'divider')
+            .setOrigin(1, 0.5)
+            .setScale(0.35 ,0.42)
+            .setTint(0x57d06a);
+
+        this.fadeVisuales2 = this.add.image(this.visuales.contenido.x + this.visuales.contenido.width-35, this.visuales.contenido.y+10, 'divider')
+            .setOrigin(0, 0.5)
+            .setScale(0.35 ,0.42)
+            .setFlipX(true)
+            .setTint(0x57d06a);
+
+        this.textoVisuales = this.add.text(
+        this.visuales.borde.x,
+        this.visuales.contenido.y + 45,
+            [
+                'Itch.io',
+                'Kenney.nl',
+                'Pixabay.com',
+                'Propios'
+            ],
+            estilo3
+        ).setOrigin(0.5, 0);
+
+        //------------MAS DETALLES----------
+        let detalles = this.add.text(mitadXfondo - 20, bordeAbajo, 'Más detalles en GitHub', {
+            fontFamily: 'Arial',
+            fontSize: '20px',
+            color: '#a92789',
+            fontStyle: 'bold',
+            stroke: 'rgb(255, 255, 255)',
+            strokeThickness: 4
+        }).setOrigin(0.5, 0.5);
+
+        // Icono de GitHub 
+        let imgGithub = this.add.image(detalles.x + (detalles.width / 2) + 50, detalles.y, 'github')
+            .setOrigin(0.5, 0.5)
+            .setScale(0.05);
+
+        this.fadeDetalles1 = this.add.image(detalles.x - detalles.width/2-20, detalles.y, 'divider')
+            .setOrigin(1, 0.5)
+            .setTint(0xa92789);
+
+        this.fadeDetalles2 = this.add.image(imgGithub.x + imgGithub.displayWidth , detalles.y, 'divider')
+            .setOrigin(0, 0.5)
+            .setFlipX(true)
+            .setTint(0xa92789);
+
+
+        //-----------BOTON EXIT------------
         var exit = this.add.image(ancho-50, 50, 'exit');
         exit.setInteractive();
 
@@ -89,6 +217,8 @@ create() {
             this.scene.stop();
             this.scene.start('MainMenuScene');
         });
+
+
     }
 
     //Funcion auxiliar para crear facilmente bordes, con texto centrado.
