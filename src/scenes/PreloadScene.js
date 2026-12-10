@@ -127,6 +127,7 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.tilemapTiledJSON('level13', './assets/Niveles_Tiled/nivel13.json');
         this.load.tilemapTiledJSON('level14', './assets/Niveles_Tiled/nivel14.json');
         this.load.tilemapTiledJSON('level15', './assets/Niveles_Tiled/nivel15.json');
+        this.load.image('tileGround', './assets/Tiled/tilesetGround.png');
 
         //Iconos
         this.load.image('ajustes', './assets/Menu/gear.png');
