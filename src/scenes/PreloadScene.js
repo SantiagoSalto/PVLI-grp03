@@ -14,6 +14,10 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('asiaLocked', './assets/Mapa/asiaLocked.jpg');
         this.load.image('hellLocked', './assets/Mapa/hellLocked.png');
 
+        //Fondos de mundo
+        this.load.image('asia', './assets/Mapa/Asia.png');
+        this.load.image('hell', './assets/Mapa/hell2.jpg');
+
         //Logo equipo: 
         this.load.image('logo', './assets/Menu/logodef.png');
         //Logo github: 
@@ -33,6 +37,8 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('platform1', './assets/Suelos/hierba-1.png');
 
         //Mascarilla AURA
+        // this.load.image('aura','./assets/Personajes/auraaa.png');
+        // this.load.image('invmask','./assets/Personajes/auraaa.png');
         this.load.image('aura','./assets/Personajes/aura.png');
         this.load.image('invmask','./assets/Personajes/invmask.png');
         this.load.image('invmask2','./assets/Personajes/invmask2.png');
@@ -131,7 +137,9 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.tilemapTiledJSON('level15', './assets/Niveles_Tiled/nivel15.json');
         this.load.image('tileGround', './assets/Tiled/tilesetGround.png');
         this.load.image('tileGround3', './assets/Tiled/obsidiana.png');
-
+        this.load.image('tileGround4', './assets/Tiled/TileSetInfierno.png');
+        this.load.image('tileGround2', './assets/Tiled/TilesetAzul.png');
+        this.load.image('tileGround1', './assets/Tiled/TileSetJapon.png');
 
         //Iconos
         this.load.image('ajustes', './assets/Menu/gear.png');

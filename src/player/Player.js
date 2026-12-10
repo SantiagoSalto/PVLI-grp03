@@ -13,13 +13,17 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         scene.add.existing(this);                              // agregar sprite
         scene.physics.add.existing(this);                      // activar fisicas
         this.setCollideWorldBounds(true);                      // colision con bordes
-
+        // this.setDepth(0.5);
         //Efectos ataque lento
         this.shine = this.scene.add.sprite(x,y,'aura'); //efecto
         this.shine.setScale(1 * SCALE);
+        // this.shine.setDepth(0);
+
         this.maskShape = this.scene.add.sprite(x,y,'invmask'); //mascara
         this.maskShape.setScale(1 * SCALE);
+        // this.maskShape.setDepth(0);
         this.maskShape.setVisible(false);
+
         this.shine.setVisible(false); //aura invisible hasta que se de el caso
         this.shine.enableFilters();
         this.shine.filters.external.addMask(this.maskShape);
