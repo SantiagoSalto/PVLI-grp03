@@ -223,6 +223,7 @@ Introduce brevemente las cajas irrompibles que se pueden empujar con el jugador 
 Introduce la mecánica de símbolos que hay que recoger para poder salir del nivel actual
 
 ## 3.7.2 Mundo 2
+A partir de este mundo se añade una mayor amplitud en los niveles para que el jugador explore. También se busca aumentar gradualmente la dificultad de los niveles de manera gradual aumentando la cantidad de amenazas.
 <p align="center">
   <img src="Images/GDD/Nivel6Tiled.png" alt="" width="500"/>
 </p>
@@ -254,6 +255,7 @@ D
 - **Nivel 10**
 E
 ## 3.7.3 Mundo 3
+Este mundo aumenta en dificultad al añadir elementos que castigan con la muerte instantanea del jugador.
 <p align="center">
   <img src="Images/GDD/Nivel11Tiled.png" alt="" width="500"/>
 </p>
