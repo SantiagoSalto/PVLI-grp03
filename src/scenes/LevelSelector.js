@@ -10,22 +10,34 @@ constructor() {
 create() {
         const width = this.cameras.main.width;
         const height = this.cameras.main.height;
+        
+        const scoreManager = new TimersScoreManager(this);
+        const mejorpuntos = JSON.parse(localStorage.getItem('recordpuntos')) || scoreManager.mejorpuntos;
+        const mejortiempo = JSON.parse(localStorage.getItem('recordtiempo')) || scoreManager.mejortiempo;
 
         new AudioManager(this).playMusic('music_menu');            // al volver de un nivel
         new AudioManager(this).addButtonClicks();
-
+        //Mundo 1
         this.background = this.add.image(width/2, height/2, 'background4');
         this.background.setScale(1.9);
 
+        //Logica de mundo bloqueado o desbloqueado. (Mundo 2 y 3)
+        //Se debe comprobar si el primer nivel de dichos mundos estan desbloqueados
+        const mundo2Desbloqueado = mejortiempo[4] > 0; // Nivel 6 (indice 5) requiere Nivel 5 (indice 4)
+        const mundo3Desbloqueado = mejortiempo[9] > 0; // Nivel 11 (indice 10) requiere Nivel 10 (indice 9)
+
         // Copia del fondo a la derecha (volteada para que el borde encaje)
-        this.background2 = this.add.image(width + width/2, height/2, 'background5');
+        const claveMundo2 = mundo2Desbloqueado ? 'background5' : 'asiaLocked'
+        this.background2 = this.add.image(width + width/2, height/2, claveMundo2);
         this.background2.setScale(1.9);
         this.background2.setFlipX(true);
 
         // Tercera pantalla para el mundo Infierno (sin voltear: encaja con el borde de la volteada)
-        this.background3 = this.add.image(width * 2 + width/2, height/2, 'background6');
+        const claveMundo3 = mundo3Desbloqueado ? 'background6' : 'hellLocked'
+        this.background3 = this.add.image(width * 2 + width/2, height/2, claveMundo3);
         this.background3.setScale(1.9);
 
+     
         // Camara scroll
         //el mapa mide 3 pantallas de ancho
         this.cameras.main.setBounds(0, 0, width * 3, height);
@@ -94,16 +106,13 @@ create() {
         // Camino de puntitos que une los niveles
         this.drawPath(levelPositions);
 
-        const scoreManager = new TimersScoreManager(this);
-        const mejorpuntos = JSON.parse(localStorage.getItem('recordpuntos')) || scoreManager.mejorpuntos;
-        const mejortiempo = JSON.parse(localStorage.getItem('recordtiempo')) || scoreManager.mejortiempo;
-
         // Botones de los niveles
         levelPositions.forEach((pos, i) => {
             // El nivel 1 siempre esta desbloqueado; los demas cuando se supera el anterior
             const desbloqueado = i == 0 || mejortiempo[i - 1] > 0;
 
-            const iconLevel = this.add.image(pos.x, pos.y, 'iconLevel');
+            const claveIcono = desbloqueado ? 'iconLevel' : 'iconLevelBlocked';
+            const iconLevel = this.add.image(pos.x, pos.y, claveIcono);
             iconLevel.setScale(0.5);
             if (desbloqueado) {
                 iconLevel.setInteractive();
@@ -111,9 +120,9 @@ create() {
                     this.scene.launch('LevelInfo', { level: i + 1 });
                 });
             }
-            else {
-                iconLevel.setTint(0x555555);   // gris oscuro: bloqueado
-            }
+            // else {
+            //     iconLevel.setTint(0x555555);   // gris oscuro: bloqueado
+            // }
 
             // Numero del nivel encima del boton (no es interactivo, asi el click llega al boton)
             const numero = this.add.text(pos.x, pos.y, i + 1, {

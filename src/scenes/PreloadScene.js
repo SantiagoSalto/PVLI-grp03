@@ -11,6 +11,8 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('background4', './assets/Mapa/islandfirst.png');
         this.load.image('background5', './assets/Mapa/asia.jpg');
         this.load.image('background6', './assets/Mapa/hell.png');
+        this.load.image('asiaLocked', './assets/Mapa/asiaLocked.jpg');
+        this.load.image('hellLocked', './assets/Mapa/hellLocked.png');
 
         //Logo equipo: 
         this.load.image('logo', './assets/Menu/logodef.png');
@@ -137,6 +139,7 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('credits', './assets/Menu/credits.png');
         this.load.image('button', './assets/Menu/button.png');
         this.load.image('iconLevel', './assets/Menu/iconLevel.png');
+        this.load.image('iconLevelBlocked', './assets/Menu/iconLevelBlocked.png')
         this.load.image('pausa', './assets/Menu/pause.png');
         this.load.image('life', './assets/Menu/Heart.png');
         this.load.image('lock', './assets/Menu/lock2.png');
