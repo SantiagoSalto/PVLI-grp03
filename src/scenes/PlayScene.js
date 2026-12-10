@@ -83,8 +83,10 @@ export default class PlayScene extends Phaser.Scene {
         // ---------------CARGA DEL TILEMAP (Tiled)---------------
         const map = this.make.tilemap({ key: 'level' + this.level });
         let tileset;
-        if (this.level === 1) tileset = map.addTilesetImage('TestTexture', 'tileGround');   //nombre en Tiled, clave en Preload
+        //if (this.level >= 1 && this.level <=5) tileset = map.addTilesetImage('TestTexture', 'tileGround');   //nombre en Tiled, clave en Preload
+        if (this.level === 1 || this.level ===2) tileset = map.addTilesetImage('TestTexture', 'tileGround');   //nombre en Tiled, clave en Preload
         else tileset = map.addTilesetImage('Pipoya_Dirt1', 'tilesDirt1');
+
         const ground = map.createLayer('Ground', tileset, 0, 0);
         ground.setCollisionByProperty({ Collision: true });
         ground.setScale(SCALE);
