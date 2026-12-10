@@ -9,8 +9,6 @@ export default class TimersScoreManager {
      *                                      //vencer a la cantidad máxima de enemigos en cada nivel
      * @param {array} mejortiempo - puntos del mejor tiempo en cada nivel
 	 * @param {array} mejorpuntos - puntos de la mejor puntuación en cada nivel
-
-	 *      * 
 	 */
 
 

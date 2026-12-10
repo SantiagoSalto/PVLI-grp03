@@ -73,6 +73,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         this.invencible = false;                               // variable que comprobará si el jugador es invencible
         this.invincibilityframe = 0;                           // cronómetro que dice cuanto tiempo se ha pasado siendo invencible (usado más abajo) 
 
+        this.sens = 1 // Sensibilidad del ratón para el salto del jugador
+
         // input
         this.mouse = scene.inputManager;
 
@@ -89,16 +91,18 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     {
         super.preUpdate(t, dt);                                // necesario para que avancen las animaciones
 
-        if(localStorage.getItem('ajustes')) 
+        if(localStorage.getItem('ajustes')) // Comprueba si los ajustes existen en el almacenamiento local.
+                                            // No suele ser necesario, pero hacemos esto en caso de que se eliminen en las propiedades
+                                            // dentro del propio navegador
         { 
             const ajustes = JSON.parse(localStorage.getItem('ajustes'));
-            this.sens = ajustes[2];
+            this.sens = ajustes[2]; // Usamos la sensibilidad del ratón en el jugador para detectar cuando tiene que saltar según su valor.
         }
         else 
         {
-            const ajustes = [50, 50, 2.5];
+            const ajustes = [50, 50, 2.5]; // Se crean ajustes por defecto de lo contrario
             localStorage.setItem('ajustes', JSON.stringify(ajustes));
-            this.sens = ajustes[2];
+            this.sens = ajustes[2]; // Usamos la sensibilidad del ratón en el jugador para detectar cuando tiene que saltar según su valor.
         }
 
         //Hang time = Flotando unos instantes cuando llega a punto maximo de salto
@@ -115,12 +119,13 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
         if (this.invencible) // Control de la invencibilidad del jugador
         {
-            this.setAlpha(0.7);
-            this.invincibilityframe += dt * this.scene.gameSpeed;
-            if (this.invincibilityframe >= this.invincibilitydur) 
+            this.setAlpha(0.7); // Jugador transparente para indicar que ha sufrido daño y que ahora es invencible
+            this.invincibilityframe += dt * this.scene.gameSpeed; // La velocidad del juego se ve afectada por el tiempo siendo invencible
+            if (this.invincibilityframe >= this.invincibilitydur) // Quita la invencibilidad cuando ha pasado el tiempo suficiente 
             {
                 this.invencible = false;
-                this.invincibilityframe = 0;
+                this.invincibilityframe = 0; // Reinicia el tiempo tardado de la invencibilidad para cuando el jugador vuelva a
+                                             // recibir un golpe.
             }
         }
         else {
@@ -138,7 +143,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         // avanzar maquina de estados
         this.stateMachine.step(time, delta);
     }
-
+    // Comprueba si el jugador puede seguir moviéndose si pulsa el ratón izquierdo (de lo contrario, esto devuelve false)
     wantsToMove() {
         if (!this.mouse.isLeftDown()) return false;
         return Math.abs(this.mouse.getX() - this.x) > this.stopDistance;
@@ -147,7 +152,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     //Comprobador de zona valida para saltar
     //Aplicado en player y en ArrowCursor, para que vayan a la par
     isInJumpZone() {
-        return this.mouse.getY() < this.body.top - this.jumpMargin / this.sens;
+        return this.mouse.getY() < this.body.top - this.jumpMargin / this.sens; // La sensibilidad del ratón reduce el margen para saltar, haciendo 
+                                                                                // que haya que alejar menos el ratón para que el jugador salte
     }
 
     // clic con el cursor por encima de la cabeza estando en el suelo
@@ -180,11 +186,12 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     wantsToAttack() {
         return this.mouse.isRightDown();
     }
-
+    // Evalúa si el jugador no está en el aire, o sea, la ardilla está encima del suelo o una caja.
     isGrounded() {
         // touching.down cuenta tambien las cajas (onFloor solo cuenta objetos inmoviles)
         return this.body.onFloor() || this.body.touching.down;
     }
+    // Efecto de slow motion en la posición del jugador
     slowEffect(){
     if(this.tweenSlow && this.tweenSlow.isPlaying()) return;
 

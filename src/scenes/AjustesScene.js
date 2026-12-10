@@ -69,7 +69,8 @@ create() {
 
         const posicionInicial1 = minX + (anchoBarra * (this.ajustes[0] / 100));
         const posicionInicial2 = minX + (anchoBarra * (this.ajustes[1] / 100));
-        const posicionInicial3 = minX + (anchoBarra * (Phaser.Math.RoundTo(this.ajustes[2] - 1, -2)) / 4);
+        const posicionInicial3 = minX + (anchoBarra * (Phaser.Math.RoundTo(this.ajustes[2] - 1, -2)) / 4); // El valor de la sensibilidad se
+                                                                                                           // establece entre 1 y 5.
 
         // Círculo 1 (SFX) - Color Rosa Oscuro (0xd946ef)
         let bolita1 = this.add.circle(posicionInicial1, sfxY, 10, 0xEDF71E).setInteractive({ useHandCursor: true });
@@ -123,13 +124,15 @@ create() {
             // Actualizamos el texto correspondiente en tiempo real, transformando el valor numerico en texto
             texto.setText(valorFinal.toString());
 
-            this.ajustes[0] = this.sfx = (bolita1 === gameObject) ? valorFinal : this.sfx;
-            this.ajustes[1] = this.musica = (bolita2 === gameObject) ? valorFinal : this.musica;
+            this.ajustes[0] = this.sfx = (bolita1 === gameObject) ? valorFinal : this.sfx; // Sonido
+            this.ajustes[1] = this.musica = (bolita2 === gameObject) ? valorFinal : this.musica; // Música
             if (bolita2 === gameObject) this.audioManager.setMusicVolume(valorFinal);   // se oye el cambio al arrastrar
-            this.ajustes[2] = this.sens = (bolita3 === gameObject) ? valorFinal : this.sens;
+            this.ajustes[2] = this.sens = (bolita3 === gameObject) ? valorFinal : this.sens; // Sensibilidad del ratón (al saltar)
         });
 
         //----------BOTON EXIT-------------
+
+        // Botón de salida de los ajustes
         var exit = this.add.image(margenX, 120, 'exit_button');
         exit.setScale(1.5);
         exit.setInteractive();
@@ -141,6 +144,9 @@ create() {
             this.scene.start('MainMenuScene'); 
         });
 
+
+        // Este botón reinicia los datos de puntuación de tiempo y los niveles, y por lo tanto reinicia
+        // los niveles en sí, bloqueándolos todos salvo el primero
         var reset = this.add.image(ancho/2, alto/2 + 240, 'redbutton');
         reset.setScale(1, 0.5);
         reset.setInteractive();

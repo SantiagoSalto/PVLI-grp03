@@ -35,9 +35,7 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
         this.body.setSize(320, 650);                           // hitbox ajustada
         this.body.setOffset(150, 50);                          // colocar hitbox
 
-		this.anims.play('enemy_fly');
-		//this.body.setVelocity(speedX, speedY);
-	
+		this.anims.play('enemy_fly');	
   	
     }
 

@@ -50,7 +50,7 @@ export default class MainMenuScene extends Phaser.Scene {
         credits.borde.setInteractive();
         //EFECTO HOVER
 
-        //Cuando lo detecta encima
+        //Cuando el botón toca el ratón
         play.borde.on('pointerover', () => {
             this.tweens.killTweensOf([play.borde, play.contenido])
             this.tweens.add({
@@ -61,7 +61,7 @@ export default class MainMenuScene extends Phaser.Scene {
             });
         });
 
-        // Cuando sale de el 
+        // Cuando se aleja del botón
         play.borde.on('pointerout', () => {
             this.tweens.killTweensOf([play.borde, play.contenido])
             this.tweens.add({
@@ -72,6 +72,7 @@ export default class MainMenuScene extends Phaser.Scene {
             });
         })
 
+        //Cuando el botón toca el ratón
         ajustes.on('pointerover', () => {
             this.tweens.killTweensOf([ajustes, bordeAjustes.borde])
             this.tweens.add({
@@ -82,7 +83,7 @@ export default class MainMenuScene extends Phaser.Scene {
             });
         });
 
-        // Cuando sale de el 
+        // Cuando se aleja del botón
         ajustes.on('pointerout', () => {
             this.tweens.killTweensOf([ajustes, bordeAjustes.borde])
             this.tweens.add({
@@ -93,6 +94,7 @@ export default class MainMenuScene extends Phaser.Scene {
             });
         })
 
+        //Cuando el botón toca el ratón
         credits.borde.on('pointerover', () => {
             this.tweens.killTweensOf([credits.borde, credits.contenido])
             this.tweens.add({
@@ -103,7 +105,7 @@ export default class MainMenuScene extends Phaser.Scene {
             });
         });
 
-        // Cuando sale de el 
+        // Cuando se aleja del botón
         credits.borde.on('pointerout', () => {
             this.tweens.killTweensOf([credits.borde, credits.contenido])
             this.tweens.add({

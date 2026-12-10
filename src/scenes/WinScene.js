@@ -173,7 +173,7 @@ constructor() {
 
             puntos += enemiespoints; // Puntos totales += puntos por enemigos derrotados
         }
-        // Texto de puntuación por enemigos derrotados con aura/enemigos derrotados en total
+        // Texto de puntuación por enemigos derrotados con aura/enemigos totales del nivel
         if (enemiesaurapoints != 0)
         {
             var enemyaurapointstext = this.add.text(ancho/2,textposition, "Aura acumulada: +" + enemiesaurapoints + "pts", {
