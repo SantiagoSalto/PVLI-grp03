@@ -125,7 +125,11 @@ create() {
                 strokeThickness: 4
             });
             numero.setOrigin(0.5);
-            if (!desbloqueado) numero.setAlpha(0.5);
+            if (!desbloqueado) {
+                numero.setAlpha(0.5);
+                const candado = this.add.image(pos.x, pos.y, 'lock'); 
+                candado.setScale(0.1);
+            }
 
             // 3 estrellas debajo del boton
             for (let star = 0; star < 3; star++) {

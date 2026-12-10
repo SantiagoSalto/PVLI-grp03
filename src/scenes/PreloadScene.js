@@ -139,6 +139,7 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('iconLevel', './assets/Menu/iconLevel.png');
         this.load.image('pausa', './assets/Menu/pause.png');
         this.load.image('life', './assets/Menu/Heart.png');
+        this.load.image('lock', './assets/Menu/lock2.png');
 
         //Info PreNivel
         this.load.image('blueSquare', './assets/Menu/levelSquare.png');
