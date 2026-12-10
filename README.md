@@ -208,7 +208,7 @@ Introducirá el ataque de la ardilla añadiendo unos bloques frágiles que bloqu
 </p>
 
 - **Nivel 3**
-Enseñará al jugador los enemigos más sencillos (los que se mueven verticalmente y horizontalmente sin atacar) y varias camas de pinchos que pueden hacer daño a la ardilla.
+Enseñará al jugador los enemigos y varias camas de pinchos que pueden hacer daño a la ardilla.
 <p align="center">
   <img src="Images/GDD/Nivel4Tiled.png" alt="" width="500"/>
 </p>
@@ -220,10 +220,10 @@ Introduce brevemente las cajas irrompibles que se pueden empujar con el jugador 
 </p>
 
 - **Nivel 5**
-Introduce la mecánica de símbolos que hay que recoger para poder salir del nivel actual
+Introduce la mecánica de símbolos que hay que recoger para poder salir del nivel actual.
 
 ## 3.7.2 Mundo 2
-A partir de este mundo se añade una mayor amplitud en los niveles para que el jugador explore. También se busca aumentar gradualmente la dificultad de los niveles de manera gradual aumentando la cantidad de amenazas.
+A partir de este mundo se añade una mayor amplitud en los niveles para que el jugador explore. También se busca aumentar gradualmente la dificultad de los niveles añadiendo una mayor cantidad de amenazas.
 <p align="center">
   <img src="Images/GDD/Nivel6Tiled.png" alt="" width="500"/>
 </p>
@@ -255,7 +255,7 @@ D
 - **Nivel 10**
 E
 ## 3.7.3 Mundo 3
-Este mundo aumenta en dificultad al añadir elementos que castigan con la muerte instantanea del jugador.
+Este mundo aumenta en dificultad al añadir elementos que castigan con la muerte instantánea del jugador.
 <p align="center">
   <img src="Images/GDD/Nivel11Tiled.png" alt="" width="500"/>
 </p>
