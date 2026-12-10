@@ -31,14 +31,24 @@ export default class PlayScene extends Phaser.Scene {
 
         this.setGameSpeed(1);                                  // velocidad normal al empezar
 
-        //Musica del mundo: 1-5 tutorial, 6-10 Asia, 11-15 infierno
+        //Musica y fondo de pantalla del mundo: 1-5 tutorial, 6-10 Asia, 11-15 infierno
+        let bgKey = 'background3'; 
         this.audioManager = new AudioManager(this);
-        if (this.level <= 5) this.audioManager.playMusic('music_tutorial');
-        else if (this.level <= 10) this.audioManager.playMusic('music_asia');
-        else this.audioManager.playMusic('music_hell');
+        if (this.level <= 5) {
+            this.audioManager.playMusic('music_tutorial');
+            bgKey = 'background3';
+        }
+        else if (this.level <= 10) {
+            this.audioManager.playMusic('music_asia');
+            bgKey = 'asia'; 
+        }
+        else {
+            this.audioManager.playMusic('music_hell');
+            bgKey = 'hell';
+        }
         this.audioManager.addButtonClicks();
 
-        this.background = this.add.image(ancho / 2, alto / 2, 'background3');
+        this.background = this.add.image(ancho / 2, alto / 2, bgKey);
         this.background.setScrollFactor(0.05);
         
         //Mascara efecto slowmotion de pantalla
@@ -85,7 +95,7 @@ export default class PlayScene extends Phaser.Scene {
         let tileset;
         if (this.level >= 1 && this.level <=5) {tileset = map.addTilesetImage('TestTexture', 'tileGround'); }  //nombre en Tiled, clave en Preload
         // if (this.level === 1 || this.level ===2) tileset = map.addTilesetImage('TestTexture', 'tileGround');   //nombre en Tiled, clave en Preload
-        else if (this.level === 12){tileset = map.addTilesetImage('Obsidiana', 'tileGround3');}
+        else if (this.level === 12){tileset = map.addTilesetImage('TileSetInfierno', 'tileGround4');}
         else tileset = map.addTilesetImage('Pipoya_Dirt1', 'tilesDirt1');
 
 
