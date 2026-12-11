@@ -1,20 +1,20 @@
-# PROYECTO BELLOTA
+# PLUMAS & BELLOTAS
 
 **Hecho por [KOSA Studio]** compuesto por: Santiago Salto Molodojen, Zhuokai Zhu, Óscar Silva Urbina y Alejandro Menéndez Fierro.
 
 ---
 
 
-El juego "Proyecto Bellota" se trata de un trabajo universitario hecho en la UCM. La principal intención que tuvimos a la hora de crear este proyecto era crear un plataformero que se inspira en los que se habían hecho anteriormente, con una combinación de sensación de presión de tiempo (o un contrarreloj para ser exactos) y varios puzzles con distintas mecánicas que se juntarían para hacer niveles donde puedes ser rápido mientras que al mismo tiempo trabajas con lo que se te da para atravesar obstáculos difíciles de atravesar sin algo de razonamiento de tu lado.
+El juego "Plumas & Bellotas" se trata de un trabajo universitario hecho en la UCM. La principal intención que tuvimos a la hora de crear este proyecto era crear un plataformero que se inspira en los que se habían hecho anteriormente, con una combinación de sensación de presión de tiempo (o un contrarreloj para ser exactos) y varios puzzles con distintas mecánicas que se juntarían para hacer niveles donde puedes ser rápido mientras que al mismo tiempo trabajas con lo que se te da para atravesar obstáculos difíciles de atravesar sin algo de razonamiento de tu lado.
 
 <p align="center">
-  <img src="Images/README/Nivel1a.png" alt="" width="1500"/>
+  <img src="Images/GDD/InGame1.png" alt="" width="1500"/>
 </p>
 <p align="center">
-  <img src="Images/README/Nivel1b.png" alt="" width="1500"/>
+  <img src="Images/GDD/InGame2.png" alt="" width="1500"/>
 </p>
 <p align="center">
-  <img src="Images/README/Nivel1c.png" alt="" width="1500"/>
+  <img src="Images/GDD/InGame3.png" alt="" width="1500"/>
 </p>
 
 ### REDES SOCIALES USADAS PARA EL JUEGO
@@ -111,10 +111,14 @@ Para saltar, el sistema detecta si el cursor está colocado sobre el personaje r
 
 Para atacar, se utiliza el clic derecho. Al pulsarlo el personaje entra en estado de ataque y se detiene, puesto que cuando se está en el estado de ataque, el jugador no puede moverse. En caso de activar el ataque mientras el jugador estaba saltando, este mantendrá la inercia y se seguirá moviendo en esa dirección. Así mismo se activará un bullet time event en este caso específico, donde se ralentizará el tiempo mientras está en modo ataque. Mientras se mantiene pulsado el clic derecho, el jugador puede apuntar en la dirección deseada, y al soltarlo, el personaje lanzará un proyectil en esa misma dirección, y dependiendo de la distancia arrastrado de la posición clickeado original, más fuerte se lanzará el proyectil.
 
+<p align="center">
+  <img src="Images/GDD/BulletTime.png" alt="" width="400"/>
+</p>
+
 El proyectil que se lanza en el ataque se mueve en forma de parábola. Este proyectil se usará para derrotar a enemigos, disparar a objetivos que activan mecanismos, o romper bloques frágiles que hay por el nivel. El ataque también puede empujar cajas irrompibles cuando impacta en ellas.
 
 <p align="center">
-  <img src="Images/GDD/AtaqueArdilla.jpg" alt="" width="400"/>
+  <img src="Images/GDD/AtaqueArdilla.png" alt="" width="400"/>
 </p>
 
 ***Si presionas el click derecho del ratón, soltarlo lanzará un ataque en esa dirección con una fuerza proporcional a la distancia del ratón desde el punto de origen desde que se entró en el estado de ataque.***
@@ -144,28 +148,37 @@ Además, en cada nivel tienes estrellas que puedes conseguir superando el nivel 
 
 ### 3.6.1 Formas de conseguir puntos en los niveles:
 
-1. **Completando el nivel sin requisitos:** Cuando el jugador complete el nivel con éxito, ganará una puntuación base para tener la posibilidad de conseguir al menos la primera estrella y (quizás) la segunda estrella siempre y cuando haya pasado un tiempo no muy prolongado en el nivel.
+1. **Completando el nivel sin requisitos:** Cuando el jugador complete el nivel con éxito, siempre ganará 500 puntos con los que podrá recibir un progreso notable en conseguir la primera estrella y que después de esa estrella necesite tener los otros parámetros en cuenta para conseguir las dos siguientes.
 
-2. **Completando el nivel a tiempo:** Si el tiempo que pasas en el nivel es menor que el objetivo establecido, conseguirá una puntuación extra según lo rápido que lo ha vencido, con una potencia y un multiplicador (con un número constante cuyo valor desconocemos por ahora) para que se ajuste fácilmente a los otros parámetros de puntuación del nivel.
+2. **Completando el nivel a tiempo:** Si el tiempo que el jugador pasa en el nivel es menor que el objetivo establecido, conseguirá una puntuación extra según lo rápido que lo ha vencido, con un exponente de base 1,5 en el tiempo objetivo y un multiplicador x100 para que se ajuste fácilmente a los otros parámetros de puntuación del nivel.
+
+A partir de los 3000 puntos conseguidos por tiempo ahorrado, se añade un límite suave para que no se pueda conseguir demasiada puntuación después de ese punto.
+
 <p align="center">
-  <img src="Images/GDD/PuntosTiempo.jpg" alt="" width="500"/>
+  <img src="Images/GDD/Puntos tiempo.jpg" alt="" width="500"/>
 </p>
 a
 ***Fórmula de puntuación por el tiempo tardado (sólo disponible cuando el tiempo objetivo del nivel > tiempo en el nivel)***
 
-3. **Derrotando enemigos a lo largo del nivel:** Para que los enemigos hagan algo más que solo ser obstáculos por los niveles, haremos que te puntúen algo de puntuación según los que has derrotado del nivel. Por ejemplo, si derrotas a 8 enemigos en un nivel donde habían 12, ganarás la misma puntuación en ese nivel que en uno donde derrotas a 4 de 6. También estará un multiplicador de valor constante (tampoco lo hemos decidido todavía, pero seguramente sea distinto que el del tiempo ahorrado en el nivel)
+<p align="center">
+  <img src="Images/GDD/Softcap tiempo.jpg" alt="" width="500"/>
+</p>
+a
+***La puntuación por tiempo se establecerá por este valor cuando se superen los 3000 puntos, haciendo que sea mucho más difícil conseguir más puntos a partir de ese límite***
+
+3. **Derrotando enemigos a lo largo del nivel:** Para que los enemigos hagan algo más que solo ser obstáculos por los niveles, estos también dan algo de puntuación según los que has derrotado del nivel. Por ejemplo, si derrotas a 8 enemigos en un nivel donde habían 12, ganarás la misma puntuación en ese nivel que en uno donde derrotas a 4 de 6. También se usará un multiplicador que afectará a los puntos que el jugador obtiene de los enemigos, dependiendo del mundo en el que estés: (500 + 250 * mundo), salvo en el nivel 15, que entonces será 1500.
 
 <p align="center">
-  <img src="Images/GDD/PuntosEnemigos.jpg" alt="" width="500"/>
+  <img src="Images/GDD/Puntos enemigos.jpg" alt="" width="500"/>
 </p>
 
 ***Fórmula de puntuación por los enemigos derrotados***
 
-4. **Vencer enemigos con proyectiles tirados con slow motion:** Aprovechando que tenemos la mecánica de aura, podemos hacer que eliminar enemigos con ataques de slow motion (o con el modo aura activo) te de un bonus pequeño de puntuación aparte del que ganas por derrotar a los enemigos.
+4. **Vencer enemigos con proyectiles tirados con slow motion:** Aprovechando que tenemos la mecánica de aura, hemos hecho que eliminar enemigos con ataques de slow motion (o con el modo aura activo) den al jugador un bonus pequeño de puntuación aparte del que ya gana por derrotar a los enemigos. Básicamente es la misma fórmula que con los enemigos derrotados, pero sustituye los enemigos derrotados normalmente por los derrotados solo con el modo slow motion, y también divide el multiplicador dependiente del nivel entre 10.
 
 ## 3.6.2 Cómo puedes perder puntos en el nivel:
 
-1. **Tardando demasiado tiempo en completar el nivel:** Si terminas tardando más tiempo que el que ponía en el objetivo, no sólo se anulará el bonus de puntos por tiempo ahorrado, sino que recibirás una penalización que reduciría toda la puntuación que consigues de los otros parámetros que te dan puntuación, aumentando su fuerza cuanto más tardes en completarlo después de superar el objetivo.
+1. **Tardando demasiado tiempo en completar el nivel:** Si el jugador recibe cualquier fuente de daño durante el nivel, se guardará si consigue completar el nivel para castigarlo ligeramente por haber recibido daño. Cada golpe que el jugador reciba le quitará 50 puntos en la puntuación final del nivel.
 
 
 <p align="center">
@@ -179,6 +192,9 @@ a
 <p align="center">
   <img src="Images/GDD/NivelGanado.png" alt="" width="500"/>
 </p>
+
+***La ventana que aparece cuando se completa el nivel.***
+
 
 Se observa la pantalla de victoria del nivel. Se muestran las estrellas obtenidas por haber superado su puntuación mínima, en caso de no haber superado dicha puntuación, tendrán todavía dicho hueco vacío. Le siguen líneas de información relacionadas con la suma de puntos totales y su desglose, con todos los parámetros de puntuación que la dan o la quitan. 
 
@@ -222,70 +238,76 @@ Introduce brevemente las cajas irrompibles que se pueden empujar con el jugador 
 - **Nivel 5**
 Introduce la mecánica de símbolos que hay que recoger para poder salir del nivel actual.
 
+
+- El sexto nivel en adelante irá introduciendo progresivamente los objetos y mecánicas para los puzzles que hay que completar para seguir adelante en el juego.
+
 ## 3.7.2 Mundo 2
 A partir de este mundo se añade una mayor amplitud en los niveles para que el jugador explore. También se busca aumentar gradualmente la dificultad de los niveles añadiendo una mayor cantidad de amenazas.
+
+- **Nivel 6**
+
 <p align="center">
   <img src="Images/GDD/Nivel6Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 6**
-A
+- **Nivel 7**
+
 <p align="center">
   <img src="Images/GDD/Nivel7Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 7**
-B
+- **Nivel 8**
+
 <p align="center">
   <img src="Images/GDD/Nivel8Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 8**
-C
+- **Nivel 9**
+
 <p align="center">
   <img src="Images/GDD/Nivel9Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 9**
-D
+- **Nivel 10**
+
 <p align="center">
   <img src="Images/GDD/Nivel10Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 10**
-E
+
 ## 3.7.3 Mundo 3
-Este mundo aumenta en dificultad al añadir elementos que castigan con la muerte instantánea del jugador.
+Este mundo aumenta en dificultad al añadir elementos que castigan con la muerte instantánea del jugador. También se introduce la mecánica de “El Suelo es Lava”, por lo que el jugador tiene que ser rápido o terminará siendo tragado por la lava, teniendo que empezar de nuevo el nivel.
+
+- **Nivel 11**
+
 <p align="center">
   <img src="Images/GDD/Nivel11Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 11**
-A
+- **Nivel 12**
+
 <p align="center">
   <img src="Images/GDD/Nivel12Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 12**
-B
+- **Nivel 13**
+
 <p align="center">
   <img src="Images/GDD/Nivel13Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 13**
-C
+- **Nivel 14**
+
 <p align="center">
   <img src="Images/GDD/Nivel14Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 14**
-D
+- **Nivel 15**
+
 <p align="center">
   <img src="Images/GDD/Nivel15Tiled.png" alt="" width="500"/>
 </p>
 
-- **Nivel 15**
-A
 
 Estos serán los objetos/obstáculos que se introducirán durante el tutorial y más adelante en el juego:
 
@@ -294,7 +316,7 @@ Estos serán los objetos/obstáculos que se introducirán durante el tutorial y 
 - **Cajas frágiles e irrompibles:** el jugador las puede mover empujando desde un lado o usando el proyectil de ataque del personaje. Las cajas tendrán tamaños distintos. También habrá cajas frágiles de color azul aclarado que no pueden empujarse y se romperán tras tocar un ataque del jugador.
 
 <p align="center">
-  <img src="Images/GDD/EmpujeCaja.jpg" alt="" width="500"/>
+  <img src="Images/GDD/EmpujeCaja.png" alt="" width="500"/>
 </p>
 
 ***La ardilla empujando una caja irrompible moviéndose hacia la derecha. También puedes mover la caja ligeramente con el ataque del jugador si es indestructible. Esto destruirá el proyectil cuando toque la caja, sin embargo.***
@@ -360,19 +382,19 @@ Se presenta de nuevo un camino, aparentemente sin salida. Mediante el uso del le
 <table>
   <tr>
     <td align="center">
-      <img src="Images/GDD/InGame1.jpg" alt="" width="400"/>
+      <img src="Images/GDD/AtaqueArdilla.png" alt="" width="400"/>
     </td>
     <td align="center">
-      <img src="Images/GDD/InGame2.jpg" alt="" width="400"/>
+      <img src="Images/GDD/InGame4.png" alt="" width="400"/>
     </td>
   </tr>
 </table>
 
 ### 4.2 Mundos
 
-- **Mundo Fantasía:** Tutorial.
-- **Mundo Asiático:** Introducción de los símbolos.
-- **Mundo Infierno:** Obstáculos mortales.
+- **Mundo Fantasía:** Tutorial/Introducción al juego
+- **Mundo Asiático:** Aumento en dificultad y uso de piezas de símbolos
+- **Mundo Infierno:** Obstáculos mortales (Pinchos mortales y lava)
 
 ---
 
@@ -589,3 +611,5 @@ https://pipoya.itch.io/pipoya-rpg-tileset-32x32
 
 - Efecto Aura Personaje: Aura VFX assets por Dolkyns. itch.io. Licencia CCBY
 https://dolkyns.itch.io/aura-pack-animated-2d-vfx
+
+-Assetes Musica y Sonido: Pixabay Sound, FreeSound.org

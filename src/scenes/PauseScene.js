@@ -134,8 +134,8 @@ export default class PauseScene extends Phaser.Scene {
             this.ajustes[1] = this.musica = (bolita2 === gameObject) ? valorFinal : this.musica; // Música
             if (bolita2 === gameObject) this.audioManager.setMusicVolume(valorFinal);   // se oye el cambio al arrastrar
             this.ajustes[2] = this.sens = (bolita3 === gameObject) ? valorFinal : this.sens; // Sensibilidad del ratón (al saltar)
-            localStorage.setItem('ajustes', JSON.stringify(this.ajustes));
-
+            localStorage.setItem('ajustes', JSON.stringify(this.ajustes)); // Guarda todos los ajustes para que se conserven entre
+                                                                           // escenas y ejecuciones del programa
         });
 
         //--------------------------------------------
