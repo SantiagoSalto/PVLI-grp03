@@ -308,6 +308,7 @@ Este mundo aumenta en dificultad al añadir elementos que castigan con la muerte
   <img src="Images/GDD/Nivel15Tiled.png" alt="" width="500"/>
 </p>
 
+- En el último nivel la lava solo empieza a subir cuando se recogen todas las piezas del símbolo, pero esta sube mucho más rápido que del habitual: El jugador deberá subir rápidamente hacia el portal para ganar el nivel y por lo tanto terminarse el juego.
 
 Estos serán los objetos/obstáculos que se introducirán durante el tutorial y más adelante en el juego:
 
