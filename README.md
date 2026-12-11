@@ -414,7 +414,7 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/MainMenuInGame.png" alt="" width="500"/>
+  <img src="Images/README/MenuPrincipal.png" alt="" width="500"/>
 </p>
 
 
@@ -427,7 +427,7 @@ Los menús del juego son: el menú principal, el menú de selección de niveles,
 **Vista In Game:**
 
 <p align="center">
-  <img src="Images/GDD/AjustesInGame.png" alt="" width="500"/>
+  <img src="Images/README/Ajustes.png" alt="" width="500"/>
 </p>
 
 **Notas extra:** cuanta mayor sensibilidad en los ajustes (entre los valores 1 y 5), menos distancia/altura del cursor se necesitará para hacer que la ardilla corra/salte respectivamente. Cada barra de los ajustes, a la izquierda del deslizador, tendrá su mitad de color verde mientras que el resto se verá de negro. También se observa un botón de contorno rojo que tal y como señala su título, servirá para poder resetear todo el progreso del juego, borrando todas las puntuaciones conseguidas en todos los niveles. Se empieza de nuevo en el nivel uno, con el resto de niveles todavía por desbloquear.
