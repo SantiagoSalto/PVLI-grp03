@@ -95,6 +95,7 @@ export default class PlayScene extends Phaser.Scene {
         let tileset;
         if (this.level >= 1 && this.level <=5) {tileset = map.addTilesetImage('TestTexture', 'tileGround'); }  //nombre en Tiled, clave en Preload
         // if (this.level === 1 || this.level ===2) tileset = map.addTilesetImage('TestTexture', 'tileGround');   //nombre en Tiled, clave en Preload
+        else if (this.level>= 6 && this.level <= 10) {tileset = map.addTilesetImage ('TileSetJapon', 'tileGround1');}
         else if (this.level >= 11 && this.level <= 15){tileset = map.addTilesetImage('TileSetInfierno', 'tileGround4');}
         else tileset = map.addTilesetImage('Pipoya_Dirt1', 'tilesDirt1');
 
