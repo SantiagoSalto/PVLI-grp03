@@ -32,8 +32,8 @@ export default class Enemy extends Phaser.GameObjects.Sprite {
         scene.physics.add.existing(this);                      // activar fisicas
 
         this.setScale(0.1 * SCALE);                                   // tamaño en pantalla
-        this.body.setSize(320, 650);                           // hitbox ajustada
-        this.body.setOffset(150, 50);                          // colocar hitbox
+        this.body.setSize(420, 320);                           // hitbox ajustada
+        this.body.setOffset(300, 350);                          // colocar hitbox
 
 		this.anims.play('enemy_fly');	
   	
