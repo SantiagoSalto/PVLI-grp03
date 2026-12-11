@@ -11,6 +11,18 @@ export default class InputManager {
             if (pointer.button === 0) this.leftDown = currentlyOver.length === 0;  // No hay nada interactivo debajo del cursor
             if (pointer.button === 2) this.rightDown = currentlyOver.length === 0;
         });
+
+        this.insideGame = true;                          // false si el raton esta fuera del canvas
+        this.lastX = 0;                                  // ultimo punto del raton en el mundo al salir del canvas
+        this.lastY = 0;
+
+        // al salir se guarda el ultimo punto en el mundo (asi no se mueve con la camara)
+        scene.input.on('gameout', () => {
+            this.insideGame = false;
+            this.lastX = this.pointer.x + this.camera.scrollX;
+            this.lastY = this.pointer.y + this.camera.scrollY;
+        });
+        scene.input.on('gameover', () => { this.insideGame = true; });
     }
 
     isLeftDown() {
@@ -24,11 +36,17 @@ export default class InputManager {
     }
 
     // posicion del raton en el mundo (pantalla + desplazamiento de la camara)
+    // fuera del canvas se usa el ultimo punto guardado
+
+    // Posición X
     getX() {
+        if (!this.insideGame) return this.lastX;
         return this.pointer.x + this.camera.scrollX;
     }
 
+    // Posición Y
     getY() {
+        if (!this.insideGame) return this.lastY;
         return this.pointer.y + this.camera.scrollY;
     }
 }

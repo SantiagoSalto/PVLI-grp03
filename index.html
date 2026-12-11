@@ -3,16 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TÍTULO DEL JUEGO</title>
+  <title>Proyecto Bellota</title>
+  <link rel="icon" type="image/png" href="./assets/Menu/logodef.png">
   <link rel="stylesheet" href="./estilo.css">
   <script src="./script.js"></script>
   <script src="./lib/phaser.js"></script>
 </head>
 <body>
+  <!-- Intro: telón de teatro que se abre hacia los lados al hacer clic -->
+  <div id="intro" onclick="abrirTelon()">
+    <div class="telon izquierdo"></div>
+    <div class="telon derecho"></div>
+    <h1 class="intro-titulo">PROYECTO BELLOTA</h1>
+    <p class="intro-aviso">Haz clic para entrar</p>
+  </div>
+
   <div class="pagina">
 
     <header>
-      <h1>PROYECTO BELLOTA</h1>
+      <img class="logo" src="./assets/Menu/logodef.png" alt="Logo de KOSA Studio">
+      <div>
+        <h1>PROYECTO BELLOTA</h1>
+        <p class="lema">Una ardilla, un tesoro y muchos loros pirata</p>
+      </div>
     </header>
 
     <!-- Aquí se montará el juego de Phaser -->
@@ -21,19 +34,43 @@
 
     <nav>
       <button class="pestana activa" onclick="mostrarPestana('juego', this)">El juego</button>
-      <button class="pestana" onclick="mostrarPestana('controles', this)">Controles</button>
+      <button class="pestana" onclick="mostrarPestana('comojugar', this)">Cómo jugar</button>
+      <button class="pestana" onclick="mostrarPestana('mundos', this)">Mundos</button>
       <button class="pestana" onclick="mostrarPestana('autores', this)">Autores y créditos</button>
       <button class="pestana" onclick="mostrarPestana('redes', this)">Redes y repositorio</button>
     </nav>
 
     <section id="juego" class="panel activo">
       <h2>Sobre el juego</h2>
-      <p>Eres una ardilla exploradora y tienes que abrirte camino entre obstáculos y loros pirata para llegar antes que nadie al tesoro de la «gran bellota».</p>
-      <p>En cada nivel debes recoger todos los coleccionables, que son las piezas de un símbolo asiático, para poder salir. Hazlo antes de que se acabe el tiempo: cuanto más te sobre, más puntos consigues.</p>
-      <p>Plataformas, puzzles y enemigos que puedes esquivar o derrotar lanzándoles proyectiles. Todo se controla solo con el ratón.</p>
+      <p>Eres una ardilla exploradora y tienes que abrirte camino entre obstáculos y loros pirata para llegar antes que nadie al tesoro de la «gran bellota». Es un juego de plataformas y puzzles contrarreloj que se controla solo con el ratón.</p>
+
+      <h3>Objetivo de cada nivel</h3>
+      <div class="objetivos">
+        <div class="objetivo">
+          <img src="./assets/Objetos/portal.png" alt="Portal">
+          <p><b>Llega al portal</b><br>Es la salida del nivel.</p>
+        </div>
+        <div class="objetivo">
+          <span class="icono">🧩</span>
+          <p><b>Recoge las piezas</b><br>Si el nivel tiene un símbolo, el portal no se abre hasta completarlo.</p>
+        </div>
+        <div class="objetivo">
+          <span class="icono">⏱️</span>
+          <p><b>Date prisa</b><br>Cuanto antes llegues, más puntos. Si tardas más del tiempo objetivo, pierdes puntos.</p>
+        </div>
+        <div class="objetivo">
+          <img src="./assets/Menu/Heart.png" alt="Vida">
+          <p><b>Tienes 3 vidas</b><br>La lava y los pinchos del Inframundo matan de un golpe.</p>
+        </div>
+        <div class="objetivo">
+          <img src="./assets/Menu/star.png" alt="Estrella">
+          <p><b>Hasta 3 estrellas</b><br>Según la puntuación con la que termines el nivel.</p>
+        </div>
+      </div>
+      <p>Por el camino te encontrarás con pinchos, plataformas que se mueven, cajas que puedes empujar, bloques frágiles que se rompen y dianas que activan mecanismos. Los loros pirata se pueden esquivar o derrotar con tus proyectiles. No hace falta derrotarlos para pasar el nivel.</p>
     </section>
 
-    <section id="controles" class="panel">
+    <section id="comojugar" class="panel">
       <h2>Controles</h2>
       <p>El juego se controla solo con el ratón.</p>
       <ul>
@@ -42,25 +79,66 @@
         <li><b>Clic derecho:</b> mantenlo pulsado para apuntar y suéltalo para lanzar un proyectil en parábola. Mientras apuntas no puedes moverte; si estabas en el aire, sigues con tu impulso.</li>
       </ul>
       <p>Los proyectiles derrotan enemigos, activan dianas, rompen bloques frágiles y empujan cajas.</p>
+
+      <h3>Victoria y derrota</h3>
+      <ul>
+        <li><b>Ganas</b> si llegas al portal con todas las piezas del símbolo.</li>
+        <li><b>Pierdes</b> si te quedas sin tus 3 vidas, y tendrás que repetir el nivel. Tardar más del tiempo objetivo no te hace perder, pero te quita puntos.</li>
+      </ul>
+
+      <h3>Puntuación y estrellas</h3>
+      <p>Al terminar un nivel ganas puntos por:</p>
+      <ul>
+        <li>completarlo,</li>
+        <li>el tiempo que te sobre,</li>
+        <li>los enemigos que derrotes.</li>
+      </ul>
+      <p>Cada golpe que recibes resta puntos. Según tu puntuación, consigues hasta <b>3 estrellas</b> por nivel.</p>
+
+    </section>
+
+    <section id="mundos" class="panel">
+      <h2>Los tres mundos</h2>
+      <div class="mundos">
+        <figure class="mundo">
+          <img src="./assets/Mapa/islandfirst.png" alt="Mundo Fantasía">
+          <figcaption><b>Mundo Fantasía</b><br>El tutorial: aprendes a moverte, saltar, disparar y empujar cajas.</figcaption>
+        </figure>
+        <figure class="mundo">
+          <img src="./assets/Mapa/asia.jpg" alt="Mundo Asiático">
+          <figcaption><b>Mundo Asiático</b><br>Aparecen las piezas del símbolo y los puzzles se complican.</figcaption>
+        </figure>
+        <figure class="mundo">
+          <img src="./assets/Mapa/hell.png" alt="Inframundo">
+          <figcaption><b>Inframundo</b><br>El suelo es lava y los obstáculos son mortales.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="autores" class="panel">
       <h2>KOSA Studio</h2>
-      <ul>
-        <li>Santiago Salto Molodojen</li>
-        <li>Zhuokai Zhu</li>
-        <li>Óscar Silva Urbina</li>
-        <li>Alejandro Menéndez Fierro</li>
-      </ul>
+      <div class="autores">
+        <div class="autor">Santiago Salto Molodojen</div>
+        <div class="autor">Zhuokai Zhu</div>
+        <div class="autor">Óscar Silva Urbina</div>
+        <div class="autor">Alejandro Menéndez Fierro</div>
+      </div>
       <h2>Créditos</h2>
       <p>Proyecto realizado en el Grado en Desarrollo de Videojuegos, Facultad de Informática (UCM).</p>
     </section>
 
     <section id="redes" class="panel">
-      <h2>Síguenos</h2>
-      <p><a href="https://x.com/kosa_estudios" target="_blank">X: @kosa_estudios</a></p>
-      <h2>Código</h2>
-      <p><a href="https://github.com/SantiagoSalto/PVLI-grp03" target="_blank">Repositorio en GitHub</a></p>
+      <h2>Síguenos y mira el código</h2>
+      <div class="redes">
+        <a class="red" href="https://x.com/kosa_estudios" target="_blank">
+          <span class="icono">𝕏</span>
+          <b>X (Twitter)</b><br>@kosa_estudios
+        </a>
+        <a class="red" href="https://github.com/SantiagoSalto/PVLI-grp03" target="_blank">
+          <span class="icono">💻</span>
+          <b>GitHub</b><br>Repositorio del juego
+        </a>
+      </div>
     </section>
 
     <footer>

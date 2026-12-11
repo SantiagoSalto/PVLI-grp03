@@ -13,9 +13,13 @@ export default class PlayerAttackState extends BaseState {
 
         if (!this.wasAirborne) {
             player.setVelocityX(0);
+            player.stopSlowEffect();
+            player.scene.fadeScreenSlowEffect(); //zoom out
         } else {
             // Bullet time: apuntando en el aire todo el juego va lento
             player.scene.setGameSpeed(player.bulletTimeSpeed);
+            player.slowEffect(); //solo se reproduce cuando esta asi
+            player.scene.startScreenSlowEffect(); //zoom in
         }
 
         // Coordenadas de pantalla: el arrastre no depende de la camara
@@ -40,6 +44,8 @@ export default class PlayerAttackState extends BaseState {
         // Al aterrizar deja de conservar la velocidad del salto y acaba el bullet time
         if (this.wasAirborne && player.isGrounded()) {
             this.wasAirborne = false;
+            //Metodo para limpiar bien efectos pantalla de de slowmotino
+            this.resetEffects(player);
             player.scene.setGameSpeed(1);
         }
 
@@ -130,6 +136,8 @@ export default class PlayerAttackState extends BaseState {
         const scene = player.scene;
         const shot = this.getShot(player);
 
+        scene.audioManager.playSfx('sfx_throw');
+
         // Sin arrastre: lanzamiento fallido, sale sin fuerza delante del player y cae
         if (!shot) {
             let side = 1;
@@ -166,9 +174,18 @@ export default class PlayerAttackState extends BaseState {
     exit(player) {
         // Volver a la velocidad normal
         player.scene.setGameSpeed(1);
+        player.stopSlowEffect();
+        player.scene.fadeScreenSlowEffect(); 
 
         // Borrar la línea de apuntado
         this.aimLine.destroy();
         this.aimLine = null;
+    }
+
+    resetEffects(player){
+        player.stopSlowEffect();
+         player.scene.fadeScreenSlowEffect(); 
+        // Cambia la animación de salto a idle
+        player.play('player_idle', true); 
     }
 }

@@ -35,7 +35,7 @@ let config = {
         arcade: { 
             gravity: { y: 0 },
             tileBias: BLOCK,                                      // con el valor por defecto (16) el proyectil rapido atraviesa los tiles
-            debug: true 
+            debug: false 
         } 
     }
 };
