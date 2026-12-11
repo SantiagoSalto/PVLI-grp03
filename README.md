@@ -36,7 +36,7 @@ Plataformas, Niveles y puzzles.
 
 ### 1.3 Setting
 
-En el mundo de (x) los loros Piratas de la isla de (x) se han propuesto conquistar el resto de islas. Para ello están recolectando los (símbolos) de poder de cada isla. de esa manera podrán debilitarlos lo suficiente para conquistar todo el archipiélago. Para detener esta catástrofe, (nombre) , nuestro protagonista, embarca con la misión de recuperar la mayor cantidad de símbolos antes de que caigan en manos de los Loros y reunir suficiente poder para poder derrotarlos.
+En el mundo de **Yilu** loros Piratas de la isla de **Samulps** se han propuesto conquistar el resto de islas. Para ello están recolectando los **Stalos**, los símbolos de poder de cada isla. de esa manera podrán debilitarlos lo suficiente para conquistar todo el archipiélago. Para detener esta catástrofe, **Bellotas** , nuestro protagonista, embarca con la misión de recuperar la mayor cantidad de símbolos antes de que caigan en manos de los Loros y reunir suficiente poder para poder derrotarlos.
 
 ### 1.4 Cartas usadas
 
