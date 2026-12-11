@@ -23,8 +23,8 @@ export default class PreloadScene extends Phaser.Scene {
         //Logo github: 
         this.load.image('github', './assets/Menu/github.png');
         //Fondo efecto slow
-        this.load.image('fondo', '/assets/Mapa/borde.png');
-        this.load.image('fondo2', '/assets/Mapa/borde2.png');
+        this.load.image('fondo', './assets/Mapa/borde.png');
+        this.load.image('fondo2', './assets/Mapa/borde2.png');
         
         //Provisionales
         this.load.image('play', './assets/Menu/playProvisional.png');
