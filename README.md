@@ -8,13 +8,13 @@
 El juego "Proyecto Bellota" se trata de un trabajo universitario hecho en la UCM. La principal intención que tuvimos a la hora de crear este proyecto era crear un plataformero que se inspira en los que se habían hecho anteriormente, con una combinación de sensación de presión de tiempo (o un contrarreloj para ser exactos) y varios puzzles con distintas mecánicas que se juntarían para hacer niveles donde puedes ser rápido mientras que al mismo tiempo trabajas con lo que se te da para atravesar obstáculos difíciles de atravesar sin algo de razonamiento de tu lado.
 
 <p align="center">
-  <img src="Images/README/Nivel1a.png" alt="" width="1500"/>
+  <img src="Images/GDD/InGame1.png" alt="" width="1500"/>
 </p>
 <p align="center">
-  <img src="Images/README/Nivel1b.png" alt="" width="1500"/>
+  <img src="Images/GDD/InGame2.png" alt="" width="1500"/>
 </p>
 <p align="center">
-  <img src="Images/README/Nivel1c.png" alt="" width="1500"/>
+  <img src="Images/GDD/InGame3.png" alt="" width="1500"/>
 </p>
 
 ### REDES SOCIALES USADAS PARA EL JUEGO
@@ -111,10 +111,14 @@ Para saltar, el sistema detecta si el cursor está colocado sobre el personaje r
 
 Para atacar, se utiliza el clic derecho. Al pulsarlo el personaje entra en estado de ataque y se detiene, puesto que cuando se está en el estado de ataque, el jugador no puede moverse. En caso de activar el ataque mientras el jugador estaba saltando, este mantendrá la inercia y se seguirá moviendo en esa dirección. Así mismo se activará un bullet time event en este caso específico, donde se ralentizará el tiempo mientras está en modo ataque. Mientras se mantiene pulsado el clic derecho, el jugador puede apuntar en la dirección deseada, y al soltarlo, el personaje lanzará un proyectil en esa misma dirección, y dependiendo de la distancia arrastrado de la posición clickeado original, más fuerte se lanzará el proyectil.
 
+<p align="center">
+  <img src="Images/GDD/BulletTime.png" alt="" width="400"/>
+</p>
+
 El proyectil que se lanza en el ataque se mueve en forma de parábola. Este proyectil se usará para derrotar a enemigos, disparar a objetivos que activan mecanismos, o romper bloques frágiles que hay por el nivel. El ataque también puede empujar cajas irrompibles cuando impacta en ellas.
 
 <p align="center">
-  <img src="Images/GDD/AtaqueArdilla.jpg" alt="" width="400"/>
+  <img src="Images/GDD/AtaqueArdilla.png" alt="" width="400"/>
 </p>
 
 ***Si presionas el click derecho del ratón, soltarlo lanzará un ataque en esa dirección con una fuerza proporcional a la distancia del ratón desde el punto de origen desde que se entró en el estado de ataque.***
@@ -312,7 +316,7 @@ Estos serán los objetos/obstáculos que se introducirán durante el tutorial y 
 - **Cajas frágiles e irrompibles:** el jugador las puede mover empujando desde un lado o usando el proyectil de ataque del personaje. Las cajas tendrán tamaños distintos. También habrá cajas frágiles de color azul aclarado que no pueden empujarse y se romperán tras tocar un ataque del jugador.
 
 <p align="center">
-  <img src="Images/GDD/EmpujeCaja.jpg" alt="" width="500"/>
+  <img src="Images/GDD/EmpujeCaja.png" alt="" width="500"/>
 </p>
 
 ***La ardilla empujando una caja irrompible moviéndose hacia la derecha. También puedes mover la caja ligeramente con el ataque del jugador si es indestructible. Esto destruirá el proyectil cuando toque la caja, sin embargo.***
@@ -378,10 +382,10 @@ Se presenta de nuevo un camino, aparentemente sin salida. Mediante el uso del le
 <table>
   <tr>
     <td align="center">
-      <img src="Images/GDD/InGame1.jpg" alt="" width="400"/>
+      <img src="Images/GDD/AtaqueArdilla.png" alt="" width="400"/>
     </td>
     <td align="center">
-      <img src="Images/GDD/InGame2.jpg" alt="" width="400"/>
+      <img src="Images/GDD/InGame4.png" alt="" width="400"/>
     </td>
   </tr>
 </table>
@@ -607,3 +611,5 @@ https://pipoya.itch.io/pipoya-rpg-tileset-32x32
 
 - Efecto Aura Personaje: Aura VFX assets por Dolkyns. itch.io. Licencia CCBY
 https://dolkyns.itch.io/aura-pack-animated-2d-vfx
+
+-Assetes Musica y Sonido: Pixabay Sound, FreeSound.org
