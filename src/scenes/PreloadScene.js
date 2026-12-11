@@ -39,7 +39,7 @@ export default class PreloadScene extends Phaser.Scene {
         //Mascarilla AURA
         // this.load.image('aura','./assets/Personajes/auraaa.png');
         // this.load.image('invmask','./assets/Personajes/auraaa.png');
-        this.load.image('aura','./assets/Personajes/aura.png');
+        this.load.image('aura','./assets/Personajes/auraaa.png');
         this.load.image('invmask','./assets/Personajes/invmask.png');
         this.load.image('invmask2','./assets/Personajes/invmask2.png');
         this.load.image('invmask3','./assets/Personajes/invmask3.png');
