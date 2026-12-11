@@ -140,7 +140,6 @@
                  "height":64,
                  "id":1,
                  "name":"lava",
-                 "opacity":1,
                  "properties":[
                         {
                          "name":"speed",
@@ -163,7 +162,6 @@
                  "height":128,
                  "id":2,
                  "name":"meta",
-                 "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -175,7 +173,6 @@
                  "height":0,
                  "id":3,
                  "name":"hint",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -194,13 +191,12 @@
                  "height":0,
                  "id":4,
                  "name":"hint",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
                          "name":"text",
                          "type":"string",
-                         "value":"Baja a por ellas antes de que suba la lava"
+                         "value":"Baja a por ellas y no te dejes ninguna atr\u00e1s"
                         }],
                  "rotation":0,
                  "type":"",
@@ -213,7 +209,6 @@
                  "height":0,
                  "id":5,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -242,7 +237,6 @@
                  "height":0,
                  "id":6,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -271,7 +265,6 @@
                  "height":0,
                  "id":7,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -300,7 +293,6 @@
                  "height":0,
                  "id":8,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -329,7 +321,6 @@
                  "height":0,
                  "id":9,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -358,7 +349,6 @@
                  "height":0,
                  "id":10,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -387,7 +377,6 @@
                  "height":0,
                  "id":11,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -416,7 +405,6 @@
                  "height":0,
                  "id":12,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -445,7 +433,6 @@
                  "height":0,
                  "id":13,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -474,7 +461,6 @@
                  "height":0,
                  "id":14,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -503,7 +489,6 @@
                  "height":0,
                  "id":15,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -532,7 +517,6 @@
                  "height":0,
                  "id":16,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -561,7 +545,6 @@
                  "height":0,
                  "id":17,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -590,7 +573,6 @@
                  "height":0,
                  "id":18,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -619,7 +601,6 @@
                  "height":0,
                  "id":19,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -648,7 +629,6 @@
                  "height":0,
                  "id":20,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -677,7 +657,6 @@
                  "height":0,
                  "id":21,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -706,7 +685,6 @@
                  "height":0,
                  "id":22,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -735,7 +713,6 @@
                  "height":0,
                  "id":23,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -764,7 +741,6 @@
                  "height":0,
                  "id":24,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -793,7 +769,6 @@
                  "height":0,
                  "id":25,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -822,7 +797,6 @@
                  "height":0,
                  "id":26,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -851,7 +825,6 @@
                  "height":0,
                  "id":27,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -880,7 +853,6 @@
                  "height":0,
                  "id":28,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -909,7 +881,6 @@
                  "height":0,
                  "id":29,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -938,7 +909,6 @@
                  "height":0,
                  "id":30,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -967,7 +937,6 @@
                  "height":0,
                  "id":31,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -996,7 +965,6 @@
                  "height":0,
                  "id":32,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1025,7 +993,6 @@
                  "height":0,
                  "id":33,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1054,7 +1021,6 @@
                  "height":0,
                  "id":34,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1083,7 +1049,6 @@
                  "height":0,
                  "id":35,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1112,7 +1077,6 @@
                  "height":0,
                  "id":36,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1141,7 +1105,6 @@
                  "height":0,
                  "id":37,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1170,7 +1133,6 @@
                  "height":0,
                  "id":38,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1199,7 +1161,6 @@
                  "height":0,
                  "id":39,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1228,7 +1189,6 @@
                  "height":0,
                  "id":40,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1257,7 +1217,6 @@
                  "height":0,
                  "id":41,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1286,7 +1245,6 @@
                  "height":0,
                  "id":42,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1315,7 +1273,6 @@
                  "height":0,
                  "id":43,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1344,7 +1301,6 @@
                  "height":0,
                  "id":44,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1373,7 +1329,6 @@
                  "height":0,
                  "id":45,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1402,7 +1357,6 @@
                  "height":0,
                  "id":46,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1431,7 +1385,6 @@
                  "height":0,
                  "id":47,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1460,7 +1413,6 @@
                  "height":0,
                  "id":48,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1489,7 +1441,6 @@
                  "height":0,
                  "id":49,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1518,7 +1469,6 @@
                  "height":0,
                  "id":50,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1547,7 +1497,6 @@
                  "height":0,
                  "id":51,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1576,7 +1525,6 @@
                  "height":0,
                  "id":52,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1605,7 +1553,6 @@
                  "height":0,
                  "id":53,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1634,7 +1581,6 @@
                  "height":0,
                  "id":54,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1663,7 +1609,6 @@
                  "height":0,
                  "id":55,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1692,7 +1637,6 @@
                  "height":0,
                  "id":56,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1721,7 +1665,6 @@
                  "height":0,
                  "id":57,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1750,7 +1693,6 @@
                  "height":0,
                  "id":58,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1779,7 +1721,6 @@
                  "height":0,
                  "id":59,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1808,7 +1749,6 @@
                  "height":0,
                  "id":60,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1837,7 +1777,6 @@
                  "height":0,
                  "id":61,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1866,7 +1805,6 @@
                  "height":0,
                  "id":62,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1895,7 +1833,6 @@
                  "height":0,
                  "id":63,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1924,7 +1861,6 @@
                  "height":0,
                  "id":64,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1953,7 +1889,6 @@
                  "height":0,
                  "id":65,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -1982,7 +1917,6 @@
                  "height":0,
                  "id":66,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2011,7 +1945,6 @@
                  "height":0,
                  "id":67,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2040,7 +1973,6 @@
                  "height":0,
                  "id":68,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2069,7 +2001,6 @@
                  "height":0,
                  "id":69,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2098,7 +2029,6 @@
                  "height":0,
                  "id":70,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2127,7 +2057,6 @@
                  "height":0,
                  "id":71,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2156,7 +2085,6 @@
                  "height":0,
                  "id":72,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2185,7 +2113,6 @@
                  "height":0,
                  "id":73,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2214,7 +2141,6 @@
                  "height":0,
                  "id":74,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2243,7 +2169,6 @@
                  "height":0,
                  "id":75,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2272,7 +2197,6 @@
                  "height":0,
                  "id":76,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2301,7 +2225,6 @@
                  "height":0,
                  "id":77,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2330,7 +2253,6 @@
                  "height":0,
                  "id":78,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2359,7 +2281,6 @@
                  "height":0,
                  "id":79,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2388,7 +2309,6 @@
                  "height":0,
                  "id":80,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2417,7 +2337,6 @@
                  "height":0,
                  "id":81,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2446,7 +2365,6 @@
                  "height":0,
                  "id":82,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2475,7 +2393,6 @@
                  "height":0,
                  "id":83,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2504,7 +2421,6 @@
                  "height":0,
                  "id":84,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2533,7 +2449,6 @@
                  "height":0,
                  "id":85,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2562,7 +2477,6 @@
                  "height":0,
                  "id":86,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2591,7 +2505,6 @@
                  "height":0,
                  "id":87,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2620,7 +2533,6 @@
                  "height":0,
                  "id":88,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2649,7 +2561,6 @@
                  "height":0,
                  "id":89,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2678,7 +2589,6 @@
                  "height":0,
                  "id":90,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2707,7 +2617,6 @@
                  "height":0,
                  "id":91,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2736,7 +2645,6 @@
                  "height":0,
                  "id":92,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2765,7 +2673,6 @@
                  "height":0,
                  "id":93,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2794,7 +2701,6 @@
                  "height":0,
                  "id":94,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2823,7 +2729,6 @@
                  "height":0,
                  "id":95,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2852,7 +2757,6 @@
                  "height":0,
                  "id":96,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2881,7 +2785,6 @@
                  "height":0,
                  "id":97,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2910,7 +2813,6 @@
                  "height":0,
                  "id":98,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2939,7 +2841,6 @@
                  "height":0,
                  "id":99,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2968,7 +2869,6 @@
                  "height":0,
                  "id":100,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -2997,7 +2897,6 @@
                  "height":0,
                  "id":101,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3026,7 +2925,6 @@
                  "height":0,
                  "id":102,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3055,7 +2953,6 @@
                  "height":0,
                  "id":103,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3084,7 +2981,6 @@
                  "height":0,
                  "id":104,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3113,7 +3009,6 @@
                  "height":0,
                  "id":105,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3142,7 +3037,6 @@
                  "height":0,
                  "id":106,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3171,7 +3065,6 @@
                  "height":0,
                  "id":107,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3200,7 +3093,6 @@
                  "height":0,
                  "id":108,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3229,7 +3121,6 @@
                  "height":0,
                  "id":109,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3258,7 +3149,6 @@
                  "height":0,
                  "id":110,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3287,7 +3177,6 @@
                  "height":0,
                  "id":111,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3316,7 +3205,6 @@
                  "height":0,
                  "id":112,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3345,7 +3233,6 @@
                  "height":0,
                  "id":113,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3374,7 +3261,6 @@
                  "height":0,
                  "id":114,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3403,7 +3289,6 @@
                  "height":0,
                  "id":115,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3432,7 +3317,6 @@
                  "height":0,
                  "id":116,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3461,7 +3345,6 @@
                  "height":0,
                  "id":117,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3490,7 +3373,6 @@
                  "height":0,
                  "id":118,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3519,7 +3401,6 @@
                  "height":0,
                  "id":119,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3548,7 +3429,6 @@
                  "height":0,
                  "id":120,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3577,7 +3457,6 @@
                  "height":0,
                  "id":121,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3606,7 +3485,6 @@
                  "height":0,
                  "id":122,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3635,7 +3513,6 @@
                  "height":0,
                  "id":123,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3664,7 +3541,6 @@
                  "height":0,
                  "id":124,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3693,7 +3569,6 @@
                  "height":0,
                  "id":125,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3722,7 +3597,6 @@
                  "height":0,
                  "id":126,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3751,7 +3625,6 @@
                  "height":0,
                  "id":127,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3780,7 +3653,6 @@
                  "height":0,
                  "id":128,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3809,7 +3681,6 @@
                  "height":0,
                  "id":129,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3838,7 +3709,6 @@
                  "height":0,
                  "id":130,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3867,7 +3737,6 @@
                  "height":0,
                  "id":131,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3896,7 +3765,6 @@
                  "height":0,
                  "id":132,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3925,7 +3793,6 @@
                  "height":0,
                  "id":133,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3954,7 +3821,6 @@
                  "height":0,
                  "id":134,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -3983,7 +3849,6 @@
                  "height":0,
                  "id":135,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4012,7 +3877,6 @@
                  "height":0,
                  "id":136,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4041,7 +3905,6 @@
                  "height":0,
                  "id":137,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4070,7 +3933,6 @@
                  "height":0,
                  "id":138,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4099,7 +3961,6 @@
                  "height":0,
                  "id":139,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4128,7 +3989,6 @@
                  "height":0,
                  "id":140,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4157,7 +4017,6 @@
                  "height":0,
                  "id":141,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4186,7 +4045,6 @@
                  "height":0,
                  "id":142,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4215,7 +4073,6 @@
                  "height":0,
                  "id":143,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4244,7 +4101,6 @@
                  "height":0,
                  "id":144,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4273,7 +4129,6 @@
                  "height":0,
                  "id":145,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4302,7 +4157,6 @@
                  "height":0,
                  "id":146,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4331,7 +4185,6 @@
                  "height":0,
                  "id":147,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4360,7 +4213,6 @@
                  "height":0,
                  "id":148,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4389,7 +4241,6 @@
                  "height":0,
                  "id":149,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4418,7 +4269,6 @@
                  "height":0,
                  "id":150,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4448,7 +4298,6 @@
                  "height":0,
                  "id":151,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4477,7 +4326,6 @@
                  "height":0,
                  "id":152,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4506,7 +4354,6 @@
                  "height":0,
                  "id":153,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4535,7 +4382,6 @@
                  "height":0,
                  "id":154,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4564,7 +4410,6 @@
                  "height":0,
                  "id":155,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4593,7 +4438,6 @@
                  "height":0,
                  "id":156,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4622,7 +4466,6 @@
                  "height":0,
                  "id":157,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4651,7 +4494,6 @@
                  "height":0,
                  "id":158,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4680,7 +4522,6 @@
                  "height":0,
                  "id":159,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4709,7 +4550,6 @@
                  "height":0,
                  "id":160,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4738,7 +4578,6 @@
                  "height":0,
                  "id":161,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4767,7 +4606,6 @@
                  "height":0,
                  "id":162,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4796,7 +4634,6 @@
                  "height":0,
                  "id":163,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4825,7 +4662,6 @@
                  "height":0,
                  "id":164,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4854,7 +4690,6 @@
                  "height":0,
                  "id":165,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4883,7 +4718,6 @@
                  "height":0,
                  "id":166,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4912,7 +4746,6 @@
                  "height":0,
                  "id":167,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4941,7 +4774,6 @@
                  "height":0,
                  "id":168,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4970,7 +4802,6 @@
                  "height":0,
                  "id":169,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -4999,7 +4830,6 @@
                  "height":0,
                  "id":170,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5028,7 +4858,6 @@
                  "height":0,
                  "id":171,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5057,7 +4886,6 @@
                  "height":0,
                  "id":172,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5086,7 +4914,6 @@
                  "height":0,
                  "id":173,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5115,7 +4942,6 @@
                  "height":0,
                  "id":174,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5144,7 +4970,6 @@
                  "height":0,
                  "id":175,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5173,7 +4998,6 @@
                  "height":0,
                  "id":176,
                  "name":"spike",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5202,7 +5026,6 @@
                  "height":0,
                  "id":177,
                  "name":"piece",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5226,7 +5049,6 @@
                  "height":0,
                  "id":178,
                  "name":"piece",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5250,7 +5072,6 @@
                  "height":0,
                  "id":179,
                  "name":"piece",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5274,7 +5095,6 @@
                  "height":0,
                  "id":180,
                  "name":"piece",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5298,7 +5118,6 @@
                  "height":0,
                  "id":181,
                  "name":"piece",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5322,7 +5141,6 @@
                  "height":0,
                  "id":182,
                  "name":"piece",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5346,7 +5164,6 @@
                  "height":0,
                  "id":183,
                  "name":"destructible",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5370,7 +5187,6 @@
                  "height":0,
                  "id":184,
                  "name":"target",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5404,7 +5220,6 @@
                  "height":0,
                  "id":185,
                  "name":"target",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5438,7 +5253,6 @@
                  "height":0,
                  "id":186,
                  "name":"box",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5462,7 +5276,6 @@
                  "height":0,
                  "id":187,
                  "name":"target",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5496,7 +5309,6 @@
                  "height":0,
                  "id":188,
                  "name":"target",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5530,7 +5342,6 @@
                  "height":0,
                  "id":189,
                  "name":"destructible",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5554,7 +5365,6 @@
                  "height":0,
                  "id":190,
                  "name":"destructible",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5578,7 +5388,6 @@
                  "height":0,
                  "id":191,
                  "name":"destructible",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5602,7 +5411,6 @@
                  "height":0,
                  "id":249,
                  "name":"destructible",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5626,7 +5434,6 @@
                  "height":0,
                  "id":250,
                  "name":"hint",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5656,7 +5463,6 @@
                  "height":0,
                  "id":192,
                  "name":"player",
-                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -5669,7 +5475,6 @@
                  "height":0,
                  "id":193,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5698,7 +5503,6 @@
                  "height":0,
                  "id":194,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5727,7 +5531,6 @@
                  "height":0,
                  "id":195,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5756,7 +5559,6 @@
                  "height":0,
                  "id":196,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5785,7 +5587,6 @@
                  "height":0,
                  "id":197,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5814,7 +5615,6 @@
                  "height":0,
                  "id":198,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5843,7 +5643,6 @@
                  "height":0,
                  "id":199,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5872,7 +5671,6 @@
                  "height":0,
                  "id":200,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5901,7 +5699,6 @@
                  "height":0,
                  "id":201,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5930,7 +5727,6 @@
                  "height":0,
                  "id":202,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5959,7 +5755,6 @@
                  "height":0,
                  "id":203,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -5988,7 +5783,6 @@
                  "height":0,
                  "id":204,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6017,7 +5811,6 @@
                  "height":0,
                  "id":205,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6046,7 +5839,6 @@
                  "height":0,
                  "id":206,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6075,7 +5867,6 @@
                  "height":0,
                  "id":207,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6104,7 +5895,6 @@
                  "height":0,
                  "id":208,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6133,7 +5923,6 @@
                  "height":0,
                  "id":209,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6162,7 +5951,6 @@
                  "height":0,
                  "id":210,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6191,7 +5979,6 @@
                  "height":0,
                  "id":211,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6220,7 +6007,6 @@
                  "height":0,
                  "id":212,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6249,7 +6035,6 @@
                  "height":0,
                  "id":213,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6278,7 +6063,6 @@
                  "height":0,
                  "id":214,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6307,7 +6091,6 @@
                  "height":0,
                  "id":215,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6336,7 +6119,6 @@
                  "height":0,
                  "id":216,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6365,7 +6147,6 @@
                  "height":0,
                  "id":217,
                  "name":"enemy",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6405,7 +6186,6 @@
                  "height":0,
                  "id":218,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6429,7 +6209,6 @@
                  "height":0,
                  "id":219,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6468,7 +6247,6 @@
                  "height":0,
                  "id":220,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6492,7 +6270,6 @@
                  "height":0,
                  "id":221,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6516,7 +6293,6 @@
                  "height":0,
                  "id":222,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6540,7 +6316,6 @@
                  "height":0,
                  "id":223,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6564,7 +6339,6 @@
                  "height":0,
                  "id":224,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6588,7 +6362,6 @@
                  "height":0,
                  "id":225,
                  "name":"targetPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6632,7 +6405,6 @@
                  "height":0,
                  "id":226,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6656,7 +6428,6 @@
                  "height":0,
                  "id":227,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6680,7 +6451,6 @@
                  "height":0,
                  "id":228,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6719,7 +6489,6 @@
                  "height":0,
                  "id":229,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6758,7 +6527,6 @@
                  "height":0,
                  "id":230,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6797,7 +6565,6 @@
                  "height":0,
                  "id":231,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6821,7 +6588,6 @@
                  "height":0,
                  "id":232,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6845,7 +6611,6 @@
                  "height":0,
                  "id":233,
                  "name":"targetPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6889,7 +6654,6 @@
                  "height":0,
                  "id":234,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6928,7 +6692,6 @@
                  "height":0,
                  "id":235,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -6967,7 +6730,6 @@
                  "height":0,
                  "id":236,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7006,7 +6768,6 @@
                  "height":0,
                  "id":237,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7045,7 +6806,6 @@
                  "height":0,
                  "id":238,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7069,7 +6829,6 @@
                  "height":0,
                  "id":239,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7093,7 +6852,6 @@
                  "height":0,
                  "id":240,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7117,7 +6875,6 @@
                  "height":0,
                  "id":241,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7141,7 +6898,6 @@
                  "height":0,
                  "id":242,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7165,7 +6921,6 @@
                  "height":0,
                  "id":243,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7204,7 +6959,6 @@
                  "height":0,
                  "id":244,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7228,7 +6982,6 @@
                  "height":0,
                  "id":245,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7252,7 +7005,6 @@
                  "height":0,
                  "id":246,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7276,7 +7028,6 @@
                  "height":0,
                  "id":247,
                  "name":"platform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7300,7 +7051,6 @@
                  "height":0,
                  "id":248,
                  "name":"movingPlatform",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -7345,7 +7095,7 @@
  "nextobjectid":251,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.12.2",
+ "tiledversion":"1.11.0",
  "tileheight":32,
  "tilesets":[
         {
