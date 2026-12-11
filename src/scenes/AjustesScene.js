@@ -67,8 +67,9 @@ create() {
         const maxX = bar1.x + (bar1.displayWidth / 2);
         const anchoBarra = bar1.displayWidth;
 
+        // Los dos primeros valores se pueden establecer entre 0 y 100
         const posicionInicial1 = minX + (anchoBarra * (this.ajustes[0] / 100));
-        const posicionInicial2 = minX + (anchoBarra * (this.ajustes[1] / 100));
+        const posicionInicial2 = minX + (anchoBarra * (this.ajustes[1] / 100)); 
         const posicionInicial3 = minX + (anchoBarra * (Phaser.Math.RoundTo(this.ajustes[2] - 1, -2)) / 4); // El valor de la sensibilidad se
                                                                                                            // establece entre 1 y 5.
 
@@ -160,12 +161,14 @@ create() {
         resetTexto.setOrigin(0.5);
 
         reset.on('pointerdown', () => {
-            localStorage.clear();
+            localStorage.clear(); // Limpia el almacenamiento local, donde se almacenan los puntos y tiempo de cada nivel (los ajustes también, pero
+                                  // tiene efecto porque estás en los ajustes y se evalúan los datos en el almacenamiento local siempre que estés ahí)
         });
     }
     update() 
     {
         this.ajustes = [this.sfx, this.musica, this.sens];
-        localStorage.setItem('ajustes', JSON.stringify(this.ajustes));
+        localStorage.setItem('ajustes', JSON.stringify(this.ajustes));     // Guarda todos los ajustes para que se conserven entre
+                                                                           // escenas y ejecuciones del programa
     }
 }

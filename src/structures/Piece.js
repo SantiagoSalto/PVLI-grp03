@@ -9,7 +9,7 @@ export default class Piece extends Phaser.GameObjects.Sprite {
 
 		scene.physics.add.existing(this, true);                // fisicas estaticas: no cae ni se empuja
 
-		this.girarPieza();
+		this.girarPieza(); // El constructor hace que la pieza empiece a girar
 
 
 		this.tween;
