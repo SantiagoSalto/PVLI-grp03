@@ -62,6 +62,7 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('box', './assets/Objetos/Box.png');
         //Pincho
         this.load.image('trap', './assets/Objetos/trap.png');
+        this.load.image('trap_Letal', './assets/Objetos/trap_Letal.png');
         //Meta
         this.load.image('portal', './assets/Objetos/portal.png');
         //Flecha del cursor
