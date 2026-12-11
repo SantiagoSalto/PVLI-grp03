@@ -69,6 +69,9 @@ export default class PreloadScene extends Phaser.Scene {
         this.load.image('arrowblank', './assets/Objetos/arrowblank.png');
         //Diana
         this.load.image('target', './assets/Objetos/target.png');
+        //Pared Destructible
+        this.load.image('box_destructible', './assets/Objetos/box_destructible.png');
+
         //Trazos de las letras
         this.load.image('person1', './assets/Objetos/Simbolos/person1.png');
         this.load.image('person2', './assets/Objetos/Simbolos/person2.png');
