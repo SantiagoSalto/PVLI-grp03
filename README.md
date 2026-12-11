@@ -239,67 +239,71 @@ Introduce la mecánica de símbolos que hay que recoger para poder salir del niv
 
 ## 3.7.2 Mundo 2
 A partir de este mundo se añade una mayor amplitud en los niveles para que el jugador explore. También se busca aumentar gradualmente la dificultad de los niveles añadiendo una mayor cantidad de amenazas.
-<p align="center">
-  <img src="Images/GDD/Nivel6Tiled.png" alt="" width="500"/>
-</p>
 
 - **Nivel 6**
 
 <p align="center">
-  <img src="Images/GDD/Nivel7Tiled.png" alt="" width="500"/>
+  <img src="Images/GDD/Nivel6Tiled.png" alt="" width="500"/>
 </p>
 
 - **Nivel 7**
 
 <p align="center">
-  <img src="Images/GDD/Nivel8Tiled.png" alt="" width="500"/>
+  <img src="Images/GDD/Nivel7Tiled.png" alt="" width="500"/>
 </p>
 
 - **Nivel 8**
 
 <p align="center">
-  <img src="Images/GDD/Nivel9Tiled.png" alt="" width="500"/>
+  <img src="Images/GDD/Nivel8Tiled.png" alt="" width="500"/>
 </p>
 
 - **Nivel 9**
 
 <p align="center">
-  <img src="Images/GDD/Nivel10Tiled.png" alt="" width="500"/>
+  <img src="Images/GDD/Nivel9Tiled.png" alt="" width="500"/>
 </p>
 
 - **Nivel 10**
 
+<p align="center">
+  <img src="Images/GDD/Nivel10Tiled.png" alt="" width="500"/>
+</p>
+
+
 ## 3.7.3 Mundo 3
 Este mundo aumenta en dificultad al añadir elementos que castigan con la muerte instantánea del jugador. También se introduce la mecánica de “El Suelo es Lava”, por lo que el jugador tiene que ser rápido o terminará siendo tragado por la lava, teniendo que empezar de nuevo el nivel.
-<p align="center">
-  <img src="Images/GDD/Nivel11Tiled.png" alt="" width="500"/>
-</p>
 
 - **Nivel 11**
 
 <p align="center">
-  <img src="Images/GDD/Nivel12Tiled.png" alt="" width="500"/>
+  <img src="Images/GDD/Nivel11Tiled.png" alt="" width="500"/>
 </p>
 
 - **Nivel 12**
 
 <p align="center">
-  <img src="Images/GDD/Nivel13Tiled.png" alt="" width="500"/>
+  <img src="Images/GDD/Nivel12Tiled.png" alt="" width="500"/>
 </p>
 
 - **Nivel 13**
 
 <p align="center">
-  <img src="Images/GDD/Nivel14Tiled.png" alt="" width="500"/>
+  <img src="Images/GDD/Nivel13Tiled.png" alt="" width="500"/>
 </p>
 
 - **Nivel 14**
 
 <p align="center">
-  <img src="Images/GDD/Nivel15Tiled.png" alt="" width="500"/>
+  <img src="Images/GDD/Nivel14Tiled.png" alt="" width="500"/>
 </p>
 
 - **Nivel 15**
+
+<p align="center">
+  <img src="Images/GDD/Nivel15Tiled.png" alt="" width="500"/>
+</p>
+
 
 Estos serán los objetos/obstáculos que se introducirán durante el tutorial y más adelante en el juego:
 
@@ -384,9 +388,9 @@ Se presenta de nuevo un camino, aparentemente sin salida. Mediante el uso del le
 
 ### 4.2 Mundos
 
-- **Mundo Fantasía:** Tutorial.
-- **Mundo Asiático:** Introducción de los símbolos.
-- **Mundo Infierno:** Obstáculos mortales.
+- **Mundo Fantasía:** Tutorial/Introducción al juego
+- **Mundo Asiático:** Aumento en dificultad y uso de piezas de símbolos
+- **Mundo Infierno:** Obstáculos mortales (Pinchos mortales y lava)
 
 ---
 
