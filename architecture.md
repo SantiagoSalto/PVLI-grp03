@@ -1,8 +1,8 @@
-# Arquitectura de Proyecto Bellota
+# Arquitectura de Plumas & Bellotas
 
 ## 1. Introducción
 
-Proyecto Bellota es un juego de plataformas y puzles para navegador. Está hecho con JavaScript y Phaser 3. La página web carga el juego y sus recursos, y Phaser se encarga de mostrarlo y gestionar las escenas y las físicas.
+Plumas & Belltoas es un juego de plataformas y puzles para navegador. Está hecho con JavaScript y Phaser 3. La página web carga el juego y sus recursos, y Phaser se encarga de mostrarlo y gestionar las escenas y las físicas.
 
 Los niveles se preparan con mapas de Tiled. Los ajustes y las mejores puntuaciones se guardan en el navegador usando `localStorage`; el proyecto no usa un servidor para guardar el progreso.
 

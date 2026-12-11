@@ -15,7 +15,7 @@ export default class MainMenuScene extends Phaser.Scene {
         new AudioManager(this).playMusic('music_menu');
         new AudioManager(this).addButtonClicks();
         //CREACION ELEMENTOS
-        this.title = this.crearBordeConTexto(ancho/2, 100, 600, 100, 'yellowSquare', 'PROYECTO BELLOTA', {
+        this.title = this.crearBordeConTexto(ancho/2, 100, 600, 100, 'yellowSquare', 'PLUMAS & BELLOTAS', {
             fontFamily: 'Carvist',
             fontStyle: 'bold',
             color: '#ffffffff',
